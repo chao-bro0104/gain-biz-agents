@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T2｜盈利红线与现金谷底双模滑杆器 · 超哥 AI 企业服务</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f6f1'/%3E%3Ccircle cx='11.5' cy='16' r='5.5' fill='%231c1917'/%3E%3Ccircle cx='20.5' cy='16' r='5.5' fill='%23c25934'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      /* 暖白纸感底色体系（统一对齐超哥暖白编辑风规格） */
+      --paper-0: #f8f6f1;
+      --paper-1: #efeae1;
+      --paper-card: #ffffff;
+      --paper-tint: #faf8f4;
+      --paper-canvas-edge: #e5dfd5;
+
+      /* 暖炭黑墨水文字体系 */
+      --ink-0: #1c1917;
+      --ink-1: #292524;
+      --ink-2: #57534e;
+      --ink-3: #78716c;
+
+      /* 超哥品牌专属陶土朱砂强调色 */
+      --accent: #c25934;
+      --accent-hover: #a84927;
+      --accent-soft: #f5e6df;
+      --accent-line: rgba(194, 89, 52, 0.28);
+
+      /* 与暖白编辑风和谐的语义状态色 */
+      --ok: #2d6a4f;
+      --ok-soft: #e7f3ec;
+      --ok-line: rgba(45, 106, 79, 0.25);
+      --warn: #b45309;
+      --warn-soft: #fef3e2;
+      --warn-line: rgba(180, 83, 9, 0.25);
+      --danger: #b91c1c;
+      --danger-soft: #fdecec;
+      --danger-line: rgba(185, 28, 28, 0.24);
+
+      /* 暖灰细线与阴影 */
+      --line-1: #e6dfd3;
+      --line-2: #d8cfc0;
+      --line-strong: rgba(28, 25, 23, 0.16);
+      --shadow-card: 0 8px 28px rgba(28, 25, 23, 0.055), 0 1px 2px rgba(28, 25, 23, 0.04);
+      --shadow-elevated: 0 18px 48px rgba(28, 25, 23, 0.09), 0 1px 3px rgba(28, 25, 23, 0.05);
+
+      /* 离线优雅降级字体体系 */
+      --ff-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ff-serif-cn: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      --ff-serif-en: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+      --ff-mono: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+
+      /* 圆角规范 */
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 18px;
+      --r-xl: 22px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 14% 4%, rgba(194, 89, 52, 0.045), transparent 44%),
+        radial-gradient(ellipse at 86% 6%, rgba(216, 207, 192, 0.28), transparent 40%),
+        linear-gradient(180deg, #faf8f4 0%, #f8f6f1 48%, #f5f1e9 100%);
+      color: var(--ink-0);
+      font-family: var(--ff-sans);
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        repeating-linear-gradient(180deg, transparent 0 79px, rgba(28, 25, 23, 0.022) 79px 80px),
+        repeating-linear-gradient(90deg, transparent 0 179px, rgba(28, 25, 23, 0.016) 179px 180px);
+    }
+
+    .mono {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* ---------------- 1. 统一暖白吸顶顶栏（Masthead） ---------------- */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(248, 246, 241, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line-2);
+    }
+
+    .masthead__inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 11px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .masthead__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink-0);
+      flex-shrink: 0;
+    }
+
+    .brand-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .brand-seal__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink-0);
+    }
+
+    .brand-seal__orb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .brand-name {
+      font-family: var(--ff-serif-cn);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink-0);
+      white-space: nowrap;
+    }
+
+    .nav-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2px 0;
+    }
+
+    .nav-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-pill:hover {
+      color: var(--ink-0);
+      border-color: var(--ink-3);
+      background: var(--paper-tint);
+    }
+
+    .nav-pill--back {
+      background: var(--paper-1);
+      color: var(--ink-1);
+    }
+
+    .nav-pill--active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(194, 89, 52, 0.22);
+    }
+
+    .nav-pill--active:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+      border-color: var(--accent-hover);
+    }
+
+    /* ---------------- 2. 页面主体容器 ---------------- */
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* 杂志式 Hero 区 */
+    .ed-hero {
+      padding: 24px 28px;
+      border-radius: var(--r-xl);
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .ed-hero__text {
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .kicker {
+      font-family: var(--ff-serif-en);
+      font-style: italic;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      font-family: var(--ff-serif-cn);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink-0);
+      letter-spacing: -0.015em;
+    }
+
+    .sub {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.58;
+      max-width: 720px;
+    }
+
+    .top-btns {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      appearance: none;
+      padding: 8px 15px;
+      border-radius: var(--r-sm);
+      font-family: var(--ff-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--line-2);
+      background: var(--paper-card);
+      color: var(--ink-1);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--paper-tint);
+      border-color: var(--ink-3);
+      color: var(--ink-0);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(194, 89, 52, 0.22);
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .suite-pill {
+      appearance: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: var(--ff-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-line);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .suite-pill:hover {
+      background: #efdad0;
+      color: var(--accent-hover);
+    }
+
+    /* ---------------- 3. 双模切换分段卡 ---------------- */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 7px;
+      border-radius: var(--r-lg);
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+    }
+
+    .mode-tab {
+      appearance: none;
+      padding: 13px 18px;
+      border-radius: var(--r-md);
+      border: 1.5px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+      font-family: var(--ff-sans);
+    }
+
+    .mode-tab:hover {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .mode-tab b {
+      display: block;
+      font-family: var(--ff-serif-cn);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink-1);
+    }
+
+    .mode-tab span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-top: 3px;
+    }
+
+    .mode-tab.on {
+      border-color: var(--accent-line);
+      background: var(--paper-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .mode-tab.on b {
+      color: var(--accent);
+    }
+
+    /* ---------------- 4. 经营参数输入条与双栏工作台 ---------------- */
+    .panel { display: none; }
+    .panel.active { display: flex; flex-direction: column; gap: 18px; }
+
+    .base-bar {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .bf {
+      min-width: 0;
+    }
+
+    .bf label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-2);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .bf input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line-2);
+      border-radius: 9px;
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-0);
+      background: var(--paper-tint);
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .bf input[type="text"],
+    .bf input:not([type]) {
+      font-family: var(--ff-sans);
+    }
+
+    .bf input:focus {
+      border-color: var(--accent);
+      background: var(--paper-card);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 332px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .card h2 {
+      font-family: var(--ff-serif-cn);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-0);
+      margin-bottom: 14px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--line-1);
+      letter-spacing: 0.01em;
+    }
+
+    .seg {
+      display: flex;
+      gap: 4px;
+      padding: 3px;
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .seg button {
+      appearance: none;
+      flex: 1;
+      padding: 8px 6px;
+      font-family: var(--ff-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--ink-2);
+      border: none;
+      border-radius: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .seg button:hover {
+      color: var(--ink-0);
+    }
+
+    .seg button.on {
+      background: var(--ink-0);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.14);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--ink-2);
+      background: var(--paper-tint);
+      border: 1px solid var(--line-1);
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .ctrl {
+      margin-top: 14px;
+      padding: 12px 13px;
+      border-radius: 11px;
+      background: var(--paper-tint);
+      border: 1px solid var(--line-1);
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .ctrl-head label {
+      font-size: 13px;
+      color: var(--ink-0);
+      font-weight: 600;
+    }
+
+    .ctrl-head .val {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--line-2);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.24);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.24);
+      cursor: pointer;
+    }
+
+    .scale {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 5px;
+    }
+
+    .bench {
+      margin-top: 15px;
+      padding: 13px 14px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+
+    .bench.bad {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-line);
+    }
+
+    .bench.good {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid var(--ok-line);
+    }
+
+    .sens {
+      margin-top: 15px;
+      padding: 13px 14px;
+      border-radius: 11px;
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      border-left: 3px solid var(--accent);
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: var(--ink-1);
+    }
+
+    /* ---------------- 5. 右侧核心结果看板 ---------------- */
+    .right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpis.c4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .kpi {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .kpi .lbl {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .kpi .num {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .kpi .note {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin-top: 4px;
+    }
+
+    .pos { color: var(--ok); }
+    .neg { color: var(--danger); }
+    .warn { color: var(--warn); }
+    .neu { color: var(--ink-0); }
+
+    .hero {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--r-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero .lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 4px;
+    }
+
+    .hero .big {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero .meta {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-top: 6px;
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero__delta {
+      text-align: right;
+    }
+
+    .hero__delta-val {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .hero__delta-sub {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    .verdict {
+      border-radius: var(--r-lg);
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-card);
+    }
+
+    .verdict.green {
+      background: var(--ok-soft);
+      border: 1.5px solid var(--ok-line);
+      color: var(--ok);
+    }
+
+    .verdict.amber {
+      background: var(--warn-soft);
+      border: 1.5px solid var(--warn-line);
+      color: var(--warn);
+    }
+
+    .verdict.red {
+      background: var(--danger-soft);
+      border: 1.5px solid var(--danger-line);
+      color: var(--danger);
+    }
+
+    .v-title {
+      font-family: var(--ff-serif-cn);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .v-desc {
+      font-size: 13px;
+      color: var(--ink-1);
+      opacity: 0.92;
+    }
+
+    .v-big {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .svg-stage {
+      background: var(--paper-tint);
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-md);
+      padding: 12px 10px 8px;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 10px;
+      text-align: right;
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+      font-family: var(--ff-sans);
+    }
+
+    thead th {
+      font-family: var(--ff-sans);
+      font-size: 12px;
+      color: var(--ink-2);
+      font-weight: 700;
+      background: var(--paper-1);
+      border-bottom: 1px solid var(--line-2);
+    }
+
+    tbody tr + tr td {
+      border-top: 1px solid var(--line-1);
+    }
+
+    tbody tr.cur {
+      background: var(--accent-soft);
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    /* ---------------- 6. 黄金临界点校准提示 + 暖白编辑风收口页脚 ---------------- */
+    .calib-warn {
+      padding: 18px 22px;
+      border-radius: var(--r-lg);
+      background: linear-gradient(180deg, #fffdf9 0%, #fef6ec 100%);
+      border: 1.5px solid var(--accent-line);
+      color: var(--ink-1);
+      font-size: 13.5px;
+      line-height: 1.72;
+      box-shadow: var(--shadow-card);
+    }
+
+    .calib-warn__tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      margin-right: 8px;
+      vertical-align: 1px;
+    }
+
+    .hook-card {
+      padding: 24px 26px;
+      border-radius: var(--r-xl);
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .hook-card h3 {
+      font-family: var(--ff-serif-cn);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-0);
+      margin-bottom: 8px;
+    }
+
+    .hook-card p, .hook-card li {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.62;
+    }
+
+    .hook-card ul {
+      padding-left: 17px;
+      margin-top: 6px;
+    }
+
+    .hook-cta-box {
+      padding: 16px 18px;
+      border-radius: var(--r-md);
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hook-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .hbtn {
+      appearance: none;
+      padding: 10px 14px;
+      border-radius: var(--r-sm);
+      font-family: var(--ff-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .hbtn-p {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      box-shadow: 0 3px 10px rgba(194, 89, 52, 0.22);
+    }
+
+    .hbtn-p:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .hbtn-s {
+      background: var(--paper-tint);
+      color: var(--ink-0);
+      border: 1px solid var(--line-2);
+    }
+
+    .hbtn-s:hover {
+      background: var(--paper-1);
+      border-color: var(--ink-3);
+    }
+
+    .qr-box {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 12px 14px;
+      text-align: center;
+      color: var(--ink-0);
+      box-shadow: var(--shadow-card);
+      flex-shrink: 0;
+    }
+
+    .qr-box img {
+      width: 126px;
+      height: 126px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .qr-cap {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .copy-toast {
+      font-size: 12px;
+      color: var(--ok);
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    footer {
+      padding: 12px 18px;
+      border-radius: var(--r-md);
+      background: var(--paper-card);
+      border: 1px solid var(--line-1);
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    /* ---------------- 7. 响应式适配（390px 严格零溢出） ---------------- */
+    @media (max-width: 1020px) {
+      .base-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .hook-card { grid-template-columns: minmax(0, 1fr); }
+      .kpis.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .masthead__inner { padding: 10px 14px; gap: 8px; }
+      .masthead__left { width: 100%; justify-content: space-between; gap: 8px; }
+      .brand-name { font-size: 13.5px; }
+      .nav-strip { width: 100%; }
+      .wrap { padding: 14px 14px 44px; gap: 15px; }
+      .ed-hero { padding: 18px 16px; border-radius: var(--r-lg); gap: 14px; }
+      h1 { font-size: 22.5px; }
+      .sub { font-size: 13.5px; }
+      .top-btns { width: 100%; }
+      .top-btns button { flex: 1; font-size: 12px; padding: 8px 10px; }
+      .mode-tabs { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .mode-tab { padding: 11px 14px; }
+      .mode-tab b { font-size: 15px; }
+      .base-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; gap: 10px; }
+      .card { padding: 15px 14px; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .kpis > .kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .kpi { padding: 12px 13px; }
+      .kpi .num { font-size: 17.5px; }
+      .hero { padding: 15px 16px; }
+      .hero .big { font-size: 26px; }
+      .hero__delta { text-align: left; }
+      .verdict { padding: 15px 16px; }
+      .v-big { font-size: 25px; }
+      .calib-warn { padding: 15px 16px; }
+      .hook-card { padding: 18px 16px; gap: 14px; }
+      .qr-box { display: flex; align-items: center; justify-content: center; gap: 14px; text-align: left; }
+      .qr-box img { margin: 0; width: 104px; height: 104px; }
+    }
+
+    @media print {
+      body::before,
+      .masthead,
+      .top-btns,
+      .mode-tabs,
+      .hook-btns,
+      .copy-toast {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .wrap {
+        padding: 0 !important;
+      }
+      .card, .hero, .base-bar, .calib-warn, .ed-hero, .hook-card, .verdict, .kpi {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. 统一暖白吸顶顶栏 -->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__left">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-seal" aria-hidden="true">
+            <span class="brand-seal__dot"></span>
+            <span class="brand-seal__orb"></span>
+          </span>
+          <span class="brand-name">超哥 AI 企业服务 · 老板自测体检箱</span>
+        </a>
+        <a class="nav-pill nav-pill--back" href="../index.html" title="返回超哥 AI 企业服务总入口">← 返回总入口</a>
+      </div>
+
+      <nav class="nav-strip" aria-label="老板自测体检箱工具切换">
+        <a class="nav-pill" href="./01_3分钟现场诊断仪.html" title="T1｜3 分钟现场诊断仪（漏钱雷达）">T1 经营体检</a>
+        <a class="nav-pill nav-pill--active" href="./05_盈利红线与现金谷底双模滑杆器.html" aria-current="page" title="T2｜盈利红线与现金谷底双模滑杆器">T2 盈利现金流</a>
+        <a class="nav-pill" href="./06_5样数据原料与人肉炸弹自检卡.html" title="T3｜5 样数据原料与关键岗位依赖自检卡">T3 原料自检</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 2. 杂志式 Hero 区 -->
+    <section class="ed-hero">
+      <div class="ed-hero__text">
+        <div class="kicker">TOOL 02 · PROFIT REDLINE &amp; CASH VALLEY SIMULATOR</div>
+        <h1>盈利红线与现金谷底双模滑杆器</h1>
+        <div class="sub">不用花几十万买传统 BI——改下方 6 个经营基数、拖动滑杆，10 秒算清「投流会不会越投越亏 / 月中现金会不会断流」或「大客户压价拉账期到底赚没赚钱」。</div>
+      </div>
+      <div class="top-btns">
+        <button type="button" class="suite-pill" onclick="document.getElementById('hookCard').scrollIntoView({behavior:'smooth'})">口径拿不准？加微信免费复核</button>
+        <button type="button" class="btn primary" onclick="window.print()">打印 / 存为 PDF 发合伙人</button>
+      </div>
+    </section>
+
+    <!-- 3. 双模切换 Tab -->
+    <div class="mode-tabs" role="tablist" aria-label="双模测算切换">
+      <button type="button" class="mode-tab on" id="tabAd" onclick="switchMode('ad')" role="tab" aria-selected="true">
+        <b>模式一｜投流盈亏红线与 31 天现金流谷底</b>
+        <span>适合电商、餐饮门店、本地生活、高客单投流生意</span>
+      </button>
+      <button type="button" class="mode-tab" id="tabB2b" onclick="switchMode('b2b')" role="tab" aria-selected="false">
+        <b>模式二｜大客户压价、拉账期与利润蚕食瀑布</b>
+        <span>适合轻制造、批发贸易、B2B 工程与企服接单谈判</span>
+      </button>
+    </div>
+
+    <!-- ================================================================
+         模式一：投流盈亏 + 31 天现金流谷底
+         ================================================================ -->
+    <section class="panel active" id="panel-ad" role="tabpanel">
+      <div class="base-bar">
+        <div class="bf"><label for="adName">门店代号</label><input id="adName" type="text" value="门店 A" readonly></div>
+        <div class="bf"><label for="adRev">月基础营收（万元）</label><input id="adRev" type="number" step="1" min="1" value="60"></div>
+        <div class="bf"><label for="adGm">牌面毛利率（%）</label><input id="adGm" type="number" step="1" min="5" max="95" value="52"></div>
+        <div class="bf"><label for="adComm">平台佣金 / 退换损耗（%）</label><input id="adComm" type="number" step="0.5" min="0" max="50" value="5"></div>
+        <div class="bf"><label for="adFixed">月固定开销：房租+人工（万）</label><input id="adFixed" type="number" step="0.5" min="0" value="24"></div>
+        <div class="bf"><label for="adOpen">月初账上现金（万元）</label><input id="adOpen" type="number" step="1" min="0" value="18"></div>
+      </div>
+
+      <div class="layout">
+        <div class="card">
+          <h2>投流预算与 ROI 调节</h2>
+          <div class="seg">
+            <button type="button" id="btnRev" class="on" onclick="setAdMode('revenue')">按收入比例定预算</button>
+            <button type="button" id="btnPrf" onclick="setAdMode('profit')">按利润比例定预算</button>
+          </div>
+          <p class="hint" id="adHint"></p>
+          <div class="ctrl">
+            <div class="ctrl-head"><label for="adRatio">投流预算比例</label><span class="val" id="adRatioVal">10%</span></div>
+            <input type="range" id="adRatio" min="1" max="25" step="1" value="10">
+            <div class="scale"><span>1%</span><span>12%</span><span>25%</span></div>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-head"><label for="adRoi">投流产出 ROI（1 元回几元）</label><span class="val" id="adRoiVal">1.50</span></div>
+            <input type="range" id="adRoi" min="0.5" max="4.0" step="0.05" value="1.50">
+            <div class="scale"><span>0.5</span><span id="adBeScale">平衡点</span><span>4.0</span></div>
+          </div>
+          <div class="bench bad" id="adBench"></div>
+        </div>
+
+        <div class="right">
+          <div class="kpis">
+            <div class="kpi"><div class="lbl">本月投流现金支出</div><div class="num neu" id="kSpend">—</div><div class="note" id="kSpendNote">—</div></div>
+            <div class="kpi"><div class="lbl">投流带来成交 GMV</div><div class="num neu" id="kGmv">—</div><div class="note" id="kGmvNote">—</div></div>
+            <div class="kpi"><div class="lbl">投流净赚 / 净亏</div><div class="num" id="kCont">—</div><div class="note">毛利 − 佣金损耗 − 投流费</div></div>
+          </div>
+
+          <div class="hero">
+            <div>
+              <div class="lbl">投流后月净利润</div>
+              <div class="big" id="hNet">—</div>
+              <div class="meta" id="hMeta">—</div>
+            </div>
+            <div class="hero__delta">
+              <div class="hero__delta-val" id="hDelta">—</div>
+              <div class="hero__delta-sub" id="hBaseLabel">—</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>31 天模拟现金余额（含 1 日房租投流 / 15 日发薪 / 25 日货款 谷底预警）</h2>
+            <div class="svg-stage">
+              <svg id="adChart" viewBox="0 0 720 236" role="img" aria-label="31天现金余额走势图"></svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>不同投放打法对比</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>方案</th><th>月投流费</th><th>带来GMV</th><th>月总营收</th><th>月净利润</th><th>净利率</th></tr>
+                </thead>
+                <tbody id="adTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         模式二：B2B 大客户压价、拉账期与利润蚕食瀑布
+         ================================================================ -->
+    <section class="panel" id="panel-b2b" role="tabpanel">
+      <div class="base-bar">
+        <div class="bf"><label for="bName">订单代号</label><input id="bName" type="text" value="订单 A" readonly></div>
+        <div class="bf"><label for="bAmt">合同总金额（万元）</label><input id="bAmt" type="number" step="5" min="1" value="100"></div>
+        <div class="bf"><label for="bGm">标准报价毛利率（%）</label><input id="bGm" type="number" step="1" min="5" max="90" value="28"></div>
+        <div class="bf"><label for="bBaseDays">常规交货账期（天）</label><input id="bBaseDays" type="number" step="5" min="0" value="30"></div>
+        <div class="bf"><label for="bRate">年化资金垫资成本（%）</label><input id="bRate" type="number" step="0.5" min="0" max="30" value="8"></div>
+        <div class="bf"><label for="bBaseLoss">常规交付 / 管理损耗（%）</label><input id="bBaseLoss" type="number" step="0.5" min="0" max="30" value="3"></div>
+      </div>
+
+      <div class="layout">
+        <div class="card">
+          <h2>客户压价与账期谈判滑杆</h2>
+          <div class="ctrl">
+            <div class="ctrl-head"><label for="sDisc">① 客户要求压价让利</label><span class="val" id="vDisc">5.0%</span></div>
+            <input type="range" id="sDisc" min="0" max="20" step="0.5" value="5">
+            <div class="scale"><span>0% 原价</span><span>10%</span><span>20%</span></div>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-head"><label for="sExtraDays">② 要求拉长额外账期</label><span class="val" id="vExtraDays">45 天</span></div>
+            <input type="range" id="sExtraDays" min="0" max="150" step="5" value="45">
+            <div class="scale"><span>0天</span><span>60天</span><span>150天</span></div>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-head"><label for="sExtraLoss">③ 额外定制 / 返工损耗</label><span class="val" id="vExtraLoss">2.0%</span></div>
+            <input type="range" id="sExtraLoss" min="0" max="15" step="0.5" value="2">
+            <div class="scale"><span>0%</span><span>7%</span><span>15%</span></div>
+          </div>
+          <div class="sens" id="sensBox"></div>
+        </div>
+
+        <div class="right">
+          <div class="verdict green" id="verdictBox">
+            <div>
+              <div class="v-title" id="vTitle">—</div>
+              <div class="v-desc" id="vDesc">—</div>
+            </div>
+            <div style="text-align:right">
+              <div class="v-big" id="vBig">—</div>
+              <div style="font-size:12px;color:var(--ink-2);">扣完资金与损耗实赚净利</div>
+            </div>
+          </div>
+
+          <div class="kpis c4">
+            <div class="kpi"><div class="lbl">压价后实收合同款</div><div class="num neu" id="kRealAmt">—</div><div class="note" id="kDiscAmt">—</div></div>
+            <div class="kpi"><div class="lbl">总回款账期</div><div class="num warn" id="kTotDays">—</div><div class="note" id="kPeakCash">—</div></div>
+            <div class="kpi"><div class="lbl">账期垫资资金成本</div><div class="num neg" id="kFinCost">—</div><div class="note">白白吃掉利润</div></div>
+            <div class="kpi"><div class="lbl">最终真实净利率</div><div class="num" id="kNetRate">—</div><div class="note" id="kBaseNetRate">—</div></div>
+          </div>
+
+          <div class="card">
+            <h2>利润蚕食瀑布图（标准毛利是怎么一步步被吃光的）</h2>
+            <div class="svg-stage">
+              <svg id="wfChart" viewBox="0 0 720 228" role="img" aria-label="B2B大客户利润蚕食瀑布图"></svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>现场 3 档谈判反制方案对比</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>谈判方案</th><th>实收金额</th><th>总账期</th><th>垫资+损耗</th><th>实赚净利</th><th>真实净利率</th></tr>
+                </thead>
+                <tbody id="bTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 黄金临界点 · 口径待真数校准提醒 -->
+    <section class="calib-warn" aria-label="待真数校准项提示">
+      <span class="calib-warn__tag">待真数校准提示</span>
+      <b>单月简算口径与财务实结存在 10%–25% 偏差：</b>当前滑杆器仅按“单月平均毛利率与单一损耗”做快速本地自测，尚未纳入贵司真实业务中的<b>多 SKU 退货率差异、跨月阶梯返利冲档、赠品与达人成本、以及跨期费用公摊</b>。想拿自家近 30 天脱敏流水跑出真正对平财务总账的「轻量经营看板」，可复制本次测算摘要联系超哥免费核对一次口径。
+    </section>
+
+    <!-- 5. 暖白编辑风收口名片卡 -->
+    <section class="hook-card" id="hookCard" aria-label="免费体检复核通道">
+      <div>
+        <h3>算完了，拿不准真实口径或想做成自家轻量看板？</h3>
+        <p>单页自测帮你快速看清红线；真正让财务与运营每天自动盯住亏损单与现金谷底，还需按 <b>GAIN 落地路径（标准化 → 数据化 → 智能化）</b>补齐 3 步现场交付：</p>
+        <ul>
+          <li>多平台与多表原始导出账的主键清洗、退单与返利口径统一；</li>
+          <li>写死「确定性脚本算账 + 智能引擎叙述」防数值翻车校验护栏；</li>
+          <li>嵌入财务与运营日常工位，压成每天 ≤3 步顺手用的经营驾驶舱。</li>
+        </ul>
+      </div>
+
+      <div class="hook-cta-box">
+        <div style="font-weight:700;color:var(--ink-0);font-size:14px;">添加超哥微信预约 1 对 1 初步经营复核</div>
+        <div style="font-size:12.5px;color:var(--ink-2);">微信号：<b id="hWechat" class="mono" style="color:var(--accent);">acg0401</b>（备注：<span id="hRemark" style="color:var(--ink-0);font-weight:600;">体检复核</span>）</div>
+        <div class="hook-btns">
+          <button type="button" class="hbtn hbtn-p" onclick="copyWechat()">一键复制微信号 acg0401</button>
+          <button type="button" class="hbtn hbtn-s" onclick="copySummary()">一键复制本次脱敏测算摘要（加微直接发）</button>
+        </div>
+        <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="qr-box" id="qrSlot">
+        <img src="./wechat_qr.png" alt="超哥微信二维码 acg0401">
+        <div class="qr-cap">扫码加微信 · 备注体检复核</div>
+      </div>
+    </section>
+
+    <footer>
+      <b>防泄密本地算账说明：</b>本工具全部计算由浏览器本地确定性公式完成，零网络请求、绝不上传您的经营数字；初步复核仅用于帮您判断优先级与轻量落地路径，不含免费入企深度调研与定制开发。所属体系：<b>超哥 AI 企业服务 · GAIN 企业 AI 落地法</b>。
+    </footer>
+  </main>
+
+  <script>
+    const AUTHOR_HOOK = {
+      wechatId: 'acg0401',
+      wechatRemark: '体检复核'
+    };
+
+    let curTab = 'ad';
+    let adMode = 'revenue', adRatio = 0.10, adRoi = 1.50;
+    const fmt = n => Math.round(n).toLocaleString('zh-CN');
+    const fmtYuan = n => (n < 0 ? '-¥' : '¥') + fmt(Math.abs(n));
+    const pct = n => (n * 100).toFixed(1) + '%';
+    let adSnap = null, b2bSnap = null;
+
+    function numVal(id, def) {
+      const v = document.getElementById(id).value;
+      return (v === '' || isNaN(+v)) ? def : +v;
+    }
+
+    function switchMode(t) {
+      curTab = t;
+      const isAd = t === 'ad';
+      document.getElementById('tabAd').classList.toggle('on', isAd);
+      document.getElementById('tabAd').setAttribute('aria-selected', String(isAd));
+      document.getElementById('tabB2b').classList.toggle('on', !isAd);
+      document.getElementById('tabB2b').setAttribute('aria-selected', String(!isAd));
+      document.getElementById('panel-ad').classList.toggle('active', isAd);
+      document.getElementById('panel-b2b').classList.toggle('active', !isAd);
+    }
+
+    function setAdMode(m) {
+      adMode = m;
+      document.getElementById('btnRev').classList.toggle('on', m === 'revenue');
+      document.getElementById('btnPrf').classList.toggle('on', m === 'profit');
+      renderAd();
+    }
+
+    function getAdCfg() {
+      const name = document.getElementById('adName').value.trim() || '当前企业';
+      const baseRev = Math.max(1, numVal('adRev', 60)) * 10000;
+      const gmRate = Math.min(0.95, Math.max(0.05, numVal('adGm', 52) / 100));
+      const commRate = Math.min(0.50, Math.max(0, numVal('adComm', 5) / 100));
+      const fixed = Math.max(0, numVal('adFixed', 24)) * 10000;
+      const opening = Math.max(0, numVal('adOpen', 18)) * 10000;
+      const contribRate = gmRate - commRate;
+      const baseNet = baseRev * contribRate - fixed;
+      const breakEvenRoi = contribRate>0 ? 1 / contribRate : null;
+      return { name, baseRev, gmRate, commRate, fixed, opening, contribRate, baseNet, breakEvenRoi };
+    }
+
+    function compAd(cfg, m, rt, rVal) {
+      const base = m === 'revenue' ? cfg.baseRev : Math.max(0, cfg.baseNet);
+      const spend = base * rt;
+      const gmv = spend * rVal;
+      const adGross = gmv * cfg.gmRate;
+      const adComm = gmv * cfg.commRate;
+      const contribution = adGross - adComm - spend;
+      const revenue = cfg.baseRev + gmv;
+      const net = cfg.baseNet + contribution;
+      return { spend, gmv, contribution, revenue, net, margin: revenue > 0 ? net / revenue : 0 };
+    }
+
+    function cashflow(cfg, r) {
+      const W = [0.9, 0.9, 1.0, 1.1, 1.5, 1.7, 1.4];
+      const unit = r.revenue / (4 * 8.5 + 2.8);
+      let bal = cfg.opening;
+      const s = [];
+      for (let i = 1; i <= 31; i++) {
+        const dr = unit * W[(i - 1) % 7];
+        const infl = dr * (1 - cfg.commRate);
+        let outf = dr * (1 - cfg.gmRate) * 0.35;
+        if (i === 1) outf += cfg.fixed * 0.35 + r.spend;
+        if (i === 15) outf += cfg.fixed * 0.65;
+        if (i === 25) outf += r.revenue * (1 - cfg.gmRate) * 0.65;
+        bal += infl - outf;
+        s.push({ day: i, bal });
+      }
+      return s;
+    }
+
+    function drawAdChart(series, opening) {
+      const svg = document.getElementById('adChart');
+      const X0 = 60, Y0 = 196, W = 636, H = 154;
+      const bals = series.map(x => x.bal);
+      let lo = Math.min(...bals, opening, 0);
+      let hi = Math.max(...bals, opening);
+      const pad = Math.max((hi - lo) * 0.18, 15000);
+      lo = Math.floor((lo - pad) / 20000) * 20000;
+      hi = Math.ceil((hi + pad) / 20000) * 20000;
+      const span = (hi - lo) || 1;
+      const x = i => X0 + (i / 31) * W;
+      const y = v => Y0 - ((v - lo) / span) * H;
+
+      let grid = '', labels = '';
+      for (let k = 0; k <= 4; k++) {
+        const v = lo + (span * k) / 4;
+        const yy = y(v);
+        grid += `<line x1="${X0}" y1="${yy.toFixed(1)}" x2="${X0 + W}" y2="${yy.toFixed(1)}" stroke="#e6dfd3" stroke-dasharray="3,4"/>`;
+        labels += `<text x="${X0 - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#78716c" font-family="var(--ff-mono)">${(v / 10000).toFixed(0)}万</text>`;
+      }
+
+      let pts = `${X0},${y(opening).toFixed(1)} `;
+      series.forEach((s, i) => { pts += `${x(i + 1).toFixed(1)},${y(s.bal).toFixed(1)} `; });
+
+      const low = series.reduce((a, b) => a.bal < b.bal ? a : b);
+      const marks = [1, 15, 25].map(d =>
+        `<circle cx="${x(d).toFixed(1)}" cy="${y(series[d - 1].bal).toFixed(1)}" r="4.5" fill="#ffffff" stroke="#b91c1c" stroke-width="2.4"/>`
+      ).join('');
+      const xt = [1, 5, 10, 15, 20, 25, 31].map(d =>
+        `<text x="${x(d).toFixed(1)}" y="${Y0 + 21}" text-anchor="middle" font-size="11" fill="#78716c" font-family="var(--ff-mono)">${d}日</text>`
+      ).join('');
+      const zl = lo < 0 && hi > 0
+        ? `<line x1="${X0}" y1="${y(0).toFixed(1)}" x2="${X0 + W}" y2="${y(0).toFixed(1)}" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="5,4"/>`
+        : '';
+
+      const lowText = `最低(${low.day}日) ${fmtYuan(low.bal)}`;
+      const pillW = Math.max(132, lowText.length * 7.4 + 16);
+      const lx = Math.max(X0 + 6, Math.min(X0 + W - pillW - 4, x(low.day) - pillW / 2));
+      const ly = Math.max(14, Math.min(Y0 - 30, y(low.bal) - 28));
+
+      svg.innerHTML = `<defs>
+        <linearGradient id="cashWarmArea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c25934" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#c25934" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      ${grid}${labels}${zl}
+      <polygon points="${X0},${Y0} ${pts.trim()} ${X0 + W},${Y0}" fill="url(#cashWarmArea)"/>
+      <polyline points="${pts.trim()}" fill="none" stroke="#c25934" stroke-width="2.4" stroke-linejoin="round"/>
+      ${marks}
+      <rect x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${pillW.toFixed(1)}" height="22" rx="6" fill="#ffffff" stroke="rgba(185,28,28,0.32)" stroke-width="1"/>
+      <text x="${(lx + pillW / 2).toFixed(1)}" y="${(ly + 14.5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c" font-family="var(--ff-mono)">${lowText}</text>
+      <line x1="${X0}" y1="${Y0}" x2="${X0 + W}" y2="${Y0}" stroke="#d8cfc0" stroke-width="1.2"/>
+      ${xt}`;
+    }
+
+    function renderAd() {
+      const cfg = getAdCfg();
+      const r = compAd(cfg, adMode, adRatio, adRoi);
+      const series = cashflow(cfg, r);
+      const low = series.reduce((a, b) => a.bal < b.bal ? a : b);
+      adSnap = { cfg, r, low };
+
+      document.getElementById('adBeScale').textContent = (cfg.breakEvenRoi===null?'无有限值':cfg.breakEvenRoi.toFixed(2)) + ' 平衡';
+      document.getElementById('adRatioVal').textContent = (adRatio * 100).toFixed(0) + '%';
+      document.getElementById('adRoiVal').textContent = adRoi.toFixed(2);
+      document.getElementById('adHint').textContent = adMode === 'revenue'
+        ? `预算基数 = 月基础营收 ${fmtYuan(cfg.baseRev)}`
+        : (cfg.baseNet <= 0 ? `不投流已亏损 ${fmtYuan(cfg.baseNet)}（按利润可分配预算为 ¥0）` : `预算基数 = 不投流净利 ${fmtYuan(cfg.baseNet)}`);
+
+      document.getElementById('kSpend').textContent = fmtYuan(r.spend);
+      document.getElementById('kSpendNote').textContent = '占总营收 ' + pct(r.revenue > 0 ? r.spend / r.revenue : 0);
+      document.getElementById('kGmv').textContent = fmtYuan(r.gmv);
+      document.getElementById('kGmvNote').textContent = '占总营收 ' + pct(r.revenue > 0 ? r.gmv / r.revenue : 0);
+
+      const ce = document.getElementById('kCont');
+      ce.textContent = (r.contribution >= 0 ? '+' : '-') + '¥' + fmt(Math.abs(r.contribution));
+      ce.className = 'num ' + (r.contribution >= 0 ? 'pos' : 'neg');
+
+      const hn = document.getElementById('hNet');
+      hn.textContent = fmtYuan(r.net);
+      hn.className = 'big ' + (r.net < 0 ? 'neg' : r.net >= cfg.baseNet ? 'pos' : 'neu');
+      document.getElementById('hMeta').textContent = `净利率 ${pct(r.margin)} ｜ 31天最低现金(${low.day}日) ${fmtYuan(low.bal)}`;
+
+      const hd = document.getElementById('hDelta');
+      hd.textContent = (r.contribution >= 0 ? '+' : '-') + '¥' + fmt(Math.abs(r.contribution));
+      hd.className = 'hero__delta-val ' + (r.contribution >= 0 ? 'pos' : 'neg');
+      document.getElementById('hBaseLabel').textContent = '相对不投流净利 ' + fmtYuan(cfg.baseNet);
+
+      const b = document.getElementById('adBench');
+      if(cfg.breakEvenRoi===null){b.className='bench bad';b.textContent='边际贡献率不为正，单靠增加广告成交额无法回本。请先核对毛利和平台费用。'}else if (adRoi >= cfg.breakEvenRoi) {
+        b.className = 'bench good';
+        b.innerHTML = `<b>● 越过盈亏平衡线（ROI ${adRoi.toFixed(2)} ≥ ${(cfg.breakEvenRoi===null?'无有限值':cfg.breakEvenRoi.toFixed(2))}）</b><br>每投 1 元净赚 ¥${(adRoi * cfg.contribRate - 1).toFixed(2)}，且 31 天最低现金 ${fmtYuan(low.bal)}。`;
+      } else {
+        b.className = 'bench bad';
+        b.innerHTML = `<b>● 低于盈亏平衡 ROI ${(cfg.breakEvenRoi===null?'无有限值':cfg.breakEvenRoi.toFixed(2))}！</b><br>每投 1 元净亏 ¥${(1 - adRoi * cfg.contribRate).toFixed(2)}，投得越多亏得越狠！`;
+      }
+
+      drawAdChart(series, cfg.opening);
+
+      const rows = [
+        { name: '不投流（基线）', s: compAd(cfg, adMode, 0, adRoi) },
+        { name: '按利润 10%', s: compAd(cfg, 'profit', 0.1, adRoi) },
+        { name: '按收入 10%', s: compAd(cfg, 'revenue', 0.1, adRoi) },
+        { name: '当前测算参数', s: r, cur: true }
+      ];
+      document.getElementById('adTbody').innerHTML = rows.map(row =>
+        `<tr class="${row.cur ? 'cur' : ''}"><td>${row.name}</td><td>${fmtYuan(row.s.spend)}</td><td>${fmtYuan(row.s.gmv)}</td><td>${fmtYuan(row.s.revenue)}</td><td class="${row.s.net < 0 ? 'neg' : row.s.net >= cfg.baseNet ? 'pos' : ''}">${fmtYuan(row.s.net)}</td><td>${pct(row.s.margin)}</td></tr>`
+      ).join('');
+    }
+
+    function getB2bCfg() {
+      return {
+        name: document.getElementById('bName').value.trim() || '大客户订单',
+        amt: Math.max(1, numVal('bAmt', 100)) * 10000,
+        gm: Math.min(0.90, Math.max(0.05, numVal('bGm', 28) / 100)),
+        baseDays: Math.max(0, numVal('bBaseDays', 30)),
+        rate: Math.max(0, numVal('bRate', 8) / 100),
+        baseLoss: Math.max(0, numVal('bBaseLoss', 3) / 100)
+      };
+    }
+
+    function compB2b(cfg, disc, ed, el, prep = 0) {
+      const cost = cfg.amt * (1 - cfg.gm);
+      const stdGross = cfg.amt * cfg.gm;
+      const discAmt = cfg.amt * disc;
+      const realAmt = cfg.amt - discAmt;
+      const totDays = cfg.baseDays + ed;
+      const peakCash = Math.max(0, cost - realAmt * prep);
+      const finCost = peakCash * cfg.rate * (totDays / 365);
+      const lossAmt = realAmt * (cfg.baseLoss + el);
+      const net = realAmt - cost - finCost - lossAmt;
+      return { cost, stdGross, discAmt, realAmt, totDays, peakCash, finCost, lossAmt, net, netRate: realAmt > 0 ? net / realAmt : 0 };
+    }
+
+    function drawWaterfall(r) {
+      const svg = document.getElementById('wfChart');
+      const bars = [
+        { lbl: '标准毛利', val: r.stdGross, color: '#292524', t: 'b' },
+        { lbl: '压价让利', val: -r.discAmt, color: '#b91c1c', t: 'n' },
+        { lbl: '垫资利息', val: -r.finCost, color: '#c25934', t: 'n' },
+        { lbl: '交付损耗', val: -r.lossAmt, color: '#b45309', t: 'n' },
+        { lbl: '实赚净利', val: r.net, color: r.net >= 0 ? '#2d6a4f' : '#b91c1c', t: 'f' }
+      ];
+      const maxV = Math.max(r.stdGross, 10000);
+      const minV = Math.min(0, r.net) - maxV * 0.14;
+      const span = maxV * 1.18 - minV;
+      const X0 = 44, Y0 = 186, W = 636, H = 148;
+      const y = v => Y0 - ((v - minV) / span) * H;
+      const bw = 78;
+      const gap = (W - bw * 5) / 6;
+
+      let html = `<line x1="${X0}" y1="${y(0).toFixed(1)}" x2="${X0 + W}" y2="${y(0).toFixed(1)}" stroke="#1c1917" stroke-width="1.2" opacity="0.5"/>`;
+      let run = r.stdGross;
+      const endYList = [];
+
+      bars.forEach((b, i) => {
+        const x = X0 + gap * (i + 1) + bw * i;
+        let topV, botV, endV;
+        if (b.t === 'b') {
+          topV = b.val; botV = 0; endV = b.val;
+        } else if (b.t === 'f') {
+          topV = Math.max(0, b.val); botV = Math.min(0, b.val); endV = b.val;
+        } else {
+          topV = run; botV = run + b.val; run = botV; endV = botV;
+          if (topV < botV) { const tmp = topV; topV = botV; botV = tmp; }
+        }
+        endYList.push({ x, yEnd: y(endV) });
+
+        if (i > 0) {
+          const prev = endYList[i - 1];
+          html += `<line x1="${(prev.x + bw).toFixed(1)}" y1="${prev.yEnd.toFixed(1)}" x2="${x.toFixed(1)}" y2="${prev.yEnd.toFixed(1)}" stroke="#a8a29e" stroke-width="1.2" stroke-dasharray="3,3"/>`;
+        }
+
+        const yy = y(topV);
+        const hh = Math.max(3, y(botV) - y(topV));
+        const ty = b.val >= 0 ? Math.max(16, yy - 7) : Math.min(Y0 + 14, y(botV) + 15);
+        const valStr = `${b.val >= 0 ? '' : '-'}¥${(Math.abs(b.val) / 10000).toFixed(1)}万`;
+        html += `<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${bw}" height="${hh.toFixed(1)}" rx="5" fill="${b.color}"/>`;
+        html += `<text x="${(x + bw / 2).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${b.color}" font-family="var(--ff-mono)">${valStr}</text>`;
+        html += `<text x="${(x + bw / 2).toFixed(1)}" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="#292524">${b.lbl}</text>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function renderB2b() {
+      const cfg = getB2bCfg();
+      const disc = +document.getElementById('sDisc').value / 100;
+      const ed = +document.getElementById('sExtraDays').value;
+      const el = +document.getElementById('sExtraLoss').value / 100;
+
+      document.getElementById('vDisc').textContent = (disc * 100).toFixed(1) + '%';
+      document.getElementById('vExtraDays').textContent = ed + ' 天';
+      document.getElementById('vExtraLoss').textContent = (el * 100).toFixed(1) + '%';
+
+      const r = compB2b(cfg, disc, ed, el, 0);
+      const baseR = compB2b(cfg, 0, 0, 0, 0);
+      const per10 = r.cost * cfg.rate * (10 / 365);
+      b2bSnap = { cfg, r, per10, disc, ed };
+
+      document.getElementById('sensBox').innerHTML =
+        `<b>老板谈判敏感度速查：</b><br>• 账期每多放 <b>10 天</b>，垫资成本白扔 <b class="mono">${fmtYuan(per10)}</b>；<br>• 每压价 <b>1 个点</b>，实赚净利直砍 <b class="mono">${fmtYuan(cfg.amt * 0.01 * (1 - cfg.baseLoss - el))}</b>；<br>• 本单峰值垫资高达 <b class="mono">${fmtYuan(r.peakCash)}</b>。`;
+
+      const vb = document.getElementById('verdictBox');
+      if (r.net <= 0) {
+        vb.className = 'verdict red';
+        document.getElementById('vTitle').textContent = '实际倒贴亏钱！立刻拒签或强制换条件';
+        document.getElementById('vDesc').textContent = '压价 + 拉长账期资金利息 + 返工损耗已吞光全部标准毛利。';
+      } else if (r.netRate < 0.06) {
+        vb.className = 'verdict amber';
+        document.getElementById('vTitle').textContent = '逼近微利警戒线（真实净利率 < 6%）';
+        document.getElementById('vDesc').textContent = '稍有回款逾期或返工即变亏本，建议用下方「30% 预付 / 缩账期」反制！';
+      } else {
+        vb.className = 'verdict green';
+        document.getElementById('vTitle').textContent = '净利处于安全区（建议仍锁定 30% 预付）';
+        document.getElementById('vDesc').textContent = '留足抗风险安全垫，可继续压低峰值垫资占用。';
+      }
+
+      document.getElementById('vBig').textContent = fmtYuan(r.net);
+      document.getElementById('kRealAmt').textContent = fmtYuan(r.realAmt);
+      document.getElementById('kDiscAmt').textContent = '让利 -¥' + fmt(r.discAmt);
+      document.getElementById('kTotDays').textContent = r.totDays + ' 天';
+      document.getElementById('kPeakCash').textContent = '峰值垫资 ' + fmtYuan(r.peakCash);
+      document.getElementById('kFinCost').textContent = '-¥' + fmt(r.finCost);
+
+      const kn = document.getElementById('kNetRate');
+      kn.textContent = (r.netRate * 100).toFixed(1) + '%';
+      kn.className = 'num ' + (r.netRate >= 0.06 ? 'pos' : r.netRate > 0 ? 'warn' : 'neg');
+      document.getElementById('kBaseNetRate').textContent = '原价净利率 ' + (baseR.netRate * 100).toFixed(1) + '%';
+
+      drawWaterfall(r);
+
+      const rows = [
+        { name: '标准原条件（基线）', s: baseR },
+        { name: '当前客户条件（全妥协）', s: r, cur: true },
+        { name: '反制：减半额外账期 + 30% 预付', s: compB2b(cfg, disc, Math.round(ed / 2), el, 0.3) },
+        { name: '反制：少让 2 点换保原账期', s: compB2b(cfg, Math.max(0, disc - 0.02), 0, el, 0.2) }
+      ];
+      document.getElementById('bTbody').innerHTML = rows.map(row =>
+        `<tr class="${row.cur ? 'cur' : ''}"><td>${row.name}</td><td>${fmtYuan(row.s.realAmt)}</td><td>${row.s.totDays}天</td><td>-¥${fmt(row.s.finCost + row.s.lossAmt)}</td><td class="${row.s.net >= 0 ? 'pos' : 'neg'}">${fmtYuan(row.s.net)}</td><td>${(row.s.netRate * 100).toFixed(1)}%</td></tr>`
+      ).join('');
+    }
+
+    function copyText(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallbackCopy(txt, msg));
+      } else {
+        fallbackCopy(txt, msg);
+      }
+    }
+
+    function fallbackCopy(txt, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('请手动复制微信号：' + AUTHOR_HOOK.wechatId);
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('copyToast');
+      el.textContent = msg;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.textContent = ''; }, 3500);
+    }
+
+    function copyWechat() {
+      copyText(AUTHOR_HOOK.wechatId, `已复制微信号 ${AUTHOR_HOOK.wechatId}，添加请备注「${AUTHOR_HOOK.wechatRemark}」`);
+    }
+
+    function copySummary() {
+      let txt = '';
+      if (curTab === 'ad' && adSnap) {
+        const { cfg, r, low } = adSnap;
+        txt = `【盈利红线与现金流测算摘要｜发超哥复核口径】\n门店/企业：${cfg.name}｜月基础营收 ¥${(cfg.baseRev / 10000).toFixed(0)}万\n盈亏平衡 ROI：${(cfg.breakEvenRoi===null?'无有限值':cfg.breakEvenRoi.toFixed(2))}（当前设定 ${adRoi.toFixed(2)}）\n投流净损益：${r.contribution >= 0 ? '+' : '-'}¥${fmt(Math.abs(r.contribution))}｜投流后月净利：${fmtYuan(r.net)}｜31天现金谷底(${low.day}日)：${fmtYuan(low.bal)}\n诉求：想复核多 SKU 退货与返利口径如何装进轻量经营看板`;
+      } else if (b2bSnap) {
+        const { cfg, r, disc, ed } = b2bSnap;
+        txt = `【大客户账期与报价测算摘要｜发超哥复核口径】\n项目：${cfg.name}｜原合同 ¥${(cfg.amt / 10000).toFixed(0)}万\n客户条件：压价 ${(disc * 100).toFixed(1)}% + 总账期 ${r.totDays} 天（+${ed}天）\n实赚净利：${fmtYuan(r.net)}（真实净利率 ${(r.netRate * 100).toFixed(1)}%）｜垫资利息 ${fmtYuan(r.finCost)}\n诉求：想把这套报价防亏规则落成团队可用的轻量工具`;
+      }
+      copyText(txt, '已复制脱敏测算摘要！打开微信粘贴发给超哥即可');
+    }
+
+    document.getElementById('adRatio').oninput = e => { adRatio = +e.target.value / 100; renderAd(); };
+    document.getElementById('adRoi').oninput = e => { adRoi = +e.target.value; renderAd(); };
+    ['adName', 'adRev', 'adGm', 'adComm', 'adFixed', 'adOpen'].forEach(id => document.getElementById(id).addEventListener('input', renderAd));
+    ['bName', 'bAmt', 'bGm', 'bBaseDays', 'bRate', 'bBaseLoss', 'sDisc', 'sExtraDays', 'sExtraLoss'].forEach(id => document.getElementById(id).addEventListener('input', renderB2b));
+    renderAd();
+    renderB2b();
+  </script>
+</body>
+</html>

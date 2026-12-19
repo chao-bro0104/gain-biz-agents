@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>超哥 AI 企业服务 · 经营智能体</title>
+<meta name="description" content="从门店、利润、报价和销售问题出发。8 个经营智能体，免登录，在浏览器本地试算。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f6f1'/%3E%3Ccircle cx='11.5' cy='16' r='5' fill='%231c1917'/%3E%3Ccircle cx='20.5' cy='16' r='5' fill='%23c25934'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f9f7f1;--ink:#23221e;--light:#68655d;--soft:#ede9df;--line:#dfdbd0;--rust:#b84821;--brick:#a83c19;--green:#23624b;--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}a,button,summary{color:inherit;text-decoration:none;cursor:pointer}button,select,textarea{font:inherit;color:inherit}button{background:none;padding:0;border:0;text-align:inherit}a,button,input{touch-action:manipulation}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #be683e;outline-offset:3px}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.35}h2{font-size:30px;letter-spacing:-.025em}h3{font-size:20px}p{color:var(--light)}svg{display:block;flex:none}b,strong{font-weight:600}small{font-size:12px}.wrap{width:min(1160px,89%);margin-inline:auto}.row,.spread,.navlinks,.logo,.action,.choice,.kicker,.more{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.top{position:sticky;top:0;z-index:10;background:#f9f7f1f5;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.top>.wrap{height:74px}.logo{font:700 21px/1 var(--serif);letter-spacing:.018em;white-space:nowrap}.logo svg{width:34px;height:34px}.navlinks{gap:clamp(18px,2.5vw,42px);font-size:14px;color:#56534a}.navlinks a:hover,.more:hover,.reading:hover,.link:hover{color:var(--rust)}.action{justify-content:center;padding:11px 19px;border-radius:9px;background:var(--ink);color:white;font-size:14px;font-weight:550;line-height:1.5;min-height:44px;transition:background .16s}.action:hover{background:#433a31}.action.warm{background:var(--rust)}.action.warm:hover{background:#943417}.action.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}.action.alt:hover{background:white}.kicker{font:600 12px/1.5 var(--mono);color:var(--rust);letter-spacing:.105em}.kicker:before{content:"";width:22px;height:2px;background:currentColor}.shelf{background:radial-gradient(ellipse 52% 100% at 85% 55%,#f3e8d8 0,transparent 100%)}.opening{display:grid;grid-template-columns:1fr 1.09fr;align-items:center;gap:clamp(30px,6vw,98px);padding:54px 0 51px}.opening h1{margin:12px 0 9px;font-size:clamp(35px,3.68vw,53px);letter-spacing:-.045em;white-space:nowrap}.opening h1 em{color:var(--rust);font-style:normal}.opening .intro{font-size:15px}.choices{display:grid;gap:8px;margin:27px 0 20px}.choice{width:100%;padding:13px 16px;min-height:64px;gap:15px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.56);font-size:17px;font-weight:550;transition:background .18s,color .18s,border .18s}.choice svg{width:22px;color:var(--light)}.choice .end{margin-left:auto;width:17px}.choice:hover{background:#fff}.choice[aria-pressed=true]{color:#9d3818;border-color:#c56a48;background:#fff4eb;box-shadow:0 3px 9px #9552270b}.choice[aria-pressed=true] svg{color:var(--rust)}.more{font-size:14px;gap:7px;font-weight:550}.secondary{font-size:13px;color:var(--light)}.secondary a{display:inline-flex;align-items:center;gap:6px}.secondary a:hover{text-decoration:underline}.pad{padding:28px 31px 24px;border:1px solid #dcd7cc;border-radius:20px;background:#fffefa;box-shadow:0 1px 2px #53300d0a,0 14px 38px #53300d0e,0 4px 0 -1px #f4eee4,0 5px 0 #e2dacd;min-width:0}.padtop{padding-bottom:16px;border-bottom:1px solid #e9e3d9}.padtop h2{font:600 17px/1.5 -apple-system,"PingFang SC",sans-serif}.sample{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#79614a;background:#f4eee3;padding:3px 10px;border-radius:6px;white-space:nowrap}.statrow{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 15px;padding:10px 0 0}.statrow strong{font:550 46px/1.32 Georgia,serif;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}.statrow span{font-size:13px;color:var(--rust);font-weight:550}.chart{margin:2px 0 12px}.chart svg{width:100%;height:148px;overflow:visible}.chart text{font-family:-apple-system,"PingFang SC",sans-serif;fill:#777269;font-size:12px}.adjust{background:#f7f5ef;border-radius:11px;padding:13px 17px 11px}.adjust label{font-size:14px}.adjust output{font:600 17px var(--mono);color:var(--brick)}input[type=range]{display:block;width:100%;cursor:ew-resize;margin:4px 0 0;height:25px;accent-color:var(--rust);appearance:none;background:transparent}input[type=range]::-webkit-slider-runnable-track{height:5px;background:linear-gradient(to right,var(--rust) var(--pct),#e3ded3 var(--pct));border-radius:10px}input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;background:white;border:4px solid var(--rust);border-radius:50%;margin-top:-6.5px;box-shadow:0 1px 4px #9c654431}input[type=range]::-moz-range-track{height:5px;background:#e3ded3}.cue{font-size:13px;line-height:1.65;min-height:43px;margin:12px 0;color:#625d55}.pad .action{width:100%;justify-content:space-between;padding-inline:18px;min-height:46px}.feature{display:flex;align-items:center;gap:30px;background:#242720;color:#fffcf5;position:relative;isolation:isolate;border-radius:16px;overflow:hidden;padding:30px 36px}.feature .kicker{color:#edaf8e}.feature h2{font-size:26px;margin:7px 0 5px}.feature p{color:#d1d1c8;font-size:14px}.feature .action{background:#fff9ee;color:#302a23;margin-left:auto;flex:none}.feature .action:hover{background:#f7e0c3}.feature .etch{position:absolute;z-index:-1;right:6%;height:100%;width:auto;opacity:.32}.feature .text{max-width:72%}
+.band{padding:66px 0 0}.head{margin-bottom:23px;align-items:flex-end}.head h2{margin-top:7px}.head p{font-size:14px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.tile{min-width:0;background:#fffefa;border:1px solid var(--line);padding:20px;border-radius:14px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .18s,border-color .18s}.tile:hover{border-color:#cd9c88;box-shadow:0 5px 18px #6934100b}.tile .row{color:var(--rust);font-size:13px}.tile .row svg{width:21px}.tile h3{font-size:19px}.tile p{font-size:13px}.tile .foot{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;padding-top:5px}.tile a{font-weight:550;font-size:13px;display:inline-flex;align-items:center;gap:4px;border-bottom:1px solid #e7c4b5;padding:5px 0;color:var(--brick)}.tile a:hover{border-color:var(--rust)}.tools{display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0;border-block:1px solid var(--line);margin-top:22px}.tool{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:6px 22px}.tool+.tool{border-left:1px solid var(--line)}.tool small{color:var(--light);grid-column:1}.tool svg{grid-column:2;grid-row:1/3}.tool:hover{color:var(--rust)}.duo{display:grid;grid-template-columns:1fr 1fr;gap:6%}.reading{display:flex;align-items:center;justify-content:space-between;gap:13px;padding:15px 0;width:100%;border-top:1px solid var(--line);line-height:1.6;font-size:15px}.reading:last-child{border-bottom:1px solid var(--line)}.reading svg{width:17px;color:var(--rust)}.reading span{flex:1}.reading small{color:var(--light);font-size:12px}
+.review{background:#f0ece2;border:1px solid var(--line);padding:32px 36px;border-radius:18px;margin:60px auto 24px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}.review h2{margin:9px 0 4px}.review p{font-size:14px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 10px}.fields label{font-size:13px}.fields label:last-child{grid-column:span 2}select,textarea{display:block;width:100%;padding:10px 12px;border-radius:9px;border:1px solid #d9d3c7;background:#fffefa;font-size:14px;margin-top:5px;line-height:1.65}textarea{resize:vertical;min-height:106px}.actions{display:flex;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap}.review .actions small{color:var(--light)}.qr{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}.qr figure{padding:10px}.qr img{display:block;width:min(100%,152px);margin:0 auto 10px;border-radius:8px}.qr figcaption{font-weight:550}.qr small{display:block;color:var(--light)}.qr button{margin-top:5px;color:var(--brick);font-size:13px;padding:5px}.reviewaside{min-width:0}.reviewaside p{margin:15px 10px 0;font-size:13px}.bottom{padding:8px 0 30px;font-size:12px;color:var(--light)}.feedback{position:fixed;z-index:21;left:50%;transform:translateX(-50%);bottom:30px;background:#242720;color:white;padding:10px 18px;border-radius:14px;max-width:90%;width:max-content}.feedback:empty{display:none}dialog{width:min(720px,93%);border:none;max-height:88dvh;border-radius:18px;background:var(--bg);color:var(--ink);padding:0;overscroll-behavior:contain}dialog::backdrop{background:#25231ed1;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}dialog .spread{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 23px}dialog form button{display:block;width:40px;text-align:center;font-size:24px}#story{padding:22px 28px 32px}#story p{margin-block:10px 20px;color:#534f47}#story img{display:block;width:100%;border-radius:8px}#story h3{font-size:18px}
+@media(max-width:1020px){.wrap{width:92%}.tiles{grid-template-columns:1fr 1fr}.pad{padding:20px}.choice{font-size:15px}.opening{gap:28px}.navlinks{gap:18px}.review{gap:14px;padding:25px}.qr figure{padding:4px}.navlinks a:nth-child(3){display:none}}
+@media(max-width:810px){.navlinks{display:none}.opening,.review,.duo{grid-template-columns:1fr}.opening{max-width:630px;padding:32px 0 37px}.opening h1{font-size:39px}.choices{grid-template-columns:1fr 1fr;margin:20px 0 14px}.choice{padding:12px;gap:8px}.choice .end{display:none}.pad{padding:20px 24px}.duo{gap:38px}.review{gap:20px}.feature{padding:25px;display:block}.feature .text{max-width:none}.feature .action{width:fit-content;margin:22px 0 0}.feature .etch{right:-130px}.tools{grid-template-columns:1fr;padding:0}.tool+.tool{border-left:none;border-top:1px solid var(--line)}.tool{padding:14px 2px}.qr{max-width:380px;margin:auto}.head p{display:none}}
+@media(max-width:540px){.wrap{width:calc(100% - 32px)}html{scroll-padding-top:70px}.top>.wrap{height:60px}.top .action{font-size:12px;min-height:38px;padding:8px 13px}.logo{font-size:17px}.logo svg{width:27px;height:27px}.opening{gap:18px;padding:24px 0 32px}.opening h1{font-size:clamp(26px,7.75vw,38px);margin:8px 0 5px}.opening .intro{font-size:13px}.choice{padding:10px;min-height:49px;font-size:14px;gap:8px;border-radius:9px}.choice svg{width:18px}.choices{margin:15px 0 11px;gap:8px}.kicker{font-size:11px}.more,.secondary{font-size:12px}.pad{border-radius:15px;padding:16px}.padtop{padding-bottom:11px}.padtop h2{font-size:15px}.statrow{padding-top:9px;gap:4px 11px}.statrow strong{font-size:35px}.statrow span{font-size:12px}.chart svg{height:118px}.adjust{padding:10px 13px 6px}.cue{margin:10px 0}.feature{padding:22px}.feature h2,h2{font-size:23px}.feature p,.head p{font-size:13px}.feature .action{margin-top:14px}.tiles{gap:10px;grid-template-columns:1fr}.tile{padding:16px;gap:6px}.tile h3{font-size:18px}.band{padding-top:40px}.head{margin-bottom:16px}.review{margin-top:38px;padding:19px 15px}.qr{gap:6px}.reviewaside p{margin:13px 0 0}.fields{grid-template-columns:1fr}.fields label:last-child{grid-column:auto}.review textarea{min-height:146px}.bottom{font-size:11px}.bottom a{white-space:nowrap}#story{padding:18px}#story h2{font-size:21px}.reading{font-size:14px}.reading small{display:none}}
+@media(max-width:370px){.choice{font-size:13px;padding:9px 6px;gap:4px}.opening .intro{font-size:12px}.statrow strong{font-size:30px}.review .action{padding-inline:12px}.qr figcaption{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.choice .narrow{display:none}#reset{font-size:21px;line-height:1;color:#73695d;padding:4px} #rebuild{font-size:13px;color:var(--rust);text-decoration:underline}@media(max-width:540px){.choice .wide{display:none}.choice .narrow{display:inline}.choice{justify-content:center}}@media(max-width:850px){.wide{font-size:14px}} .how{margin-top:32px;border-block:1px solid var(--line);padding:18px 0}.how summary{font-weight:550}.how>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px;margin:16px 0 6px}.how b{display:block;color:var(--brick);margin-bottom:8px}.how p{font-size:14px} .how+.review{margin-top:32px} .action,.choice{touch-action:manipulation} #reset{min-width:32px;min-height:32px}.reading span,#feature-title,#headline{overflow-wrap:anywhere;line-break:strict;text-wrap:pretty}.reading{padding-block:16px}.feature h2{font-size:clamp(20px,2vw,25px)}.feature .text{max-width:690px}@media(max-width:810px){.feature .text{max-width:100%}}@media(max-width:540px){.reading{font-size:15px;line-height:1.75}} 
+.agent-groups{display:flex;flex-direction:column;gap:28px}
+.agent-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.agent-group-head strong{font-family:var(--serif);font-size:19px;color:var(--ink)}
+.agent-group-head span{font-size:13px;color:var(--light)}
+.tiles-3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.tiles-2{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.tile .num-badge{font:700 11.5px/1 var(--mono);padding:3px 7px;border-radius:6px;background:var(--ink);color:#fff9ee;letter-spacing:.04em}
+.cw-box{margin:12px 0 14px}
+.cw-label{display:block;font-size:13px;color:var(--ink);margin-bottom:7px;font-weight:550}
+.cw-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cw-pill{padding:9px 10px;border-radius:10px;border:1px solid #d9d3c7;background:#fffefa;font-size:12.5px;line-height:1.4;color:#57534e;text-align:left;transition:all .15s}
+.cw-pill b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+.cw-pill:hover{border-color:#c56a48;background:#fff}
+.cw-pill[aria-pressed=true]{border-color:#b84821;background:#fff4eb;color:#9d3818;box-shadow:0 2px 8px #95522714}
+.cw-pill[aria-pressed=true] b{color:#9d3818}
+.qr-highlight{margin:12px 10px 0;padding:8px 11px;border-radius:9px;background:#fff4eb;border:1px solid #e7c4b5;color:#9d3818;font-size:12.5px;font-weight:550;line-height:1.55}
+@media(max-width:960px){.tiles-3{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.cw-pills{grid-template-columns:1fr}}
+@media(max-width:600px){.tiles-3,.tiles-2{grid-template-columns:1fr}.agent-group-head{flex-direction:column;gap:2px}}
+</style>
+</head>
+<body id="top">
+<header class="top"><div class="wrap spread">
+<a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="#b84821"/><path d="M8 25V19L14 16V25ZM16 25V13L22 10V25ZM24 25V8L28 6V25Z" fill="#fff9eb"/></svg>超哥 AI 企业服务</a>
+<nav class="navlinks"><a href="#agents">经营智能体</a><a href="#tools">快速自测</a><a href="#enterprise">企业实装</a><a href="#cases">行业案例</a><a href="#articles">实战复盘</a></nav>
+<a class="action" href="#consult">找超哥复核 <span aria-hidden="true">↗</span></a></div></header>
+<main>
+<div class="shelf"><div class="opening wrap">
+<section><div class="kicker">GAIN &nbsp; / &nbsp; 经营决策室</div>
+<h1>今天，先算清<em>哪笔账？</em></h1>
+<p class="intro">选个经营问题，用行业样例试算。免登录，数据留在本机。</p>
+<div id="choices" class="choices" role="group" aria-label="试算一个经营问题"></div>
+<div class="spread secondary"><a href="#agents" class="more">查看全部 8 个智能体 ↓</a><a href="tools/01_3分钟现场诊断仪.html?quick=1">没想好？先答 3 题 →</a></div></section>
+<section class="pad" aria-label="可调节的行业样例">
+<div class="spread padtop"><h2 id="name"></h2><div class="row"><span class="sample">行业样例</span><button id="reset" aria-label="重置样例参数" title="重置参数">↺</button></div></div>
+<div class="statrow" aria-live="polite"><strong id="metric"></strong><span id="delta"></span></div>
+<div id="graph" class="chart"></div>
+<div class="adjust"><label for="lever" class="spread"><span id="variable"></span><output id="value" for="lever"></output></label>
+<input type="range" id="lever"></div>
+<p id="cue" class="cue"></p>
+<a class="action warm" id="primary" href="#agents"><span></span><span aria-hidden="true">→</span></a>
+</section></div></div>
+<div class="wrap">
+<section class="feature" id="field">
+<svg class="etch" aria-hidden="true" viewBox="0 0 520 170" fill="none" stroke="#cfbc8c" stroke-width="0.8"><g id="ridges"></g></svg>
+<div class="text"><div class="kicker">实战复盘 &nbsp; / &nbsp; 餐饮代运营</div>
+<h2 id="feature-title">单枪匹马干 3 个月 FDE：帮 1700 店代运营公司多赚 40 万，我的万字全流程复盘</h2>
+<p>从第一周漏掉几百家店，到统一门店档案、分配任务、逐店回查。看看这套流程怎么跑起来。</p></div>
+<button class="action" data-article-id="art-02">读驻场复盘 <span>↗</span></button>
+</section>
+<section class="band" id="agents">
+<div class="spread head"><div><div class="kicker">01 &nbsp; / &nbsp; ALL AGENTS</div><h2>八个经营智能体</h2></div><p>先看一个行业样例，或用自己的脱敏数据试算。</p></div>
+<div id="tiles" class="agent-groups"></div>
+</section>
+<section class="band" id="tools"><div class="spread head"><div><div class="kicker">02 &nbsp; / &nbsp; QUICK CHECK</div><h2>还没准备报表？先做个自测</h2></div></div>
+<div class="tools">
+<a class="tool" href="tools/01_3分钟现场诊断仪.html"><b>经营问题体检</b><small>3 分钟 · 看看最该先查哪一步</small><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+<a class="tool" href="tools/05_盈利红线与现金谷底双模滑杆器.html"><b>投流与账期试算</b><small>改几个数，看利润和现金怎么变</small><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+<a class="tool" href="tools/06_5样数据原料与人肉炸弹自检卡.html"><b>数据准备度自检</b><small>90 秒 · 缺哪张表，谁能补齐</small><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></section>
+<section class="band" id="enterprise">
+<div class="spread head"><div><div class="kicker">02.5 &nbsp; / &nbsp; ENTERPRISE DEPLOYMENT</div><h2>从单机试算到全公司真跑起来（企业实装版 I → N）</h2></div><p>免费版帮你 3 分钟看清方向；点开下面 4 个样板间，看企业级多表日更与一线防呆怎么落地。</p></div>
+<div id="enterpriseCards"></div>
+</section>
+<div class="duo band">
+<section id="cases"><div class="head"><div class="kicker">03 &nbsp; / &nbsp; CASES</div><h2>同行怎么做选择</h2></div><div id="caseList"></div></section>
+<section id="articles"><div class="head"><div class="kicker">04 &nbsp; / &nbsp; FIELD NOTES</div><h2>超哥的实战笔记</h2></div>
+<button class="reading" data-article-id="art-02"><span>单枪匹马干 3 个月 FDE：帮 1700 店代运营公司多赚 40 万，我的万字全流程复盘</span><small>站内精读</small><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+<button class="reading" data-article-id="art-01"><span>不以增收为导向的 AI 落地都是耍流氓：我的「GAIN 企业 AI 落地法」全解析</span><small>站内精读</small><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+<a class="reading" target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s/O2E7TqHojBUnSspBhDTvnw"><span>中小企业 AI 落地，应该采用双负责人机制</span><small>微信原文</small><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="reading" target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s/5ae4bZX2_1h3mJjbfcE3fA"><span>GEO 突然火了，中小企业到底要不要为“被 AI 推荐”付费？</span><small>微信原文</small><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="reading" target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s/zr_SWGDhceJYxeyfC6NY6A"><span>中小企业 AI 项目 30 天验收法：效率、质量、成本、业务和风险怎么测</span><small>微信原文</small><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+</section></div>
+<details class="how"><summary>从一张表到员工每天用的工作台，分几步？</summary>
+<div><p><b>01　经营看板</b>对齐同一家店、同一期间的订单、实收和退款。</p><p><b>02　问题诊断</b>判断变化来自客流、价格还是渠道，列出待核实的依据。</p><p><b>03　决策试算</b>让老板调整一个条件，比较收益、成本和风险。</p><p><b>04　一线工作台</b>选定首个试点后，和员工核实流程。明确谁执行、谁复核、如何查结果。</p></div></details>
+<section class="review" id="consult">
+<div><div class="kicker">05 &nbsp; / &nbsp; 1 对 1 经营复核</div><h2>带一个真问题来聊</h2><p>先确认要做的决定、手里的数据和谁来负责。初次沟通不含入企调研和定制开发。</p>
+<div class="fields">
+<label>行业（选填）<select id="sector"><option value="">请选择</option><option>零售连锁</option><option>餐饮美业</option><option>电商直播</option><option>制造批发</option><option>企业服务</option><option>其他行业</option></select></label>
+<label>团队规模（选填）<select id="scale"><option value="">请选择</option><option>1–5 人</option><option>6–30 人</option><option>31–150 人</option><option>151–300 人</option><option>300 人以上</option></select></label>
+<label>想核对的问题<select id="topic"><option value="">我还不确定，先聊经营现状</option></select></label>
+</div>
+<div class="cw-box">
+<span class="cw-label">你目前最想聊哪一步？（自动匹配对应暗号）</span>
+<div class="cw-pills" id="cwPills" role="group" aria-label="私域暗号分流选择">
+<button type="button" class="cw-pill" data-codeword="体检复核" aria-pressed="true"><b>核对单表口径</b>暗号：体检复核</button>
+<button type="button" class="cw-pill" data-codeword="广州小班" aria-pressed="false"><b>广东老板想自己学会实操</b>暗号：广州小班</button>
+<button type="button" class="cw-pill" data-codeword="企业落地" aria-pressed="false"><b>30人+团队找人做诊断落地</b>暗号：企业落地</button>
+</div>
+</div>
+<label for="memo">微信沟通卡 · 可编辑（绝不自动发送，请核对后手动复制）</label><textarea id="memo" rows="3" maxlength="600" aria-describedby="safe"></textarea>
+<div class="actions"><button id="copy" class="action warm">复制沟通卡</button><button id="rebuild" hidden>按新选择重新生成</button><button id="clear" class="action alt">清空选择</button><small id="safe">请用行业称呼，勿填公司名或个人信息。</small></div></div>
+<div class="reviewaside"><div class="qr">
+<figure><img src="assets/wechat_qr.png" alt="个人微信二维码" loading="lazy"><figcaption>超哥个人微信</figcaption><small>acg0401</small><button data-copy="acg0401">复制微信号</button></figure>
+<figure><img src="assets/mp_qr.png" alt="公众号二维码" loading="lazy"><figcaption>超哥AI企服提效</figcaption><small>微信公众号</small><button data-copy="超哥AI企服提效">复制公众号名</button></figure></div>
+<div class="qr-highlight" id="qrHighlight">加微信 <code>acg0401</code> 时直接粘贴沟通卡，按暗号（<b id="cwActiveLabel">体检复核</b>）优先通过。</div>
+<p>准备一份脱敏表头或一笔典型订单就够了。加微信时可粘贴沟通卡，说明最想核对的问题。</p></div>
+</section>
+<footer class="bottom spread"><span>超哥 AI 企业服务 &nbsp; · &nbsp; 浏览器本地计算</span><a href="#top">回到顶部 ↑</a></footer>
+</div></main>
+<dialog id="detail" aria-labelledby="headline"><div class="spread"><div class="kicker" id="stamp"></div><form method="dialog"><button aria-label="关闭">×</button></form></div><article id="story"></article></dialog>
+<div class="feedback" role="status" id="toast"></div>
+<script>
+'use strict';
+const CASE_STUDIES = {
+        'case-01': {
+          code: 'CASE 01',
+          industry: '区域家电连锁',
+          caliber: '标杆模型推演',
+          caliberType: 'model',
+          title: '区域家电连锁 · 老客换新与复购',
+          profile: '某区域家电零售企业 · 覆盖城区和县乡网点，配套自有物流',
+          metrics: [
+            { k: '核心经营约束', v: '国补退坡 + 垫资承压' },
+            { k: '第一增收切口', v: '城区主力大店空调/冰洗换新' },
+            { k: '低门槛平替对象', v: '传统昂贵会员 CRM 系统' }
+          ],
+          stage1: '企业长期经营本地市场，积累了一批有换新需求的老客，但随着家电大盘周期承压与补贴垫资收紧，门店仍停留在“等客进店 + 节日无差别群发降价”，老客手机号与历史维修、购买记录散落在多套旧表格里，导购无从下手，新客获客成本节节攀升。',
+          stage2: '通过 7 大经营要素穿透“前端微利 + 后端厂家返利 − 变动履约成本”的真实利润公式，一轮经营层访谈先拆清 B2C 大店、B2B 经销网点与物流三板块盈亏；在全局蓝图中严格按三硬条件（不动 ERP 可落地、2–4 周显性增收、店长与骨干导购支持）锁死第一场景：只切 1 家主力城区门店的空调/冰洗超期老客合规换新，果断搁置重型系统重建。',
+          stage3: '携授权走进试点门店看屏跟单，查清手机号断链与退货混表卡点；先立「机龄筛选 + 线下服务触点优先 + 合规话术」标准规则，再洗通轻量老客宽表，最终交付导购 ≤3 步极简触达台（自动出高意向红标名单 → 生成一对一专属话术供导购微调 → 人工确认发出并回写唯一核销码），低门槛平替几十万级传统 CRM。',
+          stage4: '在仿真与对标模型中，叠加线下服务与机龄天然触点后，老客响应转化可从盲打 2.8% 跃升至高意向分层区间，单店 3 周即可清晰核算实增换新毛利与导购额外提成，跑通后再复制至其余大店。',
+          boundary: '本案例融合公开企业标杆事实与行业对赌推演模型，实际门店增收幅度取决于历史老客手机号有效率、本地淡旺季及厂家换新政策，正式落地须入企拿近 30 天脱敏流水校准。',
+          agentId: 'agent-03',
+          agentLabel: '立即体验 03 沉睡老客精准回访 →',
+          agentHref: './agents/agent-01-laoke/index.html'
+        },
+        'case-02': {
+          code: 'CASE 02',
+          industry: '多渠道电商与直播商贸',
+          caliber: '标杆模型推演',
+          caliberType: 'model',
+          title: '多渠道电商与直播商贸 · 三层真毛利止血与库存砍尾',
+          profile: '35 人团队 · 多平台店铺 + 达人分销与 3C 周边/日百商贸',
+          metrics: [
+            { k: '核心经营约束', v: '前台卖爆、账上缺现金' },
+            { k: '第一增收切口', v: '单品三层真毛利 + 尾部库存' },
+            { k: '低门槛平替对象', v: '传统重型 BI 经营大屏' }
+          ],
+          stage1: '运营看前台 GMV 和牌面毛利天天报喜，财务月底结账却发现账上现金越来越紧；平台扣点、达人高额佣金、退货二次折损、快递履约与付费投流分散在 4 套后台报表里，老板根本不知道哪几个爆款其实是“卖一单亏一单”的利润黑洞，同时仓库积压了大量长尾滞销品。',
+          stage2: '围绕目标结果（净现金流与真实贡献毛利）重构盈利公式，先把「商品价差 → 扣退货与佣金 → 扣履约与投流」拆成老板 10 秒能懂的三层真毛利，锁定第一场景为业财收入桥对平 + 费用黑洞单品止血 + 尾部 SKU 现金释放测算，无需采购半年才能上线的重型 BI。',
+          stage3: '深入财务与运营一线看屏对齐退货单与刷单剔除口径；先定统一商品主键与三层毛利口径标准，用确定性脚本自动洗净各平台导出表并实现业财收入桥 0 误差对平，输出单文件交互式利润瀑布桥与砍尾帕累托滑杆；涉及商品停售、涨价或砍达人佣金时强制由老板与运营人工拍板确认。',
+          stage4: '按标杆商贸样本模型实测，识别并治理高退货、高佣金黑洞单品后，单品真净利明显回正；在尾部库存清仓推演中，削减后 50% 低效尾部 SKU 仅让渡约 2.1% 毛利，却可释放约 17.5% 占压库存现金（每让渡 1 元毛利换回 7.9 元现金流）。',
+          boundary: '以上比例基于行业典型多渠道仿真账套验算，不同品类的退货率、账期押款与滞销折价率差异较大，须导入本企业真实账套复算。',
+          agentId: 'agent-04',
+          agentLabel: '立即体验 04 商品真毛利与库存现金 →',
+          agentHref: './agents/agent-02-maoli/index.html'
+        },
+        'case-03': {
+          code: 'CASE 03',
+          industry: '连锁多门店实体经营',
+          caliber: '标杆模型推演',
+          caliberType: 'model',
+          title: '连锁多门店 · 直营加盟分离体检与实收率止血',
+          profile: '区域实体连锁 60 店（20 直营 + 40 加盟）',
+          metrics: [
+            { k: '核心经营约束', v: '直营加盟混算 + 乱发券失血' },
+            { k: '第一增收切口', v: '同店加权实收率与红灯店整改' },
+            { k: '低门槛平替对象', v: '传统重型连锁经营 BI' }
+          ],
+          stage1: '总部看全盘均值一片平和，实际把直营店和加盟店混在一张表里平均，掩盖了大量低实收率、靠深折冲量的亏损店；督导和区域经理每天淹没在几十张杂乱的收银与平台报表里，根本分不清哪家店最该今天介入。',
+          stage2: '拆清连锁总部「同店加权实收率 × 同店增速」核心作用机制，明确必须先剥离新开店/闭店与团购外卖分流干扰，用加权实收率（∑实付 ÷ ∑原价）衡量真实含金量，锁定首战为多门店 S/A/B/C/D 健康红黑榜与三段归因。',
+          stage3: '跟访督导看清巡店日报与收银报表断层；先固化直营/加盟分离规则与 S–D 分级红线，搭建轻量主档宽表并由确定性脚本计算健康评分与同店三段归因，上线四象限热力驾驶舱；督导点选红灯门店后，3 步即可审核下发「一店一策店长整改单」。',
+          stage4: '在 60 家实体连锁门店样本模型验证中，快速定位 9 家 D 级红灯必救店与 14 家预警店，将实收率掉点精确拆解到门店结构、渠道结构与渠道费率三段归因，按 50% 保守回收系数测算可清晰核算月度可挽回毛利，督导周度筛店耗时大幅压减。',
+          boundary: '具体可挽回毛利为标杆连锁模型推演值，真实连锁落地需结合各区域促销政策、加盟合同约束与真实收银流水校准。',
+          agentId: 'agent-05',
+          agentLabel: '立即体验 05 多门店健康体检 →',
+          agentHref: './agents/agent-03-mendian/index.html'
+        },
+        'case-04': {
+          code: 'CASE 04',
+          industry: 'B2B 装备制造与大客项目',
+          caliber: '标杆模型推演',
+          caliberType: 'model',
+          title: '大客户压价长账期合同扫雷 · 签约前算清全周期真损益',
+          profile: '80–200 人 · B2B 项目制与大客户框架协议企业',
+          metrics: [
+            { k: '核心经营约束', v: '暗藏压价年降、长账期与兜底雷区' },
+            { k: '第一增收切口', v: '签前条款扫雷 + 6 维谈判沙盘' },
+            { k: '低门槛平替对象', v: '定制化核销预审与测算台' }
+          ],
+          stage1: '大客户动辄几十页战略框架合同，销售为了尽快拿单往往随口答应降价、强制年降、拉长账期或免费售后备件；法务只看法律合规不算经营账，财务事后对账才发现隐性资金占用与违约兜底把整单利润吃得一干二净。',
+          stage2: '从企业「资金约束与全周期真实贡献利润」切入，核心矛盾不是缺法务，而是签约上桌前缺一把把“条款文字”瞬间翻译成“资金与毛利账”的尺子；锁死第一场景为大客合同原文高亮扫雷 + 6 维全周期损益谈判沙盘，直接服务销售总监与老板拍板前 10 分钟。',
+          stage3: '深入商务报价与对账一线，梳理历史吃过亏的高危条款类型（压价年降、140 天超长账期、单边扣款、隐性二开与备件兜底）；先沉淀公司红线条款规则与资金占用年化成本算式，用智能解析实现左右双栏原文逐句双向高亮溯源，再由确定性引擎驱动 6 维滑杆实时算出红/黄/绿签约裁决，生成《1 页上桌谈判底线卡》交法务与老板终审。',
+          stage4: '在战略大客损益模型中，管理层上桌前即可量化“账期每多放 10 天、坏账率每升 1% 吃掉多少真利润”，转而用低成本服务条款让利换取守住回款与预付底线，显著规避赔本赚吆喝的毒单。',
+          boundary: '工具输出为经营损益推演与条款风险提示，绝不替代执业律师法律审核；正式签约须按企业真实资金占用年化成本与历史坏账率重新标定。',
+          agentId: 'agent-07',
+          agentLabel: '立即体验 07 大客报价与合同扫雷 →',
+          agentHref: './agents/agent-04-hetong/index.html'
+        },
+        'case-05': {
+          code: 'CASE 05',
+          industry: '珠三角高投流与转化团队',
+          caliber: '标杆模型推演',
+          caliberType: 'model',
+          title: '高投流四态止损与前 3 秒钩子复盘 · 先止血再放量',
+          profile: '20–80 人 · 大湾区高投流本地生活 / 医美与电销成交团队',
+          metrics: [
+            { k: '核心经营约束', v: '两成亏损计划吞掉近两成预算' },
+            { k: '第一增收切口', v: '四态止损分诊 + 盈亏护栏防误杀' },
+            { k: '低门槛平替对象', v: '传统投流审计 BI 与手工拉表' }
+          ],
+          stage1: '前端每天几十上百条投放计划在跑，投手盯不过来导致约两成低效计划悄悄吞掉近五分之一预算；算 ROI 时还常忘了扣退货和佣金，剪辑改素材又老盯着后半段画面白费劲，钱越投越薄。',
+          stage2: '聚焦「有效投流净贡献 ROI」核心杠杆，不搞虚无缥缈的全自动投放，按三硬条件锁死单点切口：先把确定性亏损计划拦停、用盈亏护栏防止误杀盈利计划，再把预算挪给高产计划并用数据验证前 3 秒钩子起量规律，两周内即可拿次周净 ROI 对照验证。',
+          stage3: '一线核对投流五层漏斗报表与退货结算明细；先立「盈亏护栏防误杀四态规则（马上停 / 观察 / 维持 / 追加）」与素材前 3 秒钩子标签规范，用确定性脚本跑通亏损计划识别与预算挪移弹性测算，投手每日关停与调预算严格控制在 ≤3 步人工确认内。',
+          stage4: '在标杆投流审计样本中，四态分诊精准定位吞掉 18.8% 预算的 22% 亏损计划，且历史数据验证“改前 3 秒钩子”起量率（24%）近 5 倍于改后段（5%），预算挪移后次周净贡献毛利明显抬升。',
+          boundary: '投放起量率与净 ROI 抬升受行业淡旺季、平台流量机制与商品实际退货率影响，模型数据基于脱敏实战样本，入企后须结合近 14 天真实投放与退货明细校准。',
+          agentId: 'agent-01',
+          agentLabel: '立即体验 01 广告投流止损 →',
+          agentHref: './agents/agent-05-touliu-xiaoguan/index.html'
+        },
+        'case-06': {
+          code: 'CASE 06',
+          industry: '餐饮本地生活代运营',
+          caliber: '标杆实盘诊断',
+          caliberType: 'live',
+          title: '千店本地生活代运营 · 1,500 店人效破局与 300 优质大客聚焦',
+          profile: '某餐饮代运营企业 · 运营与销售团队服务上千家门店',
+          metrics: [
+            { k: '核心经营约束', v: '7 人扛 1,500+ 店机械工时黑洞' },
+            { k: '第一增收切口', v: '100 常规店隔离试跑落地' },
+            { k: '低门槛平替对象', v: '重型自研 SaaS / 多店 BI' }
+          ],
+          stage1: '企业采用按商家核销 6% 纯效果抽佣模式，1,500+ 在服门店中仅 300 家优质大客就保底贡献核心利润底盘，另有 1,200 家常规长尾店与每月约 200 家新签涌入；但 7 名有平台实战经验的运营人均挂 214 店，每天被回评价、改套餐和企微商家群手工复制粘贴榨干，根本腾不出手给 300 家核心大客做数据复盘与活动策划；前端 10 名销售也因缺乏评级尺不断签进低效劣质店。',
+          stage2: '经全网深研 + 一号位 60 分钟商业访谈实锤校准，用 7 大经营要素锁定唯一第一制约瓶颈——「后台机械操作 ↔ 企微商家群触达断层」；方案果断否决“花大钱从零自研重型 SaaS”和“盲目给低客单店上视频矩阵”两大伪需求，按三硬条件定下零风险首战：绝不动 300 家核心大客基本盘，先拿 100 家常规店 + 2 名骨干运营隔离试跑 2 周。',
+          stage3: '严守「标准化 → 数据化 → 智能化」三步走——先定门店 S/A/B/C/D 五级标准与评价三级红黄绿闸门（常规好评自动回、高危差评秒拦截转人工）；再用协作表格搭 4 张轻量数据主档（门店主档 / 每日核销监控 / 自动化审批工单 / 销售筛客漏斗），低门槛平替全套 CRM 与老板手机端 BI；最后实现常规绿灯任务自动处理、黄灯改价任务运营 1 步确认执行、大客周度复盘草案 2 步审发。',
+          stage4: '按企业实盘基线与三档保守敏感性测算，跑通 1,200 常规店 70%+ 机械工时释放后，既可止住运营团队被动扩招压力，又能让 7 人脑力回流做深 300 家大客与从底盘孵化准大客，推动前端转向“只签优质店、拦截 D 级劣质店”。',
+          boundary: '本案例源自真实企业 GAIN 商业解剖与改造蓝图脱敏档案；大客核销实际增幅及平台合规风控边界须以 2 周 100 店灰度试跑真实行为数据为验收准绳，严禁使用非官方违规外挂。',
+          agentId: 'agent-05',
+          agentLabel: '立即体验 05 多门店健康体检 →',
+          agentHref: './agents/agent-03-mendian/index.html'
+        }
+      };
+
+      const ARTICLES = {
+        'art-01': {
+          date: '2026-12-11',
+          tag: '方法论总纲 · 必读',
+          title: document.querySelector('.reading[data-article-id="art-01"] span').textContent,
+          subtitle: '四阶段单向推进与两大交付铁律 · 公众号《超哥AI企服提效》原发',
+          cover: './assets/articles/cover_gain.png',
+          quote: '“经营账没算清、数据底座没拉齐就盲目上 AI，就像给一辆刹车失灵、方向盘还偏的车狂踩油门，跑得越快，翻得越惨。”',
+          sections: [
+            { badge: '01', head: '先看透生意，再谈上工具', body: 'AI 到目前为止并未凭空创造全新赚钱模式，企业原有的盈利关系也没有因为 AI 而改变。进企第一步不是买软件或做概念培训，而是站在经营视角先拆透发展历程、行业位势与 7 大经营要素，算清钱卡在哪、下一步从哪能多赚钱。' },
+            { badge: 'G·A', head: '前半段拼商业穿透力：三硬条件锁死唯一首战', body: '第一轮访谈只找老板和核心经营层直问经营账，输出用「AI + 轻量数据中台」低成本平替昂贵 BI/CRM 的全局蓝图；但绝不贪多齐上，必须按三硬条件（技术可落地不推翻旧系统、2–6 周显性增收可验证、内部有实权负责人与一线支持）锁死唯一首战切口。' },
+            { badge: 'I·N', head: '后半段拼一线轻落地：四路分流与两大铁律', body: '拿到授权才走进一线工位看屏跟单：规则乱先立标准，表散先洗轻量宽表，返利提成对账交给确定性脚本零误差算，仅把需要理解判断的活交给 AI。严守“一线操作 ≤3 步”与“改价/开票/高危客诉人工把关”两条铁律，只认扣完复核后的真增收与一线主动复用。' }
+          ],
+          agentId: 'agent-03',
+          agentLabel: '从 03 沉睡老客回访开始体验 →',
+          agentHref: './agents/agent-01-laoke/index.html',
+          mpUrl: 'https://mp.weixin.qq.com/s/tvWpuYkKULWHoX0YcUv3Ag'
+        },
+        'art-02': {
+          date: '2026-12-09',
+          tag: '11,360 字驻场复盘',
+          title: document.querySelector('.reading[data-article-id="art-02"] span').textContent,
+          subtitle: '餐饮代运营企业驻场 3 个月 · 纵向三阶演进与需求三追问',
+          cover: './assets/articles/cover_fde_1700.png',
+          quote: '“AI 降低的是写代码的门槛，但从未降低理解混乱业务、治理脏数据、识别伪需求与对抗组织惯性的门槛。”',
+          sections: [
+            { badge: '01', head: '纵向三阶演进：停掉新开发，先用一个月治理脏表格', body: '第一周直接上自动化评价回复反而漏掉几百家门店，根因在于本地多份杂乱表格数据错误百出。果断停工一个月，按「对象、过程、规则」把数千条门店与历史解约档案迁进多维表格，用“多维表格存数据 + 本地轻量桌面界面审结果”兼顾丝滑体验与零服务器运维成本。' },
+            { badge: '02', head: '三大横向板块：先帮一线扛杂活，再沉淀双 AI 员工', body: '先从最耗精力的好评回复、换季改名与定时动态切入，让一线运营有效黄金工时直接翻倍；再把金牌老员工看店经验做成团队标准与自动经营诊断；最后上线「AI 运营专员（实时接单办事）」与「AI 监控专员（主动巡检防掉量）」，并写死真人优先退避、如实报状态与资金解约硬拦截三条安全红线。' },
+            { badge: '03', head: '产品实战心法：需求三追问漏斗，坚决不自动化烂流程', body: '面对运营提出的“群里最后一句是客户就预警”，用三追问戳破表层方案（客户回“好的”会刷屏误报），穿透到降低客诉与拉高续费率的终极目标，重构为覆盖未回复、未落地、未确认、长沉寂四大场景的完整预警体系，并从单客重驻场沉淀 80% 可复用行业标品。' }
+          ],
+          agentId: 'agent-05',
+          agentLabel: '立即体验 05 多门店健康体检 →',
+          agentHref: './agents/agent-03-mendian/index.html',
+          mpUrl: 'https://mp.weixin.qq.com/s/moarIFD2Kvv0jGP-Io9Ejw'
+        }
+      };
+
+      
+const $=id=>document.getElementById(id);
+const A=['agents/agent-05-touliu-xiaoguan/index.html', 'agents/agent-08-xiaoshou/index.html', 'agents/agent-01-laoke/index.html', 'agents/agent-02-maoli/index.html', 'agents/agent-03-mendian/index.html', 'agents/agent-07-channeng/index.html', 'agents/agent-04-hetong/index.html', 'agents/agent-06-yingshou/index.html'];
+// Canonical 01-08 topics (first 4 match the 4 interactive hero sims: 05门店, 04商品, 07大客, 02销售)
+const topics=[
+ [5,'多门店健康体检','哪家店最需要我介入？','直营与加盟分开算加权实收率，锁定红灯门店并下发店长整改单。','M3 10l2-6h14l2 6M4 14v7h16v-7M9 21v-6h6v6M3 10q2 5 6 0 3 5 6 0 4 5 6 0','哪家店最该盯','进入多店体检'],
+ [4,'商品真毛利与库存现金','卖 100 元，能留下多少？','逐层剥清退货、佣金、履约与投流，揪出亏钱黑洞品并算清砍尾换现金。','M4 3v18h16M8 15v2m5-7v7m5-12v12','卖百元赚多少','算百元真毛利','库存砍尾','stock'],
+ [7,'大客报价与合同扫雷','客户要降价，还能接单吗？','合同原文逐句高亮排雷，实时对比降价、拉长账期与预付款收益差。','M6 3h9l4 4v14H5V3h1m8 0v5h5M9 12h6m-6 4h4','让价还能接吗','进入合同扫雷'],
+ [2,'销售跟进与话术复盘','今天销售先跟谁、怎么聊？','承诺到期置顶并按人手排今日任务，同步支持销售对话 10 分制逐句批改。','M4 4h16v16H4ZM7 9l1 1 2-3m3 2h4m-10 6 1 1 2-3m3 2h4','先跟谁怎么聊','看今日跟进任务','销售对话复盘','coach'],
+ [1,'广告投流止损','哪笔广告费可以先停？','核算扣退货后的真实净 ROI，四态止损停掉烧钱计划并复盘前 3 秒钩子。','M3 10h4l13-6v16L7 14H3zM7 14l2 6H6l-2-6M7 10v4','','进入投流止损'],
+ [3,'沉睡老客精准回访','哪些老客户值得回访？','叠加线下天然触点筛出高意向老客，踢掉售后雷区，出导购每日回访台。','M15 20v-2a6 6 0 0 0-12 0v2M9 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7M16 7a3 3 0 0 1 0 6m1 2q4 0 4 5','','筛选回访老客'],
+ [6,'产能瓶颈与高利接单','排期满了，优先接哪单？','区分空闲与满载反转逻辑，按同一瓶颈工时的订单贡献决定接单底线。','M4 20V7m5 13V3m5 17V11m5 9V6M2 20h20','','进入接单决策'],
+ [8,'应收账款穿透与回款追责','哪几笔钱今天能推进？','先分清自家未开票/缺验收内部卡点，再判客户逾期，出每日三张追款单。','M4 4h16v16H4zM9 8l3 4 3-4m-6 4h6m-6 3h6m-3-3v6','','看今日回款清单']
+];
+const byId=id=>topics.find(t=>t[0]===id);
+const GROUPS=[
+ {title:'一、开源增收',sub:'把钱赚进来：新客买量止损 → 销售跟进转化 → 沉睡老客复购',ids:[1,2,3],cls:'tiles-3'},
+ {title:'二、科学经营',sub:'把利润算清：商品真毛利 → 多门店实收率 → 产能瓶颈接单',ids:[4,5,6],cls:'tiles-3'},
+ {title:'三、风控回笼',sub:'让利润安全落袋：签单前合同扫雷 → 签单后清阻回款',ids:[7,8],cls:'tiles-2'}
+];
+const icon=d=>'<svg viewBox="0 0 24 24" width="20" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+const arrow=icon('M4 12h16m-6-6 6 6-6 6');
+const url=(i,mode)=>A[i-1]+(mode?(A[i-1].includes('?')?'&':'?')+'mode='+mode:'');
+const namedLink=(t,alt)=>'<a href="'+url(t[0],alt?t[8]:'')+'">'+t[alt?7:6]+' ↗</a>';
+$('ridges').innerHTML=Array.from({length:35},(_,i)=>'<path d="M0 '+(164+i*4)+' Q 130 '+(25-i*3)+' 245 '+(94-i*2)+' T 520 '+(5+i*6)+'"/>').join('');
+$('tiles').innerHTML=GROUPS.map(g=>'<section><div class="agent-group-head"><strong>'+g.title+'</strong><span>'+g.sub+'</span></div><div class="'+g.cls+'">'+g.ids.map(n=>{const t=byId(n);return '<article class="tile"><div class="row"><span class="num-badge">0'+t[0]+'</span>'+icon(t[4])+t[1]+'</div><h3>'+t[2]+'</h3><p>'+t[3]+'</p><div class="foot">'+namedLink(t,false)+(t[7]?namedLink(t,true):'')+'</div></article>'}).join('')+'</div></section>').join('');
+$('choices').innerHTML=topics.slice(0,4).map((t,i)=>'<button type="button" data-idx="'+i+'" class="choice" aria-controls="graph">'+icon(t[4])+'<span class="wide">'+t[2]+'</span><span class="narrow">'+t[5]+'</span>'+icon('m9 6 6 6-6 6').replace('<svg ','<svg class="end" ')+'</button>').join('');
+const money=n=>'¥'+n.toLocaleString('zh-CN',{maximumFractionDigits:0});
+const sims=[
+ ['A 店 · 近六个月实收率','本月实付金额',0,9000,100,5600,x=>[money(x),(x/90).toFixed(2)+'%',(x<7200?'↓ 低于':x>7200?'↑ 高于':'持平于')+'上月 '+Math.abs(80-x/90).toFixed(2)+' 个点','本月原价合计 9,000 元，上月实收率 80%。'+(x<7200?'先核对渠道结构和优惠明细，再判断降幅来自哪里。':'再核对到店人数和订单量，确认实收率变化是否带来了更多收入。'),[72,75,73,78,80,x/90],['1 月','2 月','3 月','4 月','5 月','6 月']]],
+ ['商品 · 每百元销售贡献','每百元广告费',0,50,1,20,x=>[money(x),money(32-x),32-x<0?'已低于盈亏线':'广告费上限 32 元','每 100 元扣掉退款 8 元、货品成本 45 元、佣金及履约 15 元和广告费。剩余金额还要承担房租与固定人工。',[100,92,47,32,32-x],['销售额','退货后','货品后','履约后','贡献']]],
+ ['大客订单 · 让价后贡献','客户要求降价',0,25,1,5,x=>[x+'%',(20-x)+' 万元','较原报价减少 '+x+' 万元','报价 100 万元，变动成本 80 万元。先按成本不变试算，谈判前还要核对账期、预付款和额外售后。',[20,20-x],['原条件','让价后']]],
+ ['销售 · 今日优先跟进','今天能跟进几人',1,12,1,5,x=>[x+' 人',Math.min(3,x)+' / 3 人',x>=3?'到期承诺已安排':'还有 '+(3-x)+' 项承诺待排','共 12 条线索。先兑现今天到期的 3 项承诺，再补答 4 位客户的问题，余量用来推进其他线索。',[Math.min(x,3),Math.max(0,Math.min(4,x-3)),Math.max(0,x-7)],['今日到期','待回复','继续推进']]]
+];
+let selected=0;
+function lineChart(vals,labels,w,h){
+ const l=38,r=w-15,y=i=>h-25-(i/100)*(h-40),pt=vals.map((n,i)=>[l+(r-l)*i/5,y(n)]);
+ const points=pt.map(a=>a.join(',')).join(' ');
+ const ticks=[0,50,100].map(v=>'<text x="0" y="'+(y(v)+4)+'">'+v+'%</text><path stroke="#e8e4db" stroke-dasharray="3 3" d="M'+l+' '+y(v)+'H'+r+'"/>').join('');
+ return '<defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d57643" stop-opacity=".29"/><stop offset="1" stop-color="#d57643" stop-opacity=".01"/></linearGradient></defs>'+ticks+'<polygon points="'+l+','+y(0)+' '+points+' '+r+','+y(0)+'" fill="url(#wash)"/><polyline fill="none" stroke="#b84821" stroke-width="2.8" stroke-linejoin="round" points="'+points+'"/>'+pt.map(([x,a],i)=>'<g><title>'+labels[i]+' · '+vals[i].toFixed(2)+'%</title><text x="'+x+'" y="'+(h-4)+'" text-anchor="middle">'+labels[i]+'</text><circle cx="'+x+'" cy="'+a+'" r="'+(i===5?6:3.8)+'" stroke="'+(i===5?'#f2cfb9':'#b84821')+'" stroke-width="'+(i===5?4:2)+'" fill="'+(i===5?'#b84821':'white')+'"/></g>').join('');
+}
+function bars(vals,labels,w,h){
+ const unit=selected===1?'元':selected===2?'万':'人';
+ const step=w/vals.length,bw=Math.min(step*.6,72),lo=Math.min(0,...vals),hi=Math.max(...vals),y=n=>20+(hi-n)*(h-51)/(hi-lo);
+ return '<line x1="0" x2="'+w+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#d6cdbd"/>'+vals.map((n,i)=>{
+ const x=(i+.5)*step,t=y(n);
+ return '<rect x="'+(x-bw/2)+'" y="'+Math.min(t,y(0))+'" width="'+bw+'" height="'+Math.abs(t-y(0))+'" rx="4" fill="'+(i===vals.length-1?'#b84821':'#c8bcab')+'"/><text x="'+x+'" y="'+(n<0?t+12:t-6)+'" text-anchor="middle">'+n+unit+'</text><text x="'+x+'" y="'+(h-2)+'" text-anchor="middle">'+labels[i]+'</text>';
+ }).join('');
+}
+function draw(){
+ const el=$('lever'),x=+el.value,[v,m,d,c,vs,ls]=sims[selected][6](x);
+ el.style.setProperty('--pct',100*(x-el.min)/(el.max-el.min)+'%');
+ $('metric').textContent=m;$('delta').textContent=d;$('value').textContent=v;$('cue').textContent=c;
+ const w=$('graph').clientWidth,h=w<390?118:148;
+ $('graph').innerHTML='<svg role="img" aria-label="'+ls.map((l,i)=>l+' '+(+vs[i].toFixed(2))).join('，')+'" viewBox="0 0 '+w+' '+h+'">'+(selected?bars:lineChart)(vs,ls,w,h)+'</svg>';
+}
+function choose(i){
+ selected=i;
+ document.querySelectorAll('[data-idx]').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ const [name,variable,min,max,step,value]=sims[i];
+ $('name').textContent=name;$('variable').textContent=variable;
+ Object.assign($('lever'),{min,max,step,value});
+ $('primary').href=url(topics[i][0]);$('primary').firstElementChild.textContent=topics[i][6];draw();
+}
+$('reset').onclick=()=>choose(selected);$('lever').oninput=draw;window.addEventListener('resize',draw);
+
+$('feature-title').textContent=ARTICLES['art-02'].title;
+const args=new URLSearchParams(location.search);
+function readChoice(k){try{return sessionStorage.getItem('cg-v2-'+k)||''}catch{return ''}}
+function storeChoice(k,s){try{sessionStorage.setItem('cg-v2-'+k,s)}catch{}}
+for(const t of [...topics].sort((a,b)=>a[0]-b[0])){
+ $('topic').add(new Option(t[1]+' · '+t[2],t[0]));
+ if(t[8]) $('topic').add(new Option(t[7],t[8]));
+}
+let lastDraft='';
+let codeword=readChoice('codeword')||'体检复核';
+if(!['体检复核','广州小班','企业落地'].includes(codeword)) codeword='体检复核';
+let drawerPrompt=readChoice('drawer-prompt')||'';
+function syncCodewordUI(){
+ document.querySelectorAll('#cwPills [data-codeword]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.codeword===codeword?'true':'false'));
+ const lbl=$('cwActiveLabel');if(lbl) lbl.textContent=codeword;
+}
+function setCodeword(cw){
+ if(!['体检复核','广州小班','企业落地'].includes(cw)) return;
+ codeword=cw;storeChoice('codeword',cw);syncCodewordUI();draft();
+}
+document.querySelectorAll('#cwPills [data-codeword]').forEach(b=>b.onclick=()=>{drawerPrompt='';storeChoice('drawer-prompt','');setCodeword(b.dataset.codeword)});
+const CW_INTENT={
+ '体检复核':'想做一次 15 分钟经营体检复核，核对自家单表口径。',
+ '广州小班':'我在广东/珠三角带业务，想了解 6–8 人《一号位 AI 破冰实战小班》。',
+ '企业落地':'想评估团队的入企经营诊断或轻量数据中台落地路径。'
+};
+function draft(){
+ const s=$('sector').value,n=$('scale').value,k=$('topic').value;
+ const t=topics.find(a=>String(a[0])===k||a[8]===k);
+ const issue=drawerPrompt||(t?(t[8]===k?'我想核对'+t[7]+'的具体做法。':'我想请教一个问题，'+t[2]):CW_INTENT[codeword]);
+ const checklist=['投放消耗、退款和核销订单','线索阶段、最近沟通、约定日期或一小段脱敏对话','最近两次消费、预约和可联系状态','商品成本、平台结算、推广费用和库存台账','两期门店实收、原价和分渠道订单','订单贡献、可用工时和返工记录','大客报价、交付成本、账期和预付款','收款节点、到期日、开票验收与已收记录'];
+ const options={coach:'一小段隐去姓名的销售对话或通话记录',stock:'商品销量、毛利和库存成本'};
+ $('safe').textContent=t?'可准备'+(options[k]||checklist[t[0]-1])+'。请隐去公司名称。':'请用行业称呼，勿填公司名或个人信息。';
+ const next='【暗号：'+codeword+'】\n超哥你好！'+(s?'我做'+s+'。':'')+(n?'团队规模是 '+n+'。':'')+issue+(drawerPrompt?'':'方便聊聊需要准备哪些材料吗？');
+ if(!$('memo').value||$('memo').value===lastDraft)$('memo').value=next;
+ else $('rebuild').hidden=false;
+ lastDraft=next;
+}
+window.__CG_APPLY_DRAWER_INTENT__=room=>{
+ drawerPrompt=room.memoPrompt||'';
+ storeChoice('drawer-prompt',drawerPrompt);
+ codeword=room.codeword||'企业落地';
+ storeChoice('codeword',codeword);
+ syncCodewordUI();
+ draft();
+ if($('memo').value!==lastDraft){$('memo').value=lastDraft;$('rebuild').hidden=true}
+ $('consult').scrollIntoView({behavior:'smooth'});
+ notify('已填入「'+room.title+'」脱敏沟通草稿，可编辑后复制');
+};
+function setTopic(k){$('topic').value=k;storeChoice('topic',$('topic').value);draft()}
+for(const id of ['sector','scale','topic']){
+ const field=$(id);field.value=readChoice(id);field.onchange=()=>{drawerPrompt='';storeChoice('drawer-prompt','');storeChoice(id,field.value);draft()};
+}
+const topic=args.get('focus');
+const cwArg=args.get('codeword');
+if(cwArg&&['体检复核','广州小班','企业落地'].includes(cwArg)){codeword=cwArg;storeChoice('codeword',cwArg)}
+syncCodewordUI();
+if(topic) setTopic(topic);else draft();
+$('rebuild').onclick=()=>{$('memo').value=lastDraft;$('rebuild').hidden=true};
+$('clear').onclick=()=>{for(const id of ['sector','scale','topic']){$(id).value='';storeChoice(id,'')}drawerPrompt='';storeChoice('drawer-prompt','');codeword='体检复核';storeChoice('codeword','体检复核');syncCodewordUI();$('memo').value='';$('rebuild').hidden=true;draft();try{history.replaceState(null,'','index.html#consult')}catch{}};
+const start=topics.slice(0,4).findIndex(t=>t[0]===Number(topic||readChoice('home')));
+choose(Math.max(0,start));
+document.querySelectorAll('[data-idx]').forEach((btn,i)=>btn.onclick=()=>{choose(i);setTopic(topics[i][0]);storeChoice('home',topics[i][0])});
+let timer;
+function notify(msg){$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3000)}
+async function copy(text){
+ if(!text.trim())return notify('请先填写内容');
+ try{await navigator.clipboard.writeText(text);notify('已复制，请自行粘贴发送')}catch{
+ const temp=document.createElement('textarea');temp.value=text;temp.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(temp);temp.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch{}temp.remove();notify(ok?'已复制，请自行粘贴发送':'请选中文字后手动复制');
+ }}
+
+function privateText(value){
+  return String(value??'')
+    .replace(/((?:甲方|乙方|丙方|买方|卖方|供应商|客户名称|客户单位|单位名称|公司名称|委托方|受托方|收款方|采购方|服务商)(?:[（(][^（）()\n]{1,12}[）)])?[：:][ \t]*)[^\n，,。;；、：:]{2,70}/g,'$1〔企业已隐去〕')
+    .replace(/[\u3400-\u9fffA-Za-z0-9（）()·&-]{2,44}(?:股份有限公司|有限责任公司|有限公司|合伙企业|集团公司|集团|分公司|总公司|工作室|商贸中心|个体工商户|商行)(?:[\u3400-\u9fff]{1,10}分公司)?/g,'〔企业已隐去〕')
+    .replace(/\b(?:[A-Za-z0-9&'’-]+[ \t]+){1,9}(?:Co\.?,?[ \t]*Ltd\.?|Limited|Corporation|Corp\.?|LLC|GmbH|Inc\.?|PLC|Ltd\.?)(?![A-Za-z])/gi,'〔企业已隐去〕')
+    .replace(/(?<!\d)1[3-9]\d(?:[\s-]?\d{4}){2}(?!\d)/g,'〔手机号已隐去〕')
+    .replace(/(?<!\d)[1-9]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx](?!\d)/g,'〔证件号已隐去〕')
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,'〔邮箱已隐去〕')
+    .replace(/(?:〔企业已隐去〕){2,}/g,'〔企业已隐去〕');
+}
+$('copy').onclick=()=>{
+ const text=$('memo').value,clean=privateText(text);
+ if(clean!==text){$('memo').value=clean;notify('已隐去疑似企业名称或个人联系方式，请检查后再点复制');return}
+ copy(clean);
+};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
+const library=['餐饮代运营 · 千家门店的任务怎么分？','家电零售 · 换新客户从哪找？','电商直播 · 爆款为什么亏钱？','连锁门店 · 哪些店在悄悄漏血？','工程制造 · 长账期大单怎么报价？','本地生活 · 哪些广告费可以先停？'];
+$('caseList').innerHTML=[6,1,2,3,4,5].map((n,i)=>'<button class="reading" data-case-id="case-0'+n+'"><span>'+library[i]+'</span><small>'+(i?'行业推演':'实盘诊断')+'</small>'+arrow+'</button>').join('');
+function openStory(key,article){
+ const d=(article?ARTICLES:CASE_STUDIES)[key];
+ const to=Number(d.agentId.slice(-2));
+ $('stamp').textContent=article?'超哥AI企服提效 · '+d.date:(key==='case-06'?'实盘诊断 · 规划与测算':'行业样例 · 模型推演');
+ const lines=article?d.sections.map(s=>[s.head,s.body]):['当时遇到的问题','为什么先做这一项','一线怎么用','如何验证'].map((h,i)=>[h,d['stage'+(i+1)]]);
+ const caption=article?(key==='art-02'?'收益数字为老板复盘口述，包含节省人工和新增业绩的估算。':''):'';
+ $('story').innerHTML='<h2 id="headline">'+d.title+'</h2><p>'+(d.subtitle||d.profile)+'</p>'+(article?'<img src="'+d.cover+'" alt=""><p>'+caption+'</p>':'')+lines.map(([h,v])=>'<h3>'+h+'</h3><p>'+v+'</p>').join('')+'<p>'+(d.boundary||'')+'</p><div class="actions"><a class="action" href="'+url(to,'')+'">打开相关智能体 →</a>'+(article?'<a class="action alt" target="_blank" rel="noopener noreferrer" href="'+d.mpUrl+'">微信原文 ↗</a>':'')+'<button class="action alt" id="askCase">找超哥复核</button></div>';
+ $('askCase').onclick=()=>{setTopic(to);$('detail').close();location.hash='consult';$('consult').scrollIntoView()};
+ $('detail').showModal();$('detail').scrollTop=0;
+}
+document.querySelectorAll('[data-article-id],[data-case-id]').forEach(b=>b.onclick=()=>openStory(b.dataset.articleId||b.dataset.caseId,!!b.dataset.articleId));
+$('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
+</script><script src="assets/enterprise-drawer.js"></script></body></html>

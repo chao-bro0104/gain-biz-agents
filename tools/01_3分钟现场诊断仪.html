@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T1｜3 分钟现场诊断仪（7 经营要素漏钱雷达）· 超哥 AI 企业服务</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f6f1'/%3E%3Ccircle cx='11.5' cy='16' r='5' fill='%231c1917'/%3E%3Ccircle cx='21' cy='16' r='5' fill='%23c25934'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      /* 暖白纸感底色体系（统一对齐主站与 8 大核心智能体） */
+      --paper-0: #f8f6f1;
+      --paper-1: #efeae1;
+      --paper-card: #ffffff;
+      --paper-tint: #faf8f4;
+      --paper-canvas-edge: #e5dfd5;
+
+      /* 暖炭黑墨水文字体系 */
+      --ink-0: #1c1917;
+      --ink-1: #292524;
+      --ink-2: #57534e;
+      --ink-3: #78716c;
+
+      /* 超哥品牌专属陶土朱砂强调色 */
+      --accent: #c25934;
+      --accent-hover: #a84927;
+      --accent-soft: #f5e6df;
+      --accent-line: rgba(194, 89, 52, 0.28);
+
+      /* 暖白编辑风语义色 */
+      --ok: #2d6a4f;
+      --ok-soft: #e7f3ec;
+      --ok-line: rgba(45, 106, 79, 0.25);
+      --warn: #b45309;
+      --warn-soft: #fef3e2;
+      --warn-line: rgba(180, 83, 9, 0.25);
+      --danger: #b91c1c;
+      --danger-soft: #fdecec;
+      --danger-line: rgba(185, 28, 28, 0.24);
+
+      /* 暖灰细线与柔和暖影 */
+      --line-1: #e6dfd3;
+      --line-2: #d8cfc0;
+      --line-strong: rgba(28, 25, 23, 0.16);
+      --shadow-card: 0 8px 28px rgba(28, 25, 23, 0.055), 0 1px 2px rgba(28, 25, 23, 0.04);
+      --shadow-elevated: 0 18px 48px rgba(28, 25, 23, 0.09), 0 1px 3px rgba(28, 25, 23, 0.05);
+
+      /* 离线优雅降级字体体系 */
+      --ff-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ff-serif-cn: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      --ff-serif-en: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+      --ff-mono: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 18px;
+      --r-xl: 22px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--ink-0);
+      font-family: var(--ff-sans);
+      font-size: 14.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background:
+        radial-gradient(ellipse at 14% 4%, rgba(194, 89, 52, 0.045), transparent 44%),
+        radial-gradient(ellipse at 86% 6%, rgba(216, 207, 192, 0.28), transparent 40%),
+        linear-gradient(180deg, #faf8f4 0%, #f8f6f1 48%, #f5f1e9 100%);
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        repeating-linear-gradient(180deg, transparent 0 79px, rgba(28, 25, 23, 0.022) 79px 80px),
+        repeating-linear-gradient(90deg, transparent 0 179px, rgba(28, 25, 23, 0.016) 179px 180px);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .mono, .num {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* ---------------- Unified Sticky Masthead ---------------- */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(248, 246, 241, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line-2);
+    }
+
+    .masthead__inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 11px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .masthead__left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .brand-seal__ink {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink-0);
+    }
+
+    .brand-seal__terra {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-2);
+      background: var(--paper-card);
+      color: var(--ink-1);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--accent-line);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .brand-name {
+      font-family: var(--ff-serif-cn);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-0);
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    .tool-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+
+    .tool-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tool-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .tool-pill:hover {
+      color: var(--ink-0);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .tool-pill.is-current {
+      background: var(--ink-0);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.16);
+    }
+
+    /* ---------------- Screens & Shared Buttons ---------------- */
+    .screen {
+      display: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--r-sm);
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--line-2);
+      background: var(--paper-card);
+      color: var(--ink-0);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--ink-2);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.07);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(194, 89, 52, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-ink {
+      background: var(--ink-0);
+      border-color: var(--ink-0);
+      color: #ffffff;
+    }
+
+    .btn-ink:hover:not(:disabled) {
+      background: #2e2926;
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--line-2);
+      color: var(--ink-1);
+      background: var(--paper-card);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--accent-line);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ---------------- Screen 1: Editorial Cover Intro ---------------- */
+    #screen-intro {
+      padding: 36px 24px 72px;
+    }
+
+    .intro-wrap {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .intro-mat {
+      padding: 32px 34px;
+      border-radius: var(--r-xl);
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .intro-eyebrow {
+      font-family: var(--ff-serif-en);
+      font-style: italic;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .intro-title {
+      font-family: var(--ff-serif-cn);
+      font-size: 38px;
+      line-height: 1.22;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-0);
+    }
+
+    .intro-title span {
+      color: var(--accent);
+    }
+
+    .intro-sub {
+      font-size: 15px;
+      color: var(--ink-2);
+      line-height: 1.75;
+      max-width: 740px;
+    }
+
+    .intro-sub b {
+      color: var(--ink-0);
+      font-weight: 700;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .trust-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line-2);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-1);
+    }
+
+    .trust-chip__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .intro-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .intro-form {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-sm);
+      background: var(--paper-tint);
+      color: var(--ink-0);
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .intro-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .intro-note {
+      padding: 16px 20px;
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-left: 3.5px solid var(--accent);
+      border-radius: var(--r-md);
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.8;
+    }
+
+    .intro-note b {
+      color: var(--ink-0);
+      font-weight: 700;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      margin: 0 2px;
+      border: 1px solid var(--line-2);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--ink-1);
+      background: var(--paper-tint);
+    }
+
+    /* ---------------- Screen 2: Editorial Quiz Flow ---------------- */
+    #screen-quiz {
+      padding: 24px 24px 80px;
+    }
+
+    .quiz-shell {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .quiz-meta-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-md);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-brand {
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    .quiz-head-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quiz-count {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .quiz-count b {
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .quiz-restart {
+      font-size: 12px;
+      color: var(--ink-2);
+      border: 1px solid var(--line-2);
+      background: var(--paper-tint);
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .quiz-restart:hover {
+      color: var(--danger);
+      border-color: var(--danger-line);
+      background: var(--danger-soft);
+    }
+
+    .progress-rail {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--paper-1);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      width: 0;
+      transition: width 0.28s ease;
+    }
+
+    .quiz-mat {
+      padding: 16px;
+      border-radius: var(--r-xl);
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+    }
+
+    .quiz-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .q-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .q-title {
+      font-family: var(--ff-serif-cn);
+      font-size: 24px;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+      color: var(--ink-0);
+    }
+
+    .q-title .qid {
+      font-family: var(--ff-mono);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 15px;
+      margin-right: 10px;
+    }
+
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 18px;
+      background: var(--paper-tint);
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-md);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .opt:hover {
+      border-color: var(--line-2);
+      background: #ffffff;
+    }
+
+    .opt-score {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-3);
+      min-width: 26px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .opt-text {
+      flex: 1;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    .opt.on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 4px 0 0 var(--accent);
+    }
+
+    .opt.on .opt-score {
+      color: var(--accent);
+    }
+
+    .opt.on .opt-text {
+      color: var(--ink-0);
+      font-weight: 600;
+    }
+
+    /* Truth Probe */
+    .probe-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 0;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      border-top: 1px solid var(--line-1);
+      width: 100%;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .probe-toggle:hover {
+      color: var(--accent);
+    }
+
+    .probe-toggle .caret {
+      transition: transform 0.2s ease;
+      font-size: 10px;
+    }
+
+    .probe-toggle.open .caret {
+      transform: rotate(90deg);
+    }
+
+    .probe-toggle .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--line-2);
+      flex-shrink: 0;
+    }
+
+    .probe-toggle.open .dot {
+      background: var(--accent);
+    }
+
+    .probe {
+      display: none;
+      margin-top: 6px;
+      padding: 16px 18px;
+      background: var(--paper-tint);
+      border: 1px dashed var(--line-2);
+      border-radius: var(--r-md);
+    }
+
+    .probe.open {
+      display: block;
+    }
+
+    .probe-block + .probe-block {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line-1);
+    }
+
+    .probe-label {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .probe-q {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.7;
+    }
+
+    .probe-q b {
+      color: var(--ink-0);
+      font-weight: 700;
+    }
+
+    .mem-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 12px;
+      padding: 11px 13px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-line);
+      border-radius: var(--r-sm);
+      cursor: pointer;
+    }
+
+    .mem-box input {
+      margin-top: 3px;
+      accent-color: var(--warn);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mem-box span {
+      font-size: 12.5px;
+      color: var(--warn);
+      line-height: 1.55;
+    }
+
+    .mem-flag {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 13px;
+      background: #fdebd0;
+      border-left: 3px solid var(--warn);
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--warn);
+      font-weight: 600;
+    }
+
+    .mem-flag.show {
+      display: block;
+    }
+
+    .q-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .q-hint {
+      font-size: 12px;
+      color: var(--ink-3);
+      text-align: center;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .q-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .q-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      border: 1px solid var(--line-2);
+      background: var(--paper-card);
+      transition: all 0.14s ease;
+    }
+
+    .q-dot:hover {
+      border-color: var(--ink-2);
+      color: var(--ink-0);
+    }
+
+    .q-dot.done {
+      background: var(--accent-soft);
+      border-color: var(--accent-line);
+      color: var(--accent);
+    }
+
+    .q-dot.now {
+      background: var(--ink-0);
+      border-color: var(--ink-0);
+      color: #ffffff;
+    }
+
+    /* ---------------- Screen 3: Warm Editorial Diagnostic Report ---------------- */
+    #screen-report {
+      padding: 28px 24px 72px;
+    }
+
+    .report-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .r-head {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .r-kicker {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .r-client {
+      font-family: var(--ff-serif-cn);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-0);
+      margin-bottom: 4px;
+    }
+
+    .r-meta {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      font-family: var(--ff-mono);
+    }
+
+    .r-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .r-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-1);
+      background: var(--paper-tint);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .r-btn:hover {
+      border-color: var(--ink-2);
+      background: #ffffff;
+    }
+
+    .r-btn.hi {
+      background: var(--ink-0);
+      border-color: var(--ink-0);
+      color: #ffffff;
+    }
+
+    .r-btn.hi:hover {
+      background: #2e2926;
+    }
+
+    .suite-badge {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .suite-badge:hover {
+      background: #eed8cd;
+    }
+
+    /* Report Hero on Linen Mat */
+    .r-hero-mat {
+      padding: 24px 26px;
+      border-radius: var(--r-xl);
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero {
+      background: var(--paper-card);
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-lg);
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .gauge {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      flex-shrink: 0;
+    }
+
+    .gauge svg {
+      transform: rotate(-90deg);
+      display: block;
+    }
+
+    .gauge-mid {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .gauge-num {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .gauge-num small {
+      font-size: 16px;
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+
+    .gauge-lbl {
+      font-family: var(--ff-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: var(--ink-3);
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: var(--paper-tint);
+      border: 1px solid currentColor;
+    }
+
+    .hero-badge .pip {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .hero-title {
+      font-family: var(--ff-serif-cn);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.28;
+      margin-bottom: 10px;
+      color: var(--ink-0);
+    }
+
+    .hero-desc {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.75;
+    }
+
+    .loss-banner {
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--danger-line);
+      background: var(--danger-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .loss-banner b {
+      color: var(--danger);
+      font-size: 14px;
+    }
+
+    .loss-sub {
+      font-size: 12px;
+      color: #991b1b;
+      margin-top: 2px;
+    }
+
+    .loss-val {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--danger);
+      white-space: nowrap;
+    }
+
+    .hero-quote {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-left: 3.5px solid var(--accent);
+      background: var(--paper-tint);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      font-size: 13.5px;
+      color: var(--ink-1);
+      line-height: 1.65;
+    }
+
+    /* Editorial Report Sections */
+    .sec {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line-2);
+    }
+
+    .sec-idx {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .sec-title {
+      font-family: var(--ff-serif-cn);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .sec-sub {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      margin-left: auto;
+    }
+
+    .card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .pad {
+      padding: 22px 24px;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .radar-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radar-box svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+
+    .radar-legend {
+      display: flex;
+      gap: 18px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink-2);
+      font-family: var(--ff-mono);
+    }
+
+    .q3grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .q3card {
+      padding: 20px;
+      border-radius: var(--r-md);
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .q3card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: currentColor;
+    }
+
+    .q3top {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q3name {
+      font-family: var(--ff-serif-cn);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .q3sub {
+      font-size: 11px;
+      color: var(--ink-3);
+      font-family: var(--ff-mono);
+    }
+
+    .q3score {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .q3score small {
+      font-size: 14px;
+      color: var(--ink-3);
+      font-weight: 500;
+      margin-left: 3px;
+    }
+
+    .q3verdict {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.65;
+      margin-bottom: 12px;
+      min-height: 40px;
+    }
+
+    .q3act {
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 600;
+      line-height: 1.55;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-1);
+    }
+
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr) 48px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bar-row.na {
+      opacity: 0.45;
+    }
+
+    .bar-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-1);
+    }
+
+    .bar-track {
+      height: 9px;
+      background: var(--paper-1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: var(--w);
+    }
+
+    .bar-val {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .weak {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .weak-item {
+      display: grid;
+      grid-template-columns: 5px minmax(0, 1fr) auto;
+      border-radius: var(--r-md);
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .weak-main {
+      padding: 16px 18px;
+    }
+
+    .weak-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .weak-name {
+      font-family: var(--ff-serif-cn);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .weak-score {
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      padding: 2px 9px;
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+    }
+
+    .weak-act {
+      font-size: 13.5px;
+      color: var(--ink-1);
+      line-height: 1.65;
+    }
+
+    .weak-why {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 6px;
+    }
+
+    .weak-tag {
+      display: grid;
+      place-items: center;
+      padding: 0 18px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--paper-tint);
+      border-left: 1px solid var(--line-1);
+      white-space: nowrap;
+    }
+
+    .flags {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .flag {
+      padding: 18px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line-2);
+      background: var(--paper-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .flag.hit {
+      border-color: var(--danger-line);
+      background: var(--danger-soft);
+    }
+
+    .flag-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .flag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex-shrink: 0;
+    }
+
+    .flag.hit .flag-dot {
+      background: var(--danger);
+      box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.16);
+    }
+
+    .flag-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .flag.hit .flag-name {
+      color: var(--danger);
+    }
+
+    .flag-state {
+      margin-left: auto;
+      font-size: 11px;
+      font-family: var(--ff-mono);
+      font-weight: 700;
+      color: var(--ok);
+    }
+
+    .flag.hit .flag-state {
+      color: var(--danger);
+    }
+
+    .flag-desc {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    .inline-trigger {
+      padding: 14px 18px;
+      border-radius: var(--r-md);
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-line);
+      border-left: 4px solid var(--warn);
+      font-size: 13px;
+      color: #78350f;
+      line-height: 1.65;
+    }
+
+    .faults-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .fault-item {
+      padding: 16px 18px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--accent-line);
+      background: #fffcf8;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    .fault-item b {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    /* Warm Editorial Hook & QR Footer Card */
+    .hook-card {
+      padding: 26px 28px;
+      border-radius: var(--r-xl);
+      border: 1px solid var(--line-2);
+      background: var(--paper-1);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.05fr) 168px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hook-card h3 {
+      font-family: var(--ff-serif-cn);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-0);
+      margin-bottom: 8px;
+    }
+
+    .hook-card p,
+    .hook-card li {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    .hook-card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .hook-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .hbtn {
+      padding: 10px 14px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .hbtn-p {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(194, 89, 52, 0.22);
+    }
+
+    .hbtn-p:hover {
+      background: var(--accent-hover);
+    }
+
+    .hbtn-s {
+      background: var(--paper-card);
+      color: var(--ink-0);
+      border: 1px solid var(--line-2);
+    }
+
+    .hbtn-s:hover {
+      border-color: var(--ink-1);
+    }
+
+    .qr-box {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 12px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .qr-box img {
+      width: 136px;
+      height: 136px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+
+    .qr-cap {
+      font-size: 11px;
+      color: var(--ink-2);
+      margin-top: 6px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .copy-toast {
+      font-size: 12px;
+      color: var(--ok);
+      font-weight: 600;
+      min-height: 18px;
+      margin-top: 7px;
+    }
+
+    .suite-next {
+      padding: 16px 20px;
+      border-radius: var(--r-md);
+      background: var(--paper-card);
+      border: 1px dashed var(--line-2);
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.75;
+    }
+
+    .suite-next a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Detail Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .detail {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .detail th {
+      text-align: left;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-weight: 700;
+      padding: 0 10px 10px;
+      border-bottom: 1px solid var(--line-2);
+      white-space: nowrap;
+    }
+
+    .detail th:last-child,
+    .detail td:last-child {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .detail td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--line-1);
+      color: var(--ink-2);
+    }
+
+    .detail tr:last-child td {
+      border-bottom: none;
+    }
+
+    .detail .d-q {
+      font-family: var(--ff-mono);
+      color: var(--ink-3);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .detail .d-t {
+      color: var(--ink-0);
+      font-weight: 500;
+    }
+
+    .d-score {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .s-hi { color: var(--ok); }
+    .s-mid { color: var(--accent); }
+    .s-low { color: var(--warn); }
+    .s-zero { color: var(--danger); }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      margin-left: 5px;
+    }
+
+    .pill.mem {
+      border: 1px solid var(--warn-line);
+      color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .r-foot {
+      padding-top: 16px;
+      border-top: 1px solid var(--line-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .r-foot-txt {
+      font-size: 12px;
+      color: var(--ink-3);
+      line-height: 1.65;
+    }
+
+    .r-foot-mark {
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    /* ---------------- Responsive (Mobile 390px Strict Zero Overflow) ---------------- */
+    @media (max-width: 900px) {
+      .intro-form,
+      .grid2,
+      .flags,
+      .q3grid,
+      .faults-grid,
+      .hook-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        text-align: center;
+        gap: 22px;
+      }
+      .hero-desc,
+      .hero-quote,
+      .loss-banner {
+        text-align: left;
+        width: 100%;
+      }
+      .weak-item {
+        grid-template-columns: 5px minmax(0, 1fr);
+      }
+      .weak-tag {
+        grid-column: 2;
+        border-left: none;
+        border-top: 1px solid var(--line-1);
+        padding: 8px 18px;
+        justify-items: start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .masthead__inner {
+        padding: 10px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .masthead__left {
+        gap: 7px;
+        overflow: hidden;
+      }
+      .back-link {
+        padding: 4px 9px;
+        font-size: 11.5px;
+      }
+      .brand-name {
+        font-size: 12px;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .tool-nav {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .tool-pill {
+        flex: 1;
+        text-align: center;
+        padding: 5px 8px;
+        font-size: 11.5px;
+      }
+      #screen-intro,
+      #screen-quiz,
+      #screen-report {
+        padding: 18px 14px 56px;
+      }
+      .intro-mat,
+      .r-hero-mat {
+        padding: 16px 14px;
+      }
+      .intro-card,
+      .quiz-card,
+      .r-head,
+      .hero,
+      .pad,
+      .hook-card {
+        padding: 16px 15px;
+      }
+      .intro-title {
+        font-size: 26px;
+      }
+      .q-title {
+        font-size: 19px;
+      }
+      .hero-title {
+        font-size: 22px;
+      }
+      .r-client {
+        font-size: 20px;
+      }
+      .sec-title {
+        font-size: 19px;
+      }
+      .btn,
+      .r-btn {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+      }
+      .qr-box {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-align: left;
+      }
+      .qr-box img {
+        width: 96px;
+        height: 96px;
+        margin: 0;
+      }
+      .bar-row {
+        grid-template-columns: 74px minmax(0, 1fr) 40px;
+        gap: 8px;
+      }
+    }
+
+    @media print {
+      body::before,
+      .masthead,
+      #screen-intro,
+      #screen-quiz,
+      .r-tools,
+      .hook-btns,
+      .copy-toast {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      #screen-report {
+        padding: 0 !important;
+      }
+      .card, .flag, .weak-item, .fault-item, .hook-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+      }
+      .hook-card {
+        grid-template-columns: 1.1fr 1fr 150px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= Unified Warm Editorial Masthead ================= -->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__left">
+        <div class="brand-seal" aria-hidden="true">
+          <span class="brand-seal__ink"></span>
+          <span class="brand-seal__terra"></span>
+        </div>
+        <a class="back-link" href="../index.html" title="返回超哥 AI 企业服务总入口">← 返回总入口</a>
+        <span class="brand-name">超哥 AI 企业服务 · 老板自测体检箱</span>
+      </div>
+
+      <nav class="tool-nav" aria-label="老板自测体检箱快捷切换">
+        <a class="tool-pill is-current" href="./01_3分钟现场诊断仪.html" aria-current="page">T1 经营体检</a>
+        <a class="tool-pill" href="./05_盈利红线与现金谷底双模滑杆器.html">T2 盈利现金流</a>
+        <a class="tool-pill" href="./06_5样数据原料与人肉炸弹自检卡.html">T3 原料自检</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= Screen 1: Intro ================= -->
+  <section id="screen-intro" class="screen active">
+    <div class="intro-wrap">
+      <div class="intro-mat">
+        <div>
+          <div class="intro-eyebrow">GAIN ENTERPRISE DIAGNOSTIC · T1 · 7-ELEMENT LEAKAGE RADAR</div>
+          <h1 class="intro-title">企业 7 经营要素<br><span>3 分钟漏钱与增收雷达仪</span></h1>
+        </div>
+        <p class="intro-sub">选择行业和团队人数。用三道问题找出值得先核查的环节，或完成十道题看详细结果。</p>
+        <div class="trust-row">
+          <span class="trust-chip"><span class="trust-chip__dot"></span>6 大细分行业专属题库</span>
+          <span class="trust-chip"><span class="trust-chip__dot"></span>防虚答「凭记忆降分」核验</span>
+          <span class="trust-chip"><span class="trust-chip__dot"></span>浏览器本地测算 · 零数据上传</span>
+        </div>
+
+        <div class="intro-card">
+          <div class="intro-form">
+            <div class="field">
+              <label for="in-client">本次体检代号</label>
+              <input id="in-client" value="受访企业 A" readonly autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="in-industry">所属细分行业（动态切换专属题库）</label>
+              <select id="in-industry">
+                <option value="电商贸易">电商 / 跨境贸易</option>
+                <option value="实体餐饮门店">实体餐饮 / 门店零售</option>
+                <option value="轻制造批发">轻制造 / 批发 B2B</option>
+                <option value="企服代运营">企服 / 代运营 / 教培</option>
+                <option value="OPC独立创业">OPC 一人公司 / 专业顾问</option>
+                <option value="其他实业">其他实业 / 服务</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="in-size">团队人数</label>
+              <select id="in-size">
+                <option value="5">1–5 人（小微 / OPC）</option>
+                <option value="15" selected>6–30 人（成长实干型）</option>
+                <option value="50">31–150 人（多门店 / 多部门）</option><option value="200">151–300 人</option><option value="301">300 人以上</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="intro-actions">
+            <button type="button" class="btn btn-primary" onclick="startQuiz('full')">开始行业专属体检 · 10 题（3 分钟）</button>
+            <button type="button" class="btn btn-ghost" onclick="startQuiz('quick')">只给 1 分钟 · 3 题快筛</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-note">
+        <b>操作提示：</b>可用键盘 <span class="kbd">3</span><span class="kbd">2</span><span class="kbd">1</span><span class="kbd">0</span> 直接打分，<span class="kbd">Enter</span> 进下一题，<span class="kbd">←</span><span class="kbd">→</span> 翻题。<br>
+        每道题下方配有<b>「凭记忆降分」核实框</b>：只要核心数靠脑子记或转头问某人，该题最高只记 1 分——先照清真实底账，再谈增收改造。
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Screen 2: Quiz ================= -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-shell">
+      <div class="quiz-meta-card">
+        <div class="quiz-head">
+          <div class="quiz-brand" id="quiz-brand">超哥 AI 企业服务 · T1 经营体检体检</div>
+          <div class="quiz-head-right">
+            <div class="quiz-count"><b id="q-now">1</b> / <span id="q-total">10</span></div>
+            <button type="button" class="quiz-restart" onclick="restartFromQuiz()">重新开始</button>
+          </div>
+        </div>
+        <div class="progress-rail"><div class="progress-fill" id="prog"></div></div>
+      </div>
+
+      <div class="quiz-mat">
+        <div class="quiz-card" id="q-mount"></div>
+      </div>
+
+      <div class="q-dots" id="q-dots"></div>
+    </div>
+  </section>
+
+  <!-- ================= Screen 3: Report ================= -->
+  <section id="screen-report" class="screen">
+    <div class="report-wrap" id="report-mount"></div>
+  </section>
+
+  <script>
+    const AUTHOR_HOOK = {
+      brand: "超哥 AI 企业服务 · 老板自测体检箱",
+      moduleTag: "T1 · 7 经营要素漏钱雷达仪",
+      wechatId: "acg0401",
+      wechatRemark: "体检复核",
+      qrSrc: "./wechat_qr.png"
+    };
+
+    const DIMS = ["赚钱算账", "获客转化", "客户留存", "流程底座", "核心人力", "标数智水位"];
+
+    const INDUSTRY_PACKS = {
+      "电商贸易": {
+        lossBase: 1.35,
+        q1: "上个月卖得最好的主力链接/SKU，扣完投流、平台佣金、退货和运费险后的真实净毛利是多少？",
+        q1p: "退换货与达人佣金都按单摊进去了吗？<b>是打开表就能看，还是只报个毛估价差？</b>",
+        q3: "如果投流 ROI 下掉 0.3 或大促叠加优惠券，你几分钟能算出盈亏红线、会否叠券倒贴毛利？",
+        q4: "最近 30 天店铺高意向老客与未转化咨询，复购唤醒或流失原因能立刻按人拉出数吗？",
+        q5: "客服/直播/选品的销冠打法和普通人差距在哪？上个月复盘过几条真实客户沟通记录？",
+        q6: "店铺差评苗头或大促规则被羊毛党薅爆时，你提前几小时看到预警，还是等亏完才知道？",
+        q7: "每周多平台导账单、核对返点/刷单扣费和盘库，一次耗几小时、谁在手动拼表？",
+        flatTip: "用「轻量数据宽表 + 自动化脚本 + 交互看板」平替动辄几十万的传统电商 BI / 会员复购 CRM"
+      },
+      "实体餐饮门店": {
+        lossBase: 1.20,
+        q1: "上个月各门店主力套餐/招牌菜，扣掉食材损耗、平台抽佣和达人费后真实净毛利是多少？",
+        q1p: "把平台核销补贴和团购倒贴扣干净了吗？<b>打开系统就能看还是月底算一笔糊涂账？</b>",
+        q3: "如果平台投流发新套餐、或下月 15 号发工资叠加交房租，几分钟能算出本月现金流谷底？",
+        q4: "最近 30 天核销到店的新客和沉睡 60 天以上的老会员，有多少被拉回二次消费能查到吗？",
+        q5: "金牌店长/销冠迎宾逼单的动作和差店长差在哪？上个月复盘过几段门店接待或私域跟进原文？",
+        q6: "本地生活平台出现差评、或会员群客户抱怨菜品/服务时，店长是秒级接到提醒还是事后挨罚？",
+        q7: "每周收各门店日报、盘点损耗表和算店长/小时工排班核账，一次花几小时、谁在手工汇总？",
+        flatTip: "用「单机轻量经营看板 + 老客复购工作台」平替重型连锁餐饮 ERP / CRM 模块"
+      },
+      "轻制造批发": {
+        lossBase: 1.50,
+        q1: "上个月接的重点大单/主力产品，摊完原材料涨价、返点、加工返工和运费后的真实净毛利是多少？",
+        q1p: "把客户加改规格、二次送货与业务返佣全算进去了吗？<b>系统直接查还是靠老报价员估？</b>",
+        q3: "如果大客户要求压价 3 个点并把账期从 30 天拉到 90 天，几分钟能算出垫资利息后还赚不赚钱？",
+        q4: "老客户停单 60 天以上或拿了报价单没下单的询盘，目前有系统提醒业务员跟进吗？",
+        q5: "头部 2 名老业务员拿大单、扛压价的谈单套路，新人多久能学会？上个月复盘过几份谈单记录？",
+        q6: "车间交期延期、外协质量异常或大客户投诉时，你是提前几天看到红灯还是客户催爆了才知？",
+        q7: "每次客户改材质改尺寸重新翻 BOM 表报价、月底核对供应商和客户对账单，每周耗多少工时？",
+        flatTip: "用「规则引擎报价核价表 + 客户停单预警台」平替几十万级制造业 CRM / 报价中台"
+      },
+      "企服代运营": {
+        lossBase: 1.25,
+        q1: "上个月交付的所有客户项目，摊完销售提成、人力工时和加班返工后的单客真实净毛利是多少？",
+        q1p: "算过单客户占用资深运营的时间成本吗？<b>能按客户拉出盈亏排行还是只看总营收？</b>",
+        q3: "如果给大客户加送服务项或遇到部分退费条款，几分钟能测算出这条合同条文会不会倒贴钱？",
+        q4: "最近 30 天进了线索没签约的意向老板，流失在价格、信任还是跟进不及时，能拉出明细吗？",
+        q5: "销冠和普通电销/顾问的转化差距到底在哪？上个月系统批改过几条真实通话录音或微信原文？",
+        q6: "几十上百个客户交付微信群里，哪家老板最近不说话或开始抱怨进度，你能提前几天预警防不续费？",
+        q7: "每周出客户周报、统计全员巡群记录和催收各阶段项目尾款，每周耗费核心团队多少小时？",
+        flatTip: "用「轻量 CRM 销冠私教 + 服务群异常预警工作台」平替动辄几十万企服中台"
+      },
+      "OPC独立创业": {
+        lossBase: 0.70,
+        q1: "上个月你接的几个项目或服务包，扣掉隐性返工修改时间与工具外包费，真实时薪是多少？",
+        q1p: "算过自己花在免费聊需求、改方案上的沉没时间吗？<b>有明确台账还是混成一笔收入？</b>",
+        q3: "如果接一个高客单定制单或花两周做新产品原型，几分钟能算出未来 30 天现金与精力够不够？",
+        q4: "最近 30 天加你微信的潜在客户里，有哪些是高意向却因为你太忙忘了二轮跟进的？",
+        q5: "你过去成交最快、客单最高的那几单是怎么谈下来的？有没有沉淀成可复用的诊断问法？",
+        q6: "老客户交付完之后，有没有定期回访和二阶复购触发机制，还是一次性买卖完就失联？",
+        q7: "你每周花多少小时在整理访谈纪要、排版方案、算账和发内容这些非核心成交动作上？",
+        flatTip: "用「个人专属轻量经营工具箱 + 客户跟进台账」替一人公司配齐 3 人副手团队"
+      },
+      "其他实业": {
+        lossBase: 1.15,
+        q1: "上个月主力产品/服务项目，扣掉采购损耗、渠道佣金与履约变动费用后的真实净毛利是多少？",
+        q1p: "隐性退费与变动人工都扣进去了吗？<b>打开电脑就能看还是只报个毛估数？</b>",
+        q3: "如果大客户压价、延长账期或投流转化波动，你几分钟能算出下月发薪日现金是否安全？",
+        q4: "最近 30 天新增的客户线索里，有多少条跟进超 2 次、主要流失在哪一步能立刻拉出数吗？",
+        q5: "销冠与普通业务员的成交差距到底在哪？上个月你复盘过几条真实客户沟通或通话录音？",
+        q6: "老客户群或售后群出现不满信号时，你是提前几天看到红灯预警，还是等退费差评才知？",
+        q7: "公司每周最耗人力的重复录表、周报汇总或报价核对，一次花几小时、谁在做？",
+        flatTip: "用「AI + 轻量数据中台」低门槛平替传统 BI / CRM / 对账系统"
+      }
+    };
+
+    function buildQuestions(ind) {
+      const P = INDUSTRY_PACKS[ind] || INDUSTRY_PACKS["其他实业"];
+      return [
+        {
+          id: "Q1", group: "赚钱算账 · 真实净利底线（7要素：目标结果 / 作用机制）", dim: "赚钱算账",
+          title: P.q1, probe: { label: "口径核实 · 算账防伪", q: P.q1p },
+          opts: [
+            { s: 3, t: "随时打开电脑就能看到真实净毛利，亏损品/亏损单会自动标红" },
+            { s: 2, t: "财务次月会算出真实净毛利，但平时经营过程中看不到" },
+            { s: 1, t: "只能口算毛估（售价减进价），隐性费用没法按单摊" },
+            { s: 0, t: "说不出具体数，反正“大体上是赚的”" }
+          ]
+        },
+        {
+          id: "Q2", group: "赚钱算账 · 决策时效", dim: "赚钱算账",
+          title: "上个月的经营账和利润账，是几号彻底结完对平的？",
+          probe: { label: "日期追问 · 日期撒不了谎", q: "老板月初拍板投流、备货或扩招，<b>依据的是上个月真数，还是前两个月的旧账？</b>" },
+          opts: [
+            { s: 3, t: "次月 5 号前结清，核心收支可看日清/周清" },
+            { s: 2, t: "次月 10 号前能出完整经营损益表" },
+            { s: 1, t: "次月 15–20 号以后才对完，各部门经常对不上" },
+            { s: 0, t: "20 号以后，或者“上个月账到现在还没彻底结清”" }
+          ]
+        },
+        {
+          id: "Q3", group: "赚钱算账 · 关键变量与现金红线", dim: "赚钱算账",
+          title: P.q3,
+          probe: { label: "3 分钟轻量 BI 能力测试", q: "你手头有没有一个<b>拉一下数字就能看盈亏红线和月底现金谷底</b>的工具？" },
+          opts: [
+            { s: 3, t: "3 分钟内就能用测算表/工具拉出盈亏线和发薪日现金余额" },
+            { s: 2, t: "花半天让会计或自己扒 Excel 重新算一遍能算出来" },
+            { s: 1, t: "凭老经验拍脑袋估个大概，算不清具体成本或资金压款" },
+            { s: 0, t: "基本不算，先把单接下来/把活动发出去再说" }
+          ]
+        },
+        {
+          id: "Q4", group: "获客转化 · 线索与老客资产（经营对象）", dim: "获客转化",
+          title: P.q4,
+          probe: { label: "一级增收杠杆核查", q: "客户是在员工微信个人号里躺着，还是<b>每一条跟进和流失原因都留了痕</b>？" },
+          opts: [
+            { s: 3, t: "实时可查漏斗转化率与老客沉淀，超 48 小时未跟进自动提醒" },
+            { s: 2, t: "每周人工拉一次表汇总，大致知道流失环节" },
+            { s: 1, t: "得挨个翻销售微信或转头问业务员才知道" },
+            { s: 0, t: "不知道，反正“感觉最近询盘少/老客不太来了”" }
+          ]
+        },
+        {
+          id: "Q5", group: "获客转化 · 销冠标准复制（标准化核心）", dim: "获客转化",
+          title: P.q5,
+          probe: { label: "标准显性化核查", q: "销冠话术是停在老员工脑子里，还是<b>有可对照原文打分纠偏的书面标准</b>？" },
+          opts: [
+            { s: 3, t: "有清晰销冠打分尺，每月抽查 10 条以上真实沟通原文/录音复盘" },
+            { s: 2, t: "偶尔抽听几条录音或看聊天记录，口头在群里点拨" },
+            { s: 1, t: "全靠 1–2 个老销冠自己发挥，新人听不懂也学不会" },
+            { s: 0, t: "没留沟通录音，也不复盘，全靠员工自觉" }
+          ]
+        },
+        {
+          id: "Q6", group: "客户留存 · 主动防御（续费与口碑）", dim: "客户留存",
+          title: P.q6,
+          probe: { label: "二级杠杆 · 续费与满意度", q: "你是<b>靠人工刷微信撞运气</b>，还是有机制把异常信号每天标红推到面前？" },
+          opts: [
+            { s: 3, t: "有预警清单或巡检机制，出现不满或停单苗头提前拦截" },
+            { s: 2, t: "主要客户每天人工巡查一遍，大部分能提前兜住" },
+            { s: 1, t: "经常漏看信息，往往等客户发火退单才知道" },
+            { s: 0, t: "只有客户不续费、要求退款或给差评时才发现" }
+          ]
+        },
+        {
+          id: "Q7", group: "流程底座 · 业务流苦力耗时（业务流程）", dim: "流程底座",
+          title: P.q7,
+          probe: { label: "有效黄金工时评估", q: "这些活到底是在创造新订单，还是在<b>拿高薪核心人力干复制粘贴</b>？" },
+          opts: [
+            { s: 3, t: "已跑通半自动脚本/固定模板，每周人工审核只需 30 分钟以内" },
+            { s: 2, t: "模板固定，但每周仍要人工汇总复制 2–4 小时" },
+            { s: 1, t: "多份格式不一的表每周手动拼一天，经常贴错行或漏算" },
+            { s: 0, t: "极其混乱耗人，一到月底对表全员加班且常出低级错" }
+          ]
+        },
+        {
+          id: "Q8", group: "流程底座 · 口径唯一性（数据化地基）", dim: "流程底座",
+          title: "“上个月真实销售额和毛利”，财务、业务/运营和你自己嘴里，一共有几个版本？",
+          probe: { label: "地基一票否决题", q: "财务按开票算，业务按签单算，老板按到手现金算——<b>口径不统一就上 AI 必翻车</b>。" },
+          opts: [
+            { s: 3, t: "只有一个唯一可信版本，全公司查出来一模一样" },
+            { s: 2, t: "有一个主版本，但部分细节口径由某个老员工私下调整" },
+            { s: 1, t: "有两个版本（比如财务一版、运营/销售一版），开会常吵架" },
+            { s: 0, t: "三个以上版本，每次开经营会先花半小时争到底听谁的" }
+          ]
+        },
+        {
+          id: "Q9", group: "核心人力 · 断链风险敞口（资源约束）", dim: "核心人力",
+          title: "公司最核心的那张 Excel 表/客户台账叫什么名字？谁在维护？他请假一周谁能无缝顶上？",
+          probe: { label: "单点炸弹三连问", q: "能报出表名和唯一维护人，且无人可替——<b>这就是公司挂在个人身上的断链炸弹</b>。" },
+          opts: [
+            { s: 3, t: "没有挂在单个人身上的黑盒表，标准和交接留痕所有人可查" },
+            { s: 2, t: "有核心台账和备份说明，换人半天内能接上" },
+            { s: 1, t: "有唯一核心表且能报出维护人，他请假一周基本没人敢动" },
+            { s: 0, t: "全靠几个老员工微信/脑子记，人一请假业务就半瘫痪" }
+          ]
+        },
+        {
+          id: "Q10", group: "标数智水位 · 轻量化生产资料现状", dim: "标数智水位",
+          title: "最近 30 天，你是否已把核心业务标准（.md）与基础数据接进本地 AI 辅助经营赚钱？",
+          probe: { label: "「标准化 → 数据化 → 智能化」分水岭", q: "听课或手机聊天问问题不算数，<b>只算真正按「标→数→智」平替掉高门槛系统、产出经营结果的动作</b>。" },
+          opts: [
+            { s: 3, t: "2 个以上增收或算账场景已按标→数→智跑通 80 分人机协同" },
+            { s: 2, t: "跑通了 1 个小场景，但标准规则或底层表格还不太稳" },
+            { s: 1, t: "只停在手机/网页写文案，没接进自家真实业务数据" },
+            { s: 0, t: "基本没用进真业务，学过的教程都在收藏夹吃灰" }
+          ]
+        }
+      ];
+    }
+
+    const QUICK_IDS = ["Q1", "Q5", "Q9"];
+    const QUICK_CARDS = {
+      Q1: {
+        name: "真实净毛利", sub: "赚钱算账地基",
+        verdict: {
+          0: "说不出真实毛利，都在盲人摸象",
+          1: "只看毛估价差，隐性费用全漏掉",
+          2: "月结才看见，平时踩坑来不及停",
+          3: "随时标红亏损单，算账底座很扎实"
+        },
+        act: "用轻量 BI 平替（脚本算数 + 交互看板）锁死真实净毛利"
+      },
+      Q5: {
+        name: "销冠标准复制", sub: "一级增收杠杆",
+        verdict: {
+          0: "无原文无标准，成单全靠撞大运",
+          1: "全靠 1–2 个老销冠扛，新人起不来",
+          2: "偶尔口头点拨，缺稳定打分尺",
+          3: "已有原文复盘体系，极适合升级成轻量 CRM 销冠私教"
+        },
+        act: "把销冠判断标准抽成 10 分制规则，对照观察转化率"
+      },
+      Q9: {
+        name: "核心人力断链", sub: "数据底座约束",
+        verdict: {
+          0: "业务记忆全在个人脑子与微信里",
+          1: "公司命脉挂在一张个人 Excel 表上",
+          2: "有表有交接，但仍耗人工维护",
+          3: "资产已留痕解耦，可放心接入轻量数据中台"
+        },
+        act: "先理顺核心台账与 5 样核心原料，防止人走业务断"
+      }
+    };
+
+    const LEVELS = [
+      { code: "L0", name: "人肉脑算阶段", min: 0, max: 9, color: "#b91c1c", title: "赚钱指标与标准全挂在人脑和微信里", desc: "真实净毛利算不清、核心台账挂在个人身上、口径分裂。此时买几十万重系统或低价“全自动数字员工”90% 会烂尾——先定经营标准和 5 样底账再动手。", quote: "当务之急不是买高级软件，是先把赚钱的 3 个核心指标和标准定清楚。" },
+      { code: "L1", name: "聊天玩具阶段", min: 10, max: 15, color: "#c25934", title: "停在手机问答，还没用 AI 降传统 BI / CRM 门槛", desc: "平时拿 AI 写文案还行，但真到赚钱算账、线索转化、老客留存时依然全靠人肉拼表。企业赚钱路径没变，只是你还没借轻量数据中台把原本昂贵的系统能力拿下来。", quote: "你离用 AI 多赚钱，只差把「标准规则 + 轻量数据 + 增收首场景」串起来。" },
+      { code: "L1+", name: "局部留痕待跑通", min: 16, max: 20, color: "#b45309", title: "有部分业务记录，但缺「标 → 数 → 智」增收链路", desc: "账目和销售过程已有底子，但每周仍耗大量工时在拼表、巡群或靠经验报价。非常适合锁定 1 个短周期可见效的增收切口，用 80 分人机协同直接吃掉红利。", quote: "先挑 1 个能 2–4 周看到真增收的场景打穿，别贪大求全！" },
+      { code: "L2", name: "轻量落地起步阶段", min: 21, max: 25, color: "#9a4526", title: "已跑通单点提效，下一步是标准沉淀与复制", desc: "你已经越过了只会聊天的第一道墙。下一步关键是补齐统一数据宽表，按「增收成单 ＞ 续费满意 ＞ 降本省时」选出高杠杆二期切口，并卡死员工 ≤3 步防弃用。", quote: "把个人手感写成独立规则库，变成团队带不走的数字资产。" },
+      { code: "L3", name: "80 分人机协同跑通", min: 26, max: 30, color: "#2d6a4f", title: "标准清晰、底座干净、已跑出轻量平替生产力", desc: "恭喜！你们的「标准化 → 数据化 → 智能化」基础已跑赢 90% 同行，可直接推进全链路利润驾驶舱与跨场景复利扩展。", quote: "持续用可复制框架，向第 2、第 3 个增收模块滚动扩张。" }
+    ];
+
+    const ADVICE = {
+      "赚钱算账": { act: "优先切入「轻量 BI 算账平替」：用确定性脚本算出真实净毛利与现金谷底红线，先堵住低于盈亏线的隐性亏损单。", why: "算不清真实净利，订单越多可能亏得越快" },
+      "获客转化": { act: "优先攻一级增收杠杆：用 1–3 段真实通话/聊天原文跑出销冠 10 分制批改尺，打通轻量 CRM 线索跟进提醒。", why: "对照同类客户跟进前后的签约和实际回款" },
+      "客户留存": { act: "建立老客/服务群红灯扫描机制，在客户静默流失或退费爆发前提前介入，保住复购与续费率。", why: "唤醒与保住 1 个老客的成本远低于新买流量" },
+      "流程底座": { act: "立刻按下全自动幻想暂停键，先统一唯一的销售额/毛利口径，理出 5 样核心业务原料。", why: "两个版本两套账，任何智能工具只会把错数算得更快" },
+      "核心人力": { act: "把关键老员工的判断标准抽离成独立规则文件，先把挂在个人身上的断链炸弹卸掉。", why: "核心规则和客户关系只留在个人脑子里，人一走全盘停摆" },
+      "标数智水位": { act: "遵循「标准化 → 数据化 → 智能化」顺序，选 1 个周期短、负责人 + 员工都支持的增收场景先跑通最小样板。", why: "管理路径没变，AI 的作用是帮你以 1/10 门槛把系统建起来" }
+    };
+
+    const SAVE_KEY = "cg_portal_v2_quiz";
+    let state = { client: "", industry: "电商贸易", size: 15, mode: "full", answers: {}, memOnly: {}, probeOpen: {}, idx: 0 };
+    let QUESTIONS = buildQuestions(state.industry);
+    let activeList = QUESTIONS;
+
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function load() { try { const r = localStorage.getItem(SAVE_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+    function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+
+    function effScore(q) {
+      const raw = state.answers[q.id];
+      if (raw === undefined) return null;
+      if (state.memOnly[q.id] && raw > 1) return 1;
+      return raw;
+    }
+
+    function scoreColor(s) {
+      if (s === null) return "#78716c";
+      if (s >= 2.5) return "#2d6a4f";
+      if (s >= 1.8) return "#c25934";
+      if (s >= 1) return "#b45309";
+      return "#b91c1c";
+    }
+
+    function restartFromQuiz() {
+      const done = Object.keys(state.answers).length;
+      if (done && !confirm("清空本次 " + done + " 道题的作答，从第 1 题重新开始？")) return;
+      state.answers = {};
+      state.memOnly = {};
+      state.probeOpen = {};
+      state.idx = 0;
+      save();
+      renderQ();
+      window.scrollTo(0, 0);
+    }
+
+    function startQuiz(mode) {
+      state.mode = mode;
+      state.client = "受访企业 A";
+      state.industry = document.getElementById("in-industry").value;
+      state.size = parseInt(document.getElementById("in-size").value, 10) || 15;
+      QUESTIONS = buildQuestions(state.industry);
+      activeList = mode === "quick" ? QUESTIONS.filter((q) => QUICK_IDS.includes(q.id)) : QUESTIONS;
+      state.answers = {};
+      state.memOnly = {};
+      state.probeOpen = {};
+      state.idx = 0;
+      save();
+      show("screen-quiz");
+      renderQ();
+    }
+
+    function show(id) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo(0, 0);
+    }
+
+    function renderQ() {
+      const q = activeList[state.idx];
+      const cur = state.answers[q.id];
+      const isMem = !!state.memOnly[q.id];
+      const isOpen = !!state.probeOpen[q.id];
+
+      document.getElementById("quiz-brand").textContent =
+        (state.client || "超哥 AI 企业服务 · T1 经营体检") + " · " + state.industry + " · " + sizeLabel() + (state.mode === "quick" ? " · 1 分钟快筛" : "");
+      document.getElementById("q-now").textContent = state.idx + 1;
+      document.getElementById("q-total").textContent = activeList.length;
+      const done = activeList.filter((x) => state.answers[x.id] !== undefined).length;
+      document.getElementById("prog").style.width = (done / activeList.length * 100) + "%";
+
+      const optsHtml = q.opts.map((o) => `
+        <button type="button" class="opt ${cur === o.s ? "on" : ""}" onclick="pick(${o.s})">
+          <span class="opt-score">${o.s}</span>
+          <span class="opt-text">${o.t}</span>
+        </button>`).join("");
+
+      const probeHtml = q.probe ? `
+        <button type="button" class="probe-toggle ${isOpen ? "open" : ""}" id="probe-toggle" onclick="toggleProbe()">
+          <span class="caret">▸</span><span class="dot"></span>
+          <span>防虚答事实追问（点击展开 · 测“打开系统看到”还是“问人 / 凭记忆”）</span>
+        </button>
+        <div class="probe ${isOpen ? "open" : ""}" id="probe">
+          <div class="probe-block">
+            <div class="probe-label">来源核实 · 通用防伪探针</div>
+            <div class="probe-q">「这个数你现在打开电脑<b>几秒能拉出来</b>，还是要转头问某人/翻半天微信？」</div>
+            <label class="mem-box">
+              <input type="checkbox" ${isMem ? "checked" : ""} onchange="toggleMem(this.checked)">
+              <span>只能凭记忆估个大概 / 得问具体某个人 —— <b>勾选后该题最高记 1 分</b>（人肉记忆不算数据化底座）</span>
+            </label>
+            <div class="mem-flag ${isMem && cur > 1 ? "show" : ""}" id="mem-flag">
+              已触发防虚答降分：原始选择 ${cur} 分 → 强制计 <b>1</b> 分
+            </div>
+          </div>
+          <div class="probe-block">
+            <div class="probe-label">${q.probe.label}</div>
+            <div class="probe-q">${q.probe.q}</div>
+          </div>
+        </div>` : "";
+
+      document.getElementById("q-mount").innerHTML = `
+        <div class="q-group">${q.group}</div>
+        <h2 class="q-title"><span class="qid">${q.id}</span>${q.title}</h2>
+        <div class="opts">${optsHtml}</div>
+        ${probeHtml}
+        <div class="q-nav">
+          <button type="button" class="btn btn-ghost" onclick="prevQ()" ${state.idx === 0 ? "disabled" : ""}>上一题</button>
+          <div class="q-hint">${cur === undefined ? '按 <span class="kbd">3</span><span class="kbd">2</span><span class="kbd">1</span><span class="kbd">0</span> 打分' : '按 <span class="kbd">Enter</span> 继续'}</div>
+          <button type="button" class="btn btn-primary" onclick="nextQ()" ${cur === undefined ? "disabled" : ""}>
+            ${state.idx === activeList.length - 1 ? "生成 7 要素漏钱体检报告" : "下一题"}
+          </button>
+        </div>`;
+
+      renderDotsOnly();
+    }
+
+    function renderDotsOnly() {
+      document.getElementById("q-dots").innerHTML = activeList.map((x, i) => {
+        const cls = i === state.idx ? "now" : (state.answers[x.id] !== undefined ? "done" : "");
+        return `<button type="button" class="q-dot ${cls}" onclick="goto(${i})" title="${esc(x.title)}">${i + 1}</button>`;
+      }).join("");
+    }
+
+    function pick(s) {
+      state.answers[activeList[state.idx].id] = s;
+      save();
+      renderQ();
+    }
+
+    function toggleProbe() {
+      const id = activeList[state.idx].id;
+      const open = !state.probeOpen[id];
+      state.probeOpen[id] = open;
+      save();
+      document.getElementById("probe").classList.toggle("open", open);
+      document.getElementById("probe-toggle").classList.toggle("open", open);
+    }
+
+    function toggleMem(v) {
+      const id = activeList[state.idx].id;
+      state.memOnly[id] = v;
+      save();
+      const flag = document.getElementById("mem-flag");
+      if (flag) {
+        const raw = state.answers[id];
+        if (v && raw > 1) {
+          flag.classList.add("show");
+          flag.innerHTML = `已触发防虚答降分：原始选择 ${raw} 分 → 强制计 <b>1</b> 分`;
+        } else {
+          flag.classList.remove("show");
+        }
+      }
+      renderDotsOnly();
+    }
+
+    function nextQ() {
+      const id = activeList[state.idx].id;
+      if (state.answers[id] === undefined) return;
+      if (state.idx < activeList.length - 1) {
+        state.idx++;
+        save();
+        renderQ();
+      } else {
+        save();
+        renderReport();
+      }
+    }
+
+    function prevQ() {
+      if (state.idx > 0) {
+        state.idx--;
+        save();
+        renderQ();
+      }
+    }
+
+    function goto(i) {
+      state.idx = i;
+      save();
+      renderQ();
+    }
+
+    function sizeLabel(){return ({5:'1–5 人',15:'6–30 人',50:'31–150 人',200:'151–300 人',301:'300 人以上'})[state.size]||'待确认'}
+    function suggest(A){
+      const first=A.answered.filter(q=>effScore(q)<2).sort((a,b)=>effScore(a)-effScore(b))[0];
+      const route={Q1:4,Q2:4,Q3:8,Q4:2,Q5:9,Q6:3,Q7:6,Q8:0,Q9:0,Q10:0};
+      const id=first?route[first.id]:null;
+      const title=['数据准备度自检','01 广告投流止损','02 销售跟进与话术复盘','03 沉睡老客精准回访','04 商品真毛利与库存现金','05 多门店健康体检','06 产能瓶颈与高利接单','07 大客报价与合同扫雷','08 应收账款回款追责','02 销售对话 10 分制复盘'];
+      const paths=['agents/agent-05-touliu-xiaoguan/index.html', 'agents/agent-08-xiaoshou/index.html', 'agents/agent-01-laoke/index.html', 'agents/agent-02-maoli/index.html', 'agents/agent-03-mendian/index.html', 'agents/agent-07-channeng/index.html', 'agents/agent-04-hetong/index.html', 'agents/agent-06-yingshou/index.html', 'agents/agent-08-xiaoshou/index.html'];
+      const href=!first?'../index.html#agents':id===0?'./06_5样数据原料与人肉炸弹自检卡.html':'../'+paths[id-1]+(id===9?'?mode=coach':'');
+      const text=first?'建议先查'+first.dim+'，对应问题得分 '+effScore(first)+' / 3':'本次自评暂未发现明显短板';
+      const label=first?title[id]:'查看全部经营场景';
+      return '<div class="loss-banner" style="display:block;background:#f6f3ed;color:#453c33;border-color:#dfd4c6"><b>'+text+'</b><p style="margin:7px 0">问卷只能提示核查方向。缺少真实订单和成本记录，暂不估计损失金额。</p><a href="'+href+'" style="text-decoration:underline;color:#aa411d">'+label+' →</a></div>';
+    }
+    function analyze() {
+      const answered = activeList.filter((q) => state.answers[q.id] !== undefined);
+      const total = answered.reduce((s, q) => s + effScore(q), 0);
+      const dimScores = {};
+      DIMS.forEach((d) => { dimScores[d] = { sum: 0, cnt: 0 }; });
+      answered.forEach((q) => {
+        dimScores[q.dim].sum += effScore(q);
+        dimScores[q.dim].cnt += 1;
+      });
+      const dims = {};
+      DIMS.forEach((d) => {
+        dims[d] = dimScores[d].cnt ? dimScores[d].sum / dimScores[d].cnt : null;
+      });
+
+      let lv = LEVELS[0];
+      for (const L of LEVELS) {
+        if (total >= L.min && total <= L.max) { lv = L; break; }
+      }
+      if (total > 30) lv = LEVELS[4];
+
+      const inList = (id) => activeList.some((q) => q.id === id);
+      const v = (id) => (inList(id) && state.answers[id] !== undefined) ? effScore(QUESTIONS.find((q) => q.id === id)) : null;
+
+      const q1 = v("Q1"), q2 = v("Q2");
+      const calcBad = (q1 === null && q2 === null) ? null : ((q1 !== null && q1 <= 1) || (q2 !== null && q2 <= 1));
+
+      const flags = [
+        { name: "口径分裂", hit: v("Q8") === null ? null : v("Q8") <= 1, desc: "老板、财务与业务嘴里的销售额/毛利不是一个版本，没对齐前上任何智能工具只会把错数算得更快。" },
+        { name: "工作交接风险", hit: v("Q9") === null ? null : v("Q9") <= 1, desc: "核心台账或客户资产挂在个别老员工电脑里，请假或离职一周业务立刻断链。" },
+        { name: "算不清真实贡献账", hit: calcBad, desc: "主力品真实净毛利算不清或上月账 15 号后才结，容易在不知情下扩亏或接错账期单。" }
+      ];
+
+      const ranked = DIMS.filter((d) => dims[d] !== null).map((d) => ({ dim: d, score: dims[d] })).sort((a, b) => a.score - b.score);
+      return { total, answered, dims, lv, flags, weakest: ranked.slice(0, 3) };
+    }
+
+    function radarSVG(dims) {
+      const size = 360, cx = size / 2, cy = size / 2, maxR = 108;
+      const n = DIMS.length;
+      const ang = (i) => (-90 + i * (360 / n)) * Math.PI / 180;
+      const pt = (i, r) => [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r];
+
+      let grid = "";
+      [1 / 3, 2 / 3, 1].forEach((f) => {
+        const pts = DIMS.map((_, i) => pt(i, maxR * f).map((v) => v.toFixed(1)).join(",")).join(" ");
+        grid += `<polygon points="${pts}" fill="${f === 1 ? "#faf8f4" : "none"}" stroke="${f === 1 ? "#d8cfc0" : "#e6dfd3"}" stroke-width="${f === 1 ? "1.4" : "1"}"/>`;
+      });
+      DIMS.forEach((_, i) => {
+        const [x, y] = pt(i, maxR);
+        grid += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#e6dfd3" stroke-width="1"/>`;
+      });
+
+      const dataPts = DIMS.map((d, i) => pt(i, maxR * ((dims[d] === null ? 0 : dims[d]) / 3)));
+      const poly = dataPts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ");
+      let dots = "", labels = "";
+      DIMS.forEach((d, i) => {
+        const val = dims[d];
+        const [x, y] = pt(i, maxR * ((val === null ? 0 : val) / 3));
+        if (val !== null) {
+          dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="#ffffff" stroke="#c25934" stroke-width="2.4"/>`;
+        }
+        const [lx, ly] = pt(i, maxR + 28);
+        const cos = Math.cos(ang(i));
+        const anchor = cos > 0.3 ? "start" : (cos < -0.3 ? "end" : "middle");
+        labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="600" fill="${val === null ? "#a8a29e" : "#292524"}">${d}</text>`;
+      });
+
+      return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="六维经营与标数智水位雷达图">
+        ${grid}
+        <polygon points="${poly}" fill="rgba(194, 89, 52, 0.18)" stroke="#c25934" stroke-width="2.4" stroke-linejoin="round"/>
+        ${dots}${labels}
+      </svg>`;
+    }
+
+    function quickHero(A, loss) {
+      const R2 = 86;
+      const passed = A.answered.length === QUICK_IDS.length && A.answered.every((q) => effScore(q) >= 2);
+      const color = passed ? "#2d6a4f" : "#b91c1c";
+      const failed = A.answered.filter((q) => effScore(q) < 2);
+      const failedTxt = failed.length
+        ? "卡点预警：" + failed.map((q) => `<b>${QUICK_CARDS[q.id].name}</b>（${effScore(q)} 分）`).join("、")
+        : "三项核心快筛指标均达标，具备直接跑轻量 BI / CRM 平替基础";
+      return `
+        <div class="r-hero-mat">
+          <div class="hero">
+            <div class="gauge">
+              <svg width="210" height="210" viewBox="0 0 210 210" role="img" aria-label="1 分钟快筛仪表盘">
+                <circle cx="105" cy="105" r="${R2}" fill="none" stroke="#efeae1" stroke-width="9"/>
+                <circle cx="105" cy="105" r="${R2}" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round"
+                  stroke-dasharray="${(2 * Math.PI * R2 * (passed ? 1 : 0.48)).toFixed(1)} ${(2 * Math.PI * R2).toFixed(1)}"/>
+              </svg>
+              <div class="gauge-mid">
+                <div class="gauge-num" style="color:${color}; font-size:25px;">${passed ? "底子过关" : "红灯预警"}</div>
+                <div class="gauge-lbl">1 MIN SCREEN</div>
+              </div>
+            </div>
+            <div>
+              <div class="hero-badge" style="color:${color}"><span class="pip"></span>1 分钟快筛 · ${A.answered.length} / 3 题</div>
+              <h2 class="hero-title">${passed ? "适合直接锁定第 1 个增收场景破冰" : "先别急着花大钱上重型软件"}</h2>
+              <p class="hero-desc">${failedTxt}。<br>这 3 题直击“真实净毛利、销冠标准复制、核心人力断链”。有问题时先核对原始记录。</p>
+              ${suggest(A)}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function quickSection() {
+      return `<div class="q3grid">${QUICK_IDS.map((id) => {
+        const q = QUESTIONS.find((x) => x.id === id);
+        const s = effScore(q);
+        const card = QUICK_CARDS[id];
+        const color = scoreColor(s);
+        return `<div class="q3card" style="color:${color}">
+          <div class="q3top"><span class="q3name">${card.name}</span><span class="q3sub">${card.sub}</span></div>
+          <div class="q3score">${s === null ? "—" : s}<small>/3</small></div>
+          <div class="q3verdict">${s === null ? "未测" : card.verdict[s]}</div>
+          <div class="q3act">→ ${card.act}</div>
+        </div>`;
+      }).join("")}</div>`;
+    }
+
+    let lastReportSnap = null;
+    function renderReport() {
+      const A = analyze();
+      const P = INDUSTRY_PACKS[state.industry] || INDUSTRY_PACKS["其他实业"];
+      const loss = null;
+      const isQuick = state.mode === "quick";
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
+      const maxTotal = 30, R = 86, C = 2 * Math.PI * R, dash = C * Math.min(A.total / maxTotal, 1);
+      const hitFlags = A.flags.filter((f) => f.hit === true);
+      const hitCount = hitFlags.length;
+      lastReportSnap = { A, loss, hitFlags, dateStr };
+
+      const heroHtml = isQuick ? quickHero(A, loss) : `
+        <div class="r-hero-mat">
+          <div class="hero">
+            <div class="gauge">
+              <svg width="210" height="210" viewBox="0 0 210 210" role="img" aria-label="企业经营与标数智成熟度得分">
+                <circle cx="105" cy="105" r="${R}" fill="none" stroke="#efeae1" stroke-width="9"/>
+                <circle cx="105" cy="105" r="${R}" fill="none" stroke="${A.lv.color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${C.toFixed(1)}"/>
+              </svg>
+              <div class="gauge-mid">
+                <div class="gauge-num" style="color:${A.lv.color}">${A.total}<small>/${maxTotal}</small></div>
+                <div class="gauge-lbl">GAIN SCORE</div>
+              </div>
+            </div>
+            <div>
+              <div class="hero-badge" style="color:${A.lv.color}"><span class="pip"></span>${A.lv.code} · ${A.lv.name}</div>
+              <h2 class="hero-title">${A.lv.title}</h2>
+              <p class="hero-desc">${A.lv.desc}</p>
+              ${suggest(A)}
+              <div class="hero-quote"><b>轻量平替路径：</b>${P.flatTip}（管理本质没变，门槛大幅下降）。</div>
+            </div>
+          </div>
+        </div>`;
+
+      const barsHtml = DIMS.map((d) => {
+        const s = A.dims[d];
+        if (s === null) return `<div class="bar-row na"><div class="bar-name">${d}</div><div class="bar-track"></div><div class="bar-val">未测</div></div>`;
+        const color = scoreColor(s);
+        const w = Math.max((s / 3) * 100, 4);
+        return `<div class="bar-row"><div class="bar-name">${d}</div><div class="bar-track"><div class="bar-fill" style="--w:${w.toFixed(1)}%;background:${color}"></div></div><div class="bar-val" style="color:${color}">${s.toFixed(1)}</div></div>`;
+      }).join("");
+
+      const weakestHtml = A.weakest.length ? A.weakest.map((w, i) => {
+        const adv = ADVICE[w.dim];
+        const tag = i === 0 ? "首要增收靶心" : i === 1 ? "次优切口" : "第三顺位";
+        return `<div class="weak-item">
+          <div style="background:${scoreColor(w.score)}"></div>
+          <div class="weak-main">
+            <div class="weak-top"><span class="weak-name">${w.dim}</span><span class="weak-score">${w.score.toFixed(1)} / 3</span></div>
+            <div class="weak-act">${adv.act}</div>
+            <div class="weak-why">商业判断依据：${adv.why}</div>
+          </div>
+          <div class="weak-tag">${tag}</div>
+        </div>`;
+      }).join("") : "";
+
+      const flagsHtml = A.flags.map((f) => `
+        <div class="flag ${f.hit === true ? "hit" : ""}">
+          <div class="flag-top"><span class="flag-dot"></span><span class="flag-name">${f.name}</span><span class="flag-state">${f.hit === null ? "未测" : f.hit ? "命中红灯" : "正常"}</span></div>
+          <div class="flag-desc">${f.desc}</div>
+        </div>`).join("");
+
+      const detailHtml = activeList.map((q) => {
+        const s = effScore(q);
+        const cls = s === null ? "" : s >= 3 ? "s-hi" : s >= 2 ? "s-mid" : s >= 1 ? "s-low" : "s-zero";
+        const mem = state.memOnly[q.id] && state.answers[q.id] > 1 ? '<span class="pill mem">凭记忆降分</span>' : "";
+        return `<tr><td class="d-q">${q.id}</td><td class="d-t">${q.title.length > 32 ? q.title.slice(0, 32) + "…" : q.title}</td><td>${q.dim}</td><td><span class="d-score ${cls}">${s === null ? "未测" : s}</span>${mem}</td></tr>`;
+      }).join("");
+
+      document.getElementById("report-mount").innerHTML = `
+        <div class="r-head">
+          <div>
+            <div class="r-kicker">${AUTHOR_HOOK.moduleTag} · 商业咨询级前置体检</div>
+            <div class="r-client">${esc(state.client || "未命名企业")} · ${esc(state.industry)}（${sizeLabel()}）</div>
+            <div class="r-meta">${dateStr} · ${isQuick ? "1 分钟快筛（3 题）" : "完整行业体检（10 题）"} · 路径：标准化 → 数据化 → 智能化</div>
+          </div>
+          <div class="r-tools">
+            <button type="button" class="suite-badge" onclick="document.getElementById('hookCard').scrollIntoView({behavior:'smooth'})">看不准红灯？找真人免费复核</button>
+            <button type="button" class="r-btn" onclick="backToQuiz()">返回修改</button>
+            <button type="button" class="r-btn hi" onclick="window.print()">打印 / 存为 PDF 发合伙人</button>
+            <button type="button" class="r-btn" onclick="resetAll()">重新测</button>
+          </div>
+        </div>
+
+        ${heroHtml}
+
+        <div class="sec">
+          <div class="sec-head"><span class="sec-idx">01</span><span class="sec-title">${isQuick ? "三项核心定性结论" : "六维经营与标数智水位剖面"}</span><span class="sec-sub">${isQuick ? "快筛模式" : "0 — 3 分 / 维度"}</span></div>
+          ${isQuick ? quickSection() : `<div class="grid2"><div class="card pad radar-box">${radarSVG(A.dims)}<div class="radar-legend"><span style="color:var(--accent);font-weight:700;">■ 当前水位</span><span>□ 满分基线（3.0）</span></div></div><div class="card pad"><div class="bars">${barsHtml}</div></div></div>`}
+        </div>
+
+        <div class="sec">
+          <div class="sec-head"><span class="sec-idx">02</span><span class="sec-title">最该优先动手的增收突破口</span><span class="sec-sub">遵循：增收成单 ＞ 续费满意 ＞ 降本省时</span></div>
+          <div class="weak">${weakestHtml}</div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-head"><span class="sec-idx">03</span><span class="sec-title">数据底座与防盲目外包红灯信号</span><span class="sec-sub">${hitCount} / 3 命中</span></div>
+          <div class="flags">${flagsHtml}</div>
+          <div class="inline-trigger"><b>下一步</b>　带一份脱敏表头，核实关键数据是否齐全。</div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-head"><span class="sec-idx">04</span><span class="sec-title">为什么“看懂体检”后，自己直接动手仍会卡在这 4 步？</span><span class="sec-sub">黄金临界点 · 决定 80 分落地成败的现场断层</span></div>
+          <div class="faults-grid">
+            <div class="fault-item"><b>[待真数校准 1] 行业 7 要素跨环因果算不准</b>表面看是“线索少 / 没复购”，实则可能卡在“毛利结构倒挂”或“账期拖垮现金”。不拿真账算清，极易改错方向。</div>
+            <div class="fault-item"><b>[待真数校准 2] 多源脏表主键断裂（先立规矩再洗表）</b>微信昵称、收银往来名、财务开票和退单混在同一张表里，没有清洗与确定性脚本校验，智能系统心算必出假账。</div>
+            <div class="fault-item"><b>[待真数校准 3] 泛化问答兜不住自家专属标准</b>想把销冠话术或报价底线管住，必须把贵司独有的判断尺沉淀成独立规则库，通用问答每次都在漂移。</div>
+            <div class="fault-item"><b>[待真数校准 4] 缺第 1 场景二轮一线访谈与 ≤3 步护栏</b>锁定方向后不进一线看屏查操作、或交给员工超过 3 步，不出两周必然阳奉阴违弃用。</div>
+          </div>
+        </div>
+
+        <div class="hook-card" id="hookCard">
+          <div>
+            <h3>还有不清楚的地方？来免费核一眼你的红灯</h3>
+            <p>这份 3 分钟雷达已经把待核对的问题和优先方向照出来。真要按「标准化 → 数据化 → 智能化」落进贵司赚到钱（浏览器本地测算，零数据上传）：</p>
+            <ul>
+              <li>不确定哪 1 个增收切口最满足「技术可行 + 2–4 周见真钱 + 员工配合」？</li>
+              <li>想发 1 份脱敏表格或对话原文，做 1 次 1 对 1 免费体检复核？（不含多源脏表清洗源码与驻场开发）</li>
+            </ul>
+          </div>
+          <div>
+            <p style="font-weight:700; color:var(--ink-0); font-size:14px;">加超哥官方唯一微信（备注：<span style="color:var(--accent);">${AUTHOR_HOOK.wechatRemark}</span>）</p>
+            <p style="margin-top:4px;">微信号：<b class="mono" style="color:var(--accent); font-size:15px;">${AUTHOR_HOOK.wechatId}</b></p>
+            <div class="hook-btns">
+              <button type="button" class="hbtn hbtn-p" onclick="copyWechat()">一键复制微信号 acg0401</button>
+              <button type="button" class="hbtn hbtn-s" onclick="copyDiagSummary()">一键复制本次脱敏诊断摘要（加微直接发）</button>
+            </div>
+            <div class="copy-toast" id="copyToast"></div>
+          </div>
+          <div class="qr-box">
+            <img src="${AUTHOR_HOOK.qrSrc}" alt="超哥官方微信二维码 acg0401">
+            <div class="qr-cap">微信扫码复核<br>备注「${AUTHOR_HOOK.wechatRemark}」</div>
+          </div>
+        </div>
+
+        <div class="suite-next">
+          <b>继续使用老板自测体检箱或体验 8 大核心智能体：</b>
+          ① 打开 <a href="./05_盈利红线与现金谷底双模滑杆器.html">T2 盈利红线与现金谷底双模滑杆器</a> 算投流与大客户压价账；
+          ② 打开 <a href="./06_5样数据原料与人肉炸弹自检卡.html">T3 5 样数据原料与单点依赖自检卡</a> 测数据底座；
+          ③ <a href="../index.html">返回总入口</a> 直接上手体验 8 大经营增收核心智能体。
+        </div>
+
+        <div class="sec">
+          <div class="sec-head"><span class="sec-idx">05</span><span class="sec-title">逐题核查明细</span><span class="sec-sub">含防虚答降分记录</span></div>
+          <div class="card pad">
+            <div class="table-wrap">
+              <table class="detail">
+                <thead><tr><th>#</th><th>诊断问题（${esc(state.industry)}）</th><th>维度</th><th>最终得分</th></tr></thead>
+                <tbody>${detailHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="r-foot">
+          <div class="r-foot-txt">判分口径：3 = 系统秒查唯一数；2 = 需多表拼或月结出；1 = 靠记忆 / 问具体某人；0 = 说不清。全部计算在浏览器本地完成，绝不上传企业原始数据。</div>
+          <div class="r-foot-mark">${AUTHOR_HOOK.brand} · ${AUTHOR_HOOK.moduleTag}</div>
+        </div>`;
+
+      show("screen-report");
+    }
+
+    function copyText(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallbackCopy(txt, msg));
+      } else {
+        fallbackCopy(txt, msg);
+      }
+    }
+
+    function fallbackCopy(txt, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("copyToast");
+      if (!el) return;
+      el.textContent = msg;
+      setTimeout(() => { el.textContent = ""; }, 3500);
+    }
+
+    function copyWechat() {
+      copyText(AUTHOR_HOOK.wechatId, `已复制微信号 ${AUTHOR_HOOK.wechatId}，添加时请备注「${AUTHOR_HOOK.wechatRemark}」`);
+    }
+
+    function copyDiagSummary() {
+      if (!lastReportSnap) return;
+      const { A, loss, hitFlags } = lastReportSnap;
+      const txt = [
+        `【企业 AI 经营体检脱敏摘要｜发超哥免费核红灯】`,
+        `代号/行业：${state.client || "未填"} ｜ ${state.industry}（${sizeLabel()}）`,
+        `自评得分：${A.total}/${state.mode==='quick'?9:30} 分（仅用于筛查，未估算损失金额）`,
+         `命中红灯：${hitFlags.length ? hitFlags.map((f) => f.name).join("、") : "暂未命中底座红灯"}`,
+        `最弱维度：${A.weakest.map((w) => w.dim + "(" + w.score.toFixed(1) + ")").join(" > ")}`,
+        `诉求：请帮忙看下第 1 个最该落地的增收切口和真实口径校准`
+      ].join("\n");
+      copyText(txt, "已复制脱敏诊断摘要！打开微信粘贴发给超哥即可");
+    }
+
+    function backToQuiz() {
+      show("screen-quiz");
+      renderQ();
+    }
+
+    function resetAll() {
+      if (!confirm("清空当前诊断并重新开始？")) return;
+      clearSave();
+      state = { client: "", industry: "电商贸易", size: 15, mode: "full", answers: {}, memOnly: {}, probeOpen: {}, idx: 0 };
+      QUESTIONS = buildQuestions(state.industry);
+      activeList = QUESTIONS;
+      document.getElementById("in-client").value = "受访企业 A";
+      show("screen-intro");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("screen-quiz").classList.contains("active")) return;
+      if (["0", "1", "2", "3"].includes(e.key)) {
+        e.preventDefault();
+        pick(parseInt(e.key, 10));
+      } else if (e.key === "Enter" || e.key === "ArrowRight") {
+        e.preventDefault();
+        nextQ();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevQ();
+      }
+    });
+
+    (function init() {
+      const s = load();
+      if (s && s.answers && Object.keys(s.answers).length) {
+        state = Object.assign(state, s, {client:"受访企业 A"});
+        document.getElementById("in-client").value = state.client || "";
+        if (state.industry) document.getElementById("in-industry").value = state.industry;
+        if (state.size) document.getElementById("in-size").value = String(state.size);
+        QUESTIONS = buildQuestions(state.industry);
+        const actions = document.querySelector(".intro-actions");
+        const resume = document.createElement("button");
+        resume.type = "button";
+        resume.className = "btn btn-ghost";
+        resume.textContent = "继续上次 · " + Object.keys(state.answers).length + "/" + (state.mode === "quick" ? 3 : 10);
+        resume.onclick = () => {
+          activeList = state.mode === "quick" ? QUESTIONS.filter((q) => QUICK_IDS.includes(q.id)) : QUESTIONS;
+          const first = activeList.findIndex((q) => state.answers[q.id] === undefined);
+          state.idx = first === -1 ? activeList.length - 1 : first;
+          show("screen-quiz");
+          renderQ();
+        };
+        const fresh = document.createElement("button");
+        fresh.type = "button";
+        fresh.className = "btn btn-ghost";
+        fresh.textContent = "清空重测";
+        fresh.onclick = () => { clearSave(); location.reload(); };
+        actions.appendChild(resume);
+        actions.appendChild(fresh);
+      }
+    })();
+  </script>
+<script>
+ if(location.search.includes('quick=1')){
+ document.querySelector('.intro-title').textContent='先答 3 题，找出优先核查项';
+ const q=document.querySelectorAll('.intro-actions button');
+ q[0].className='btn btn-ghost';q[1].className='btn btn-primary';q[1].textContent='开始 3 题快筛';q[0].before(q[1]);
+ }
+ </script></body>
+</html>

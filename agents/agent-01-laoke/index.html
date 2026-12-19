@@ -1,0 +1,4895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03｜沉睡老客精准回访智能体 · 超哥 AI 企业服务</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f6f1'/%3E%3Ccircle cx='11.5' cy='16' r='5' fill='%231c1917'/%3E%3Ccircle cx='21' cy='16' r='5' fill='%23c25934'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      /* 暖白纸感底色体系（严格源自超哥暖白编辑风海报） */
+      --paper-0: #f8f6f1;
+      --paper-1: #efeae1;
+      --paper-card: #ffffff;
+      --paper-tint: #faf8f4;
+      --paper-canvas-edge: #e5dfd5;
+
+      /* 暖炭黑墨水文字体系 */
+      --ink-0: #1c1917;
+      --ink-1: #292524;
+      --ink-2: #57534e;
+      --ink-3: #78716c;
+
+      /* 超哥品牌专属陶土朱砂强调色 */
+      --accent: #c25934;
+      --accent-hover: #a84927;
+      --accent-soft: #f5e6df;
+      --accent-line: rgba(194, 89, 52, 0.28);
+
+      /* 与暖白编辑风和谐的语义状态色 */
+      --ok: #2d6a4f;
+      --ok-soft: #e7f3ec;
+      --ok-line: rgba(45, 106, 79, 0.25);
+      --warn: #b45309;
+      --warn-soft: #fef3e2;
+      --warn-line: rgba(180, 83, 9, 0.25);
+      --danger: #b91c1c;
+      --danger-soft: #fdecec;
+      --danger-line: rgba(185, 28, 28, 0.24);
+
+      /* 暖灰细线与阴影 */
+      --line-1: #e6dfd3;
+      --line-2: #d8cfc0;
+      --line-strong: rgba(28, 25, 23, 0.16);
+      --shadow-card: 0 8px 28px rgba(28, 25, 23, 0.055), 0 1px 2px rgba(28, 25, 23, 0.04);
+      --shadow-elevated: 0 18px 48px rgba(28, 25, 23, 0.09), 0 1px 3px rgba(28, 25, 23, 0.05);
+
+      /* 离线优雅降级字体体系 */
+      --ff-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ff-serif-cn: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      --ff-serif-en: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+      --ff-mono: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+
+      /* 圆角规范 */
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 18px;
+      --r-xl: 22px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--ink-0);
+      font-family: var(--ff-sans);
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background:
+        radial-gradient(ellipse at 14% 4%, rgba(194, 89, 52, 0.045), transparent 44%),
+        radial-gradient(ellipse at 86% 6%, rgba(216, 207, 192, 0.28), transparent 40%),
+        linear-gradient(180deg, #faf8f4 0%, #f8f6f1 48%, #f5f1e9 100%);
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        repeating-linear-gradient(180deg, transparent 0 79px, rgba(28, 25, 23, 0.022) 79px 80px),
+        repeating-linear-gradient(90deg, transparent 0 179px, rgba(28, 25, 23, 0.016) 179px 180px);
+    }
+
+    .mono, .num {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: var(--ff-sans);
+      cursor: pointer;
+    }
+
+    /* ---------------- Sticky Editorial Masthead ---------------- */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(248, 246, 241, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line-2);
+    }
+
+    .masthead__inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 11px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .masthead__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .brand-seal__ink {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink-0);
+    }
+
+    .brand-seal__terra {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .brand-name {
+      font-family: var(--ff-serif-cn);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-0);
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-2);
+      background: var(--paper-card);
+      color: var(--ink-1);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--accent-line);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .masthead__right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .agent-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .agent-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .agent-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink-2);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .agent-pill:hover {
+      color: var(--ink-0);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .agent-pill.is-current {
+      background: var(--ink-0);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.16);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line-2);
+      background: var(--paper-card);
+      color: var(--ink-0);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 15px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--ink-2);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.07);
+    }
+
+    .btn--accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(194, 89, 52, 0.22);
+    }
+
+    .btn--accent:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn--ink {
+      background: var(--ink-0);
+      border-color: var(--ink-0);
+      color: #ffffff;
+    }
+
+    .btn--ink:hover:not(:disabled) {
+      background: #2e2926;
+      color: #ffffff;
+    }
+
+    .btn--ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    .btn--ok:hover:not(:disabled) {
+      background: #23553e;
+      color: #ffffff;
+    }
+
+    .btn--soft {
+      background: var(--accent-soft);
+      border-color: var(--accent-line);
+      color: var(--accent);
+    }
+
+    .btn--soft:hover:not(:disabled) {
+      background: #eed8cd;
+      border-color: var(--accent);
+    }
+
+    .btn--sm {
+      font-size: 12px;
+      padding: 6px 11px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ---------------- Main Editorial Container ---------------- */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* ---------------- Magazine Hero ---------------- */
+    .hero {
+      padding: 28px 30px 24px;
+      border-radius: var(--r-xl);
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hero__top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero__left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero__eyebrow {
+      font-family: var(--ff-serif-en);
+      font-style: italic;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .hero__title {
+      font-family: var(--ff-serif-cn);
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--ink-0);
+    }
+
+    .hero__desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink-2);
+      max-width: 680px;
+    }
+
+    .hero__trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .trust-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line-2);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-1);
+    }
+
+    .trust-chip__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Elevated White KPI Plaque (Inspired by Poster Plaque) */
+    .kpi-plaque {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .kpi-plaque__eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-plaque__label {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .kpi-plaque__badge {
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .kpi-plaque__main {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-plaque__from {
+      font-family: var(--ff-mono);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink-3);
+      text-decoration: line-through;
+      text-decoration-color: rgba(185, 28, 28, 0.45);
+    }
+
+    .kpi-plaque__arrow {
+      font-size: 20px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .kpi-plaque__to {
+      font-family: var(--ff-mono);
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--ink-0);
+    }
+
+    .kpi-plaque__caption {
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .kpi-plaque__subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-1);
+    }
+
+    .kpi-sub {
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      background: var(--paper-tint);
+      border: 1px solid var(--line-1);
+    }
+
+    .kpi-sub__k {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin-bottom: 3px;
+    }
+
+    .kpi-sub__v {
+      font-family: var(--ff-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .kpi-sub__v--accent {
+      color: var(--accent);
+    }
+
+    /* Industry Switcher & Touchpoint Strip */
+    .hero__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-2);
+    }
+
+    .skin-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-md);
+      padding: 4px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .skin-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 9px 15px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+
+    .skin-btn:hover {
+      color: var(--ink-0);
+    }
+
+    .skin-btn.is-active {
+      background: var(--paper-card);
+      color: var(--ink-0);
+      box-shadow: 0 3px 10px rgba(28, 25, 23, 0.08);
+    }
+
+    .skin-btn__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--line-2);
+    }
+
+    .skin-btn.is-active .skin-btn__dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .touchpoints-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .tp-card {
+      padding: 11px 14px;
+      border-radius: var(--r-md);
+      background: var(--paper-card);
+      border: 1px solid var(--line-1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tp-card__num {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .tp-card__txt {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-1);
+      line-height: 1.35;
+    }
+
+    /* ---------------- Editorial Section Header ---------------- */
+    .sec {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-2);
+    }
+
+    .sec-head__left {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sec-head__num {
+      font-family: var(--ff-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+    }
+
+    .sec-head__title {
+      font-family: var(--ff-serif-cn);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink-0);
+      letter-spacing: -0.01em;
+    }
+
+    .sec-head__en {
+      font-family: var(--ff-serif-en);
+      font-style: italic;
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    .sec-head__note {
+      font-size: 13.5px;
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+
+    /* ---------------- Cards & Mats ---------------- */
+    .ed-mat {
+      padding: 16px;
+      border-radius: var(--r-xl);
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+    }
+
+    .ed-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-eyebrow {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-family: var(--ff-serif-cn);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-0);
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    /* ---------------- Local CSV Import Sandbox ---------------- */
+    .csv-band {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .csv-band__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .csv-band__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--line-2);
+      border-radius: var(--r-md);
+      background: var(--paper-tint);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+
+    .dropzone.is-dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dropzone__title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .dropzone__hint {
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .dropzone__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .csv-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .csv-stat {
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      background: var(--paper-tint);
+      border: 1px solid var(--line-1);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .csv-stat__k {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .csv-stat__v {
+      font-family: var(--ff-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .csv-stat__v--ok { color: var(--ok); }
+    .csv-stat__v--danger { color: var(--danger); }
+    .csv-stat__v--warn { color: var(--warn); }
+
+    .csv-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-1);
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    /* ---------------- Act 1: Blind-Shot Bet & Reveal ---------------- */
+    .act1-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.38fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .rule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .rule-item {
+      padding: 12px 14px;
+      border-radius: var(--r-md);
+      background: var(--paper-tint);
+      border: 1px solid var(--line-1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease;
+    }
+
+    .rule-item.is-checked {
+      border-color: var(--accent-line);
+      background: #fffdfb;
+    }
+
+    .rule-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .rule-check input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rule-check__title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-0);
+    }
+
+    .rule-check__meta {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    .bet-box {
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bet-box__label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .bet-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .bet-pill {
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--line-2);
+      background: var(--paper-card);
+      font-family: var(--ff-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      transition: all 0.14s ease;
+    }
+
+    .bet-pill.is-active {
+      background: var(--ink-0);
+      border-color: var(--ink-0);
+      color: #ffffff;
+    }
+
+    .verdict-banner {
+      padding: 14px 18px;
+      border-radius: var(--r-md);
+      background: var(--ink-0);
+      color: #f8f6f1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      transition: transform 0.2s ease;
+    }
+
+    .verdict-banner.is-pulsing {
+      animation: pulseWarm 0.55s ease;
+    }
+
+    @keyframes pulseWarm {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(194, 89, 52, 0.45); }
+      50% { transform: scale(1.012); box-shadow: 0 0 0 10px rgba(194, 89, 52, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(194, 89, 52, 0); }
+    }
+
+    .verdict-banner__tag {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .verdict-banner__text {
+      font-size: 14px;
+      line-height: 1.5;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .verdict-banner__text strong {
+      color: #fcd34d;
+      font-family: var(--ff-mono);
+    }
+
+    .act1-visuals {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .viz-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .viz-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .viz-card__title {
+      font-family: var(--ff-serif-cn);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .view-toggle button {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .view-toggle button.is-active {
+      background: var(--paper-card);
+      color: var(--ink-0);
+      box-shadow: 0 1px 4px rgba(28, 25, 23, 0.1);
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .honest-note {
+      padding: 12px 15px;
+      border-radius: var(--r-sm);
+      background: var(--paper-tint);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      color: var(--ink-1);
+      line-height: 1.55;
+    }
+
+    /* Twin Mirror Reveal Cards */
+    .mirror-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mirror-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mirror-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .mirror-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mirror-card:hover {
+      border-color: var(--accent-line);
+      box-shadow: var(--shadow-card);
+    }
+
+    .mirror-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mirror-card__name {
+      font-family: var(--ff-serif-cn);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .mirror-card__facts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .mirror-fact {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--paper-tint);
+      border: 1px solid var(--line-1);
+    }
+
+    .mirror-fact span {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    .mirror-fact strong {
+      color: var(--ink-0);
+      font-family: var(--ff-mono);
+    }
+
+    .mirror-secret {
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      line-height: 1.55;
+      transition: all 0.2s ease;
+    }
+
+    .mirror-secret--hidden {
+      background: var(--paper-1);
+      border: 1px dashed var(--line-2);
+      color: var(--ink-2);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .mirror-secret--ok {
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-line);
+      color: var(--ink-0);
+    }
+
+    .mirror-secret--danger {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-line);
+      color: var(--ink-0);
+    }
+
+    /* 4-Gate MECE Tree */
+    .gates-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .gate-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-md);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      position: relative;
+    }
+
+    .gate-card--danger { border-top: 3px solid var(--danger); }
+    .gate-card--ok { border-top: 3px solid var(--ok); }
+    .gate-card--accent { border-top: 3px solid var(--accent); }
+    .gate-card--ink { border-top: 3px solid var(--ink-0); }
+
+    .gate-card__step {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+    }
+
+    .gate-card__title {
+      font-family: var(--ff-serif-cn);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .gate-card__desc {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    .gate-card__action {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-1);
+    }
+
+    /* ---------------- Act 2: Revenue Leverage Cockpit ---------------- */
+    .preset-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-2);
+      background: var(--paper-card);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      transition: all 0.16s ease;
+    }
+
+    .preset-pill:hover {
+      border-color: var(--accent-line);
+      color: var(--ink-0);
+    }
+
+    .preset-pill.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(194, 89, 52, 0.22);
+    }
+
+    .act2-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.38fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .slider-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .slider-group {
+      padding: 13px 15px;
+      border-radius: var(--r-md);
+      background: var(--paper-tint);
+      border: 1px solid var(--line-1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .slider-group__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slider-group__label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-0);
+    }
+
+    .slider-group__val {
+      font-family: var(--ff-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .slider-group__range {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--line-2);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--paper-card);
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.18);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--paper-card);
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.18);
+      cursor: pointer;
+    }
+
+    .formula-note {
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    .roi-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .roi-kpi {
+      background: var(--paper-card);
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-md);
+      padding: 14px 15px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .roi-kpi--hero {
+      background: var(--ink-0);
+      border-color: var(--ink-0);
+      color: #f8f6f1;
+    }
+
+    .roi-kpi--hero .roi-kpi__k { color: #d6d0c7; }
+    .roi-kpi--hero .roi-kpi__sub { color: #a8a29e; }
+
+    .roi-kpi__k {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+
+    .roi-kpi__v {
+      font-family: var(--ff-mono);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-0);
+    }
+
+    .roi-kpi--hero .roi-kpi__v { color: #ffffff; }
+    .roi-kpi__v--neg { color: #fca5a5 !important; }
+    .roi-kpi__v--ok { color: var(--ok); }
+    .roi-kpi__v--accent { color: var(--accent); }
+
+    .roi-kpi__sub {
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+
+    .rhythm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .rhythm-box {
+      padding: 13px 15px;
+      border-radius: var(--r-md);
+      background: var(--paper-tint);
+      border: 1px solid var(--line-1);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .rhythm-box__tag {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .rhythm-box__title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .rhythm-box__desc {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    /* ---------------- Act 3: 3-Step Clienteling Workbench ---------------- */
+    .wb-counters {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .wb-counter {
+      background: var(--paper-card);
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-md);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .wb-counter__k {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+
+    .wb-counter__v {
+      font-family: var(--ff-mono);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink-0);
+      margin-top: 2px;
+    }
+
+    .wb-counter__v--accent { color: var(--accent); }
+    .wb-counter__v--ok { color: var(--ok); }
+    .wb-counter__v--danger { color: var(--danger); }
+
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .step-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--r-md);
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-1);
+    }
+
+    .step-badge__n {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink-0);
+      color: #ffffff;
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wb-split {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.38fr) minmax(0, 0.62fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .wb-queue-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .queue-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .q-filter {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-2);
+      background: var(--paper-tint);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .q-filter.is-active {
+      background: var(--ink-0);
+      border-color: var(--ink-0);
+      color: #ffffff;
+    }
+
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 780px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .cust-item {
+      text-align: left;
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line-1);
+      background: var(--paper-tint);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .cust-item:hover {
+      border-color: var(--line-strong);
+      background: #ffffff;
+    }
+
+    .cust-item.is-selected {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .cust-item.is-blocked {
+      border-left: 3px solid var(--danger);
+    }
+
+    .cust-item__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cust-item__name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .cust-item__margin {
+      font-family: var(--ff-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .cust-item__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tag--accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-line); }
+    .tag--ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-line); }
+    .tag--warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-line); }
+    .tag--danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-line); }
+    .tag--muted { background: var(--paper-1); color: var(--ink-2); border-color: var(--line-2); }
+
+    .cust-item__hint {
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Right Detail & Script Workbench */
+    .wb-detail-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pocket-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-1);
+    }
+
+    .pocket-head__name {
+      font-family: var(--ff-serif-cn);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .pocket-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .pm-box {
+      padding: 9px 11px;
+      border-radius: var(--r-sm);
+      background: var(--paper-tint);
+      border: 1px solid var(--line-1);
+    }
+
+    .pm-box__k { font-size: 11px; color: var(--ink-3); }
+    .pm-box__v { font-family: var(--ff-mono); font-size: 15px; font-weight: 700; color: var(--ink-0); margin-top: 2px; }
+
+    .evidence-box {
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .evidence-box__label {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    .evidence-box__text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-0);
+      line-height: 1.5;
+    }
+
+    .guardrail {
+      padding: 12px 15px;
+      border-radius: var(--r-md);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .guardrail--ok {
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-line);
+      color: var(--ok);
+    }
+
+    .guardrail--danger {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-line);
+      color: var(--danger);
+    }
+
+    .var-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .var-chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      color: var(--ink-1);
+    }
+
+    .var-chip b {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tone-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tone-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tone-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-2);
+      background: var(--paper-tint);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .tone-pill.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .script-textarea {
+      width: 100%;
+      min-height: 132px;
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      border: 1.5px solid var(--line-2);
+      background: var(--paper-tint);
+      font-family: var(--ff-sans);
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ink-0);
+      resize: vertical;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .script-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .script-textarea:disabled {
+      background: #f5f2ed;
+      color: var(--ink-3);
+      cursor: not-allowed;
+    }
+
+    .receipt-card {
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .receipt-code {
+      font-family: var(--ff-mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ok);
+      letter-spacing: 0.04em;
+    }
+
+    .wb-sticky-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-1);
+    }
+
+    /* ---------------- Unified Safety, Calibration & Conversion Footer ---------------- */
+    .footer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .safety-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .safety-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-line);
+      color: var(--ok);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .calib-card {
+      background: #fffcf8;
+      border: 1.5px solid var(--accent-line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--r-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .calib-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .calib-item {
+      padding: 13px 15px;
+      border-radius: var(--r-md);
+      background: var(--paper-card);
+      border: 1px solid var(--line-1);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .calib-item__tag {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .calib-item__title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-0);
+    }
+
+    .calib-item__desc {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .ritual-footer {
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-xl);
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) auto;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ritual-footer__left {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ritual-footer__title {
+      font-family: var(--ff-serif-cn);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink-0);
+      line-height: 1.25;
+    }
+
+    .ritual-footer__boundary {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    .wechat-dock {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .wechat-id-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--r-sm);
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      font-size: 13.5px;
+      color: var(--ink-1);
+    }
+
+    .wechat-id-pill code {
+      font-family: var(--ff-mono);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .qr-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-card);
+      width: 174px;
+    }
+
+    .qr-card img {
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .qr-card__cap {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    /* ---------------- 1-Page Executive Brief Modal ---------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(28, 25, 23, 0.52);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 860px;
+      max-height: 90vh;
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-xl);
+      box-shadow: 0 28px 80px rgba(28, 25, 23, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 24px;
+      background: var(--paper-0);
+      border-bottom: 1px solid var(--line-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-body {
+      padding: 24px 28px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal-footer {
+      padding: 14px 24px;
+      background: var(--paper-0);
+      border-top: 1px solid var(--line-2);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brief-section {
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: var(--paper-tint);
+      border: 1px solid var(--line-1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .brief-section__title {
+      font-family: var(--ff-serif-cn);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-0);
+      border-bottom: 1px solid var(--line-1);
+      padding-bottom: 6px;
+    }
+
+    .brief-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .brief-kv {
+      background: #ffffff;
+      border: 1px solid var(--line-1);
+      border-radius: 8px;
+      padding: 9px 10px;
+    }
+
+    .brief-kv span { display: block; font-size: 11px; color: var(--ink-3); }
+    .brief-kv strong { font-family: var(--ff-mono); font-size: 15px; color: var(--ink-0); }
+
+    /* ---------------- Toast ---------------- */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink-0);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(28, 25, 23, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 400;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .act1-visuals,
+    .ed-card,
+    .viz-card,
+    .wb-detail-card,
+    .wb-queue-card,
+    .ed-mat,
+    .csv-band,
+    .mirror-card,
+    .gate-card,
+    .roi-kpi,
+    .rhythm-box,
+    .calib-item,
+    .hero,
+    .kpi-plaque {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    #waterfall-check-tag,
+    #preset-annual-badge,
+    #csv-status-badge {
+      white-space: normal;
+      line-height: 1.45;
+      max-width: 100%;
+      border-radius: 10px;
+      padding: 4px 10px;
+      word-break: break-word;
+    }
+
+    /* ---------------- Responsive Breakpoints (Mobile 390px Strict Zero Overflow) ---------------- */
+    @media (max-width: 1080px) {
+      .hero__top,
+      .act1-grid,
+      .act2-grid,
+      .wb-split,
+      .csv-band__grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .touchpoints-strip,
+      .gates-grid,
+      .roi-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .wb-counters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .masthead__inner {
+        padding: 10px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .masthead__left {
+        justify-content: flex-start;
+        gap: 6px;
+        overflow: hidden;
+      }
+      .back-link {
+        padding: 4px 8px;
+        font-size: 11.5px;
+        flex-shrink: 0;
+      }
+      .brand-name {
+        font-size: 11.5px;
+        letter-spacing: 0;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .masthead__right {
+        justify-content: space-between;
+        min-width: 0;
+        width: 100%;
+      }
+      .agent-nav {
+        flex: 1;
+        min-width: 0;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+      }
+      .page-shell {
+        padding: 16px 14px 56px;
+        gap: 24px;
+      }
+      .hero {
+        padding: 18px 16px;
+      }
+      .hero__title {
+        font-size: 26px;
+      }
+      .kpi-plaque__to {
+        font-size: 32px;
+      }
+      .sec-head__title {
+        font-size: 22px;
+      }
+      .sec-head__en {
+        font-size: 16px;
+      }
+      .ed-mat {
+        padding: 10px;
+      }
+      .ed-card,
+      .viz-card,
+      .wb-detail-card,
+      .wb-queue-card,
+      .csv-band,
+      .calib-card,
+      .ritual-footer {
+        padding: 15px 14px;
+      }
+      .touchpoints-strip,
+      .gates-grid,
+      .mirror-grid,
+      .rhythm-grid,
+      .calib-grid,
+      .roi-kpi-grid,
+      .pocket-metrics,
+      .steps-strip,
+      .brief-kv-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .wb-counters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ritual-footer {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
+      }
+      .btn {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+      }
+      .wechat-id-pill {
+        flex-wrap: wrap;
+        max-width: 100%;
+      }
+      .qr-card {
+        width: 100%;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 14px;
+      }
+      .qr-card img {
+        width: 96px;
+        height: 96px;
+      }
+      .qr-card__cap {
+        text-align: left;
+      }
+      .skin-switcher {
+        width: 100%;
+      }
+      .skin-btn {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    /* ---------------- Clean A4 Print Stylesheet ---------------- */
+    @media print {
+      body::before,
+      .masthead,
+      .page-shell,
+      .toast,
+      .modal-header .btn,
+      .modal-footer {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .modal-backdrop {
+        position: static !important;
+        display: block !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      .modal-panel {
+        max-height: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+      }
+      .modal-body {
+        overflow: visible !important;
+        padding: 10px 0 !important;
+      }
+    }
+  </style>
+<style>.cg-a1-own #act-1,.cg-a1-own #act-2,.cg-a1-own .kpi-plaque,.cg-a1-own .hero__top aside{display:none!important}</style><style>
+ .cg-jumps{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 4px}
+ .cg-jumps button,.cg-small{font:500 13px/1.55 -apple-system,"PingFang SC",sans-serif;border:1px solid #d7c6b9;border-radius:8px;padding:9px 12px;background:#fffdf9;color:#944020;cursor:pointer;min-height:39px}
+ .cg-jumps button:hover,.cg-small:hover{background:#fbede2}
+ .cg-box{font:14px/1.65 -apple-system,"PingFang SC",sans-serif;color:#564f46;max-width:590px;margin-top:10px}
+ .cg-box output,.cg-box b{color:#973d1c;font-weight:600}
+ .cg-box .mini-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:10px}
+ .mini-inputs input{color:#26241f;background:#fffefa;border:1px solid #d9d3c7;border-radius:6px;font-size:16px;padding:7px 9px;margin-top:4px;display:block;width:100%;min-width:0}
+ .mini-inputs label{font-size:12px;color:#62594e}
+ .cg-small{width:100%;display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;margin:5px 0;padding-block:7px}
+ .cg-small strong{color:#26241f;font-size:15px;white-space:nowrap}
+ .cg-a1-own #cg-hit{display:none}
+ .cg-head [data-go="btn-jump-csv"],.cg-head [data-go="btnJumpRedline"]{display:inline-block!important}
+ .cg-head button,.cg-head a.cg-review{white-space:nowrap}
+ .cg-head>div{max-width:1260px}.cg-local select{border:1px solid #d9d3c7;border-radius:8px;background:#fffefa;color:#292621}
+ .cg-isolate .cg-head button{display:none!important}
+ html{scroll-padding-top:84px}
+ @media(max-width:560px){.cg-box{font-size:13px}.cg-jumps{gap:5px}.cg-jumps button{padding:8px;font-size:12px}.cg-head button,.cg-head a.cg-review{padding:8px 6px}.cg-head>div{width:96%}.cg-box .mini-inputs{gap:6px}.mini-inputs label{font-size:11px}}
+ @media print{.cg-jumps,.cg-small{display:none}body.cg-contract main{display:block!important}body.cg-contract main *{visibility:visible!important}}
+ </style></head>
+<body>
+
+  <!-- ================= Sticky Masthead ================= -->
+  <style>
+body{--cg-rust:#aa401d;--cg-text:#292621;--cg-line:#dfd9ce}
+.cg-head{position:sticky;top:0;background:#faf8f3fa;border-bottom:1px solid var(--cg-line);z-index:52;font:14px/1.55 -apple-system,"PingFang SC",sans-serif;color:var(--cg-text)}
+.cg-head>div,.cg-badge{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(94%,1260px);margin:auto;min-height:62px}.cg-head>div>span{display:flex;align-items:center;gap:10px}.cg-head a,.cg-head button{font:inherit;text-decoration:none;color:inherit;cursor:pointer}.cg-head a.cg-return{font-weight:600}.cg-return i{font:600 13px var(--ff-mono,monospace);background:var(--cg-rust);border-radius:6px;padding:6px;color:white;margin-right:10px}.cg-head button,.cg-head a.cg-review{background:white;border:1px solid var(--cg-line);padding:8px 14px;border-radius:8px}.cg-head a.cg-review{background:#26241f;color:white}.cg-head button:hover,.cg-head a:hover{color:var(--cg-rust)}.cg-head a.cg-review:hover{background:#aa401d;color:white}.cg-head [hidden],.cg-hidden{display:none!important}
+.cg-badge{font:13px/1.6 -apple-system,"PingFang SC",sans-serif;min-height:0;padding:13px 0 0;color:#655f55;justify-content:start;flex-wrap:wrap;gap:6px 14px}.cg-badge b{background:#f3e7d9;padding:4px 10px;border-radius:6px;color:#893c20}.cg-badge a{margin-left:auto;text-decoration:underline;text-underline-offset:4px;color:var(--cg-rust)}
+.cg-local{max-width:1080px;width:94%;margin:22px auto;padding:clamp(15px,3vw,36px);border:1px solid var(--cg-line);border-radius:16px;background:#fffefa;line-height:1.7;color:#292621}.cg-local h2{font:700 clamp(21px,3vw,30px)/1.45 "Songti SC",serif;margin:6px 0 12px}.cg-local p{margin:10px 0;color:#575249}.cg-local h3{font-size:17px;margin:22px 0 12px}.cg-local input,.cg-local button,.cg-local a{background:#fff;border:1px solid var(--cg-line);border-radius:8px;padding:10px 14px;max-width:100%;min-height:42px;font:inherit;color:inherit}.cg-local button,.cg-local a{font-size:14px;cursor:pointer}.cg-local button:first-child{background:#292621;color:#fff}.cg-local a{background:var(--cg-rust);color:white;text-decoration:none}.cg-local .cg-k{font:600 12px/1.5 monospace;letter-spacing:1px;color:var(--cg-rust)}.cg-metrics,.cg-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0}.cg-metrics>div{flex:1 1 155px;background:#f6f3ec;border-radius:12px;padding:14px;color:#625b4f;font-size:13px}.cg-metrics strong{display:block;color:#26241f;font-size:23px;line-height:1.4;margin-top:6px;overflow-wrap:anywhere}.cg-record{display:grid;grid-template-columns:1.15fr 2fr;gap:5px 16px;padding:12px 2px;border-top:1px solid var(--cg-line);font-size:14px;overflow-wrap:anywhere}.cg-local .bad,.cg-badge .bad{color:#a23716}.cg-local label{display:grid;gap:6px;font-size:13px;min-width:0;flex:1 1 145px}.cg-local input{font-size:16px;width:100%}.cg-local output{color:#a23716;font-weight:bold}
+body.cg-isolate main,body.cg-isolate .cg-head button,body.cg-isolate .cg-badge{display:none!important}
+main .hero__desc,main .hero__sub,main .hero__subtitle,main .hero-lead,main .hero-desc,main .hero__quote,main .hero__tags,main .hero__trust,main .hero-eyebrow-row,main .hero__eyebrow{display:none!important}
+main h1.hero__title,main h1.hero-title{font-size:clamp(23px,3vw,36px);margin:4px 0 14px;line-height:1.35}
+.cg-related{width:min(94%,1260px);margin:24px auto;padding:18px 0;border-top:1px solid var(--cg-line);display:flex;flex-wrap:wrap;gap:8px 23px;font-size:14px}.cg-related a{color:var(--cg-rust);text-decoration:underline;text-underline-offset:3px}
+.cg-head~main{padding-top:16px}
+@media(max-width:700px){.cg-head>div{min-height:55px;gap:4px}.cg-head>div>span{gap:5px}.cg-head a.cg-return{font-size:13px}.cg-head a.cg-return i{margin-right:6px}.cg-head button,.cg-head a.cg-review{font-size:12px;padding:8px}.cg-head .cg-label,.cg-head .cg-tool-secondary{display:none}.cg-badge{font-size:12px;gap:5px}.cg-badge span{flex-basis:100%;order:3}.cg-local .cg-record{grid-template-columns:1fr}.cg-head~main{padding-top:10px}.cg-local{font-size:14px}}
+@media print{.cg-head,.cg-related,.cg-controls,.cg-badge a{display:none!important}body.cg-isolate .cg-local{display:block!important;position:static!important;visibility:visible!important;width:100%!important;border:none}body.cg-isolate .cg-local *{visibility:visible!important}.cg-record{break-inside:avoid}}
+</style>
+<header class="cg-head"><div>
+<a class="cg-return" href="../../index.html?focus=3#agents"><i>03</i>← 全部智能体</a>
+<b class="cg-label">超哥 AI 企业服务 · 沉睡老客回访</b><span><button class="cg-tool-secondary" data-go="#act-3">回访台</button><button class="cg-tool" data-go="btn-open-brief-top">简报</button><a class="cg-review" href="../../index.html?focus=3#consult">找超哥复核</a></span>
+</div></header>
+<div class="cg-badge"><b id="cg-source">行业样例 · 假设推算</b><span>调整筛选条件，对比入选人数、命中人数和漏掉的需求。</span><a href="#csv-sandbox" data-go="#csv-sandbox">导入回访表 →</a></div>
+<script>
+
+function privateText(value){
+  return String(value??'')
+    .replace(/((?:甲方|乙方|丙方|买方|卖方|供应商|客户名称|客户单位|单位名称|公司名称|委托方|受托方|收款方|采购方|服务商)(?:[（(][^（）()\n]{1,12}[）)])?[：:][ \t]*)[^\n，,。;；、：:]{2,70}/g,'$1〔企业已隐去〕')
+    .replace(/[\u3400-\u9fffA-Za-z0-9（）()·&-]{2,44}(?:股份有限公司|有限责任公司|有限公司|合伙企业|集团公司|集团|分公司|总公司|工作室|商贸中心|个体工商户|商行)(?:[\u3400-\u9fff]{1,10}分公司)?/g,'〔企业已隐去〕')
+    .replace(/\b(?:[A-Za-z0-9&'’-]+[ \t]+){1,9}(?:Co\.?,?[ \t]*Ltd\.?|Limited|Corporation|Corp\.?|LLC|GmbH|Inc\.?|PLC|Ltd\.?)(?![A-Za-z])/gi,'〔企业已隐去〕')
+    .replace(/(?:〔企业已隐去〕){2,}/g,'〔企业已隐去〕');
+}
+function cgSource(s){document.getElementById('cg-source').textContent=s}
+function cgEsc(s){const e=document.createElement('span');e.textContent=s;return e.innerHTML}
+function cgMoney(x){return (x<0?'-¥':'¥')+Math.abs(x).toLocaleString('zh-CN',{maximumFractionDigits:2})}
+function cgNum(x){const s=String(x??'').trim().replace(/[,¥￥\s]/g,'');return s===''?NaN:Number(s)}
+function cgRow(a,b){return '<div class="cg-record"><b>'+cgEsc(a)+'</b><span>'+cgEsc(b)+'</span></div>'}
+function cgMetrics(p){return '<div class="cg-metrics">'+p.map(([k,v])=>'<div>'+cgEsc(k)+'<strong>'+cgEsc(v)+'</strong></div>').join('')+'</div>'}
+function cgReport(title,html,back){
+ const r=document.createElement('section');r.className='cg-local';
+ r.innerHTML='<div class="cg-k">超哥 AI 企业服务 · 本次导入 · 浏览器本地计算</div><h2>'+cgEsc(title)+'</h2>'+html+'<div class="cg-controls"><button id="cg-print">打印 / 存为 PDF</button><button id="cg-again">重新导入</button><button id="cg-sample">返回行业样例</button><a href="../../index.html?focus=3#consult">准备复核资料 ↗</a></div>';
+ document.body.classList.add('cg-isolate');
+ document.querySelector('.cg-badge').after(r);
+ window.scrollTo({top:0,behavior:'instant'});
+ r.querySelector('#cg-print').onclick=()=>window.print();
+ function close(){r.remove();document.body.classList.remove('cg-isolate');window.scrollTo({top:0,behavior:'instant'})}
+ r.querySelector('#cg-sample').onclick=close;
+ r.querySelector('#cg-again').onclick=()=>{close();back()};
+ return r;
+}
+</script>
+<header style="display:none!important" class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__left">
+        <div class="brand-seal" aria-hidden="true">
+          <span class="brand-seal__ink"></span>
+          <span class="brand-seal__terra"></span>
+        </div>
+        <a class="back-link" href="../../index.html" title="返回超哥 AI 企业服务 · 企业 AI 智能体矩阵总入口">← 返回矩阵</a>
+        <span class="brand-name">超哥 AI 企业服务 · 企业 AI 智能体矩阵</span>
+      </div>
+
+      <div class="masthead__right">
+        <nav class="agent-nav" aria-label="8 大核心智能体矩阵快捷切换">
+          <a class="agent-pill is-current" href="../agent-01-laoke/index.html" title="Agent 1｜沉睡老客精准挖潜智能体" aria-current="page">A1</a>
+          <a class="agent-pill" href="../agent-02-maoli/index.html" title="Agent 2｜三层真毛利与利润桥诊断智能体">A2</a>
+          <a class="agent-pill" href="../agent-03-mendian/index.html" title="Agent 3｜多门店经销健康与配额驾驶舱智能体">A3</a>
+          <a class="agent-pill" href="../agent-04-hetong/index.html" title="Agent 4｜返利政策与大客合同扫雷谈判智能体">A4</a>
+          <a class="agent-pill" href="../agent-05-touliu-xiaoguan/index.html" title="Agent 5｜投流止损与粤普销冠复盘双引擎智能体">A5</a>
+          <a class="agent-pill" href="../agent-06-yingshou/index.html" title="Agent 6｜应收账款状态机与回款追责智能体">A6</a>
+          <a class="agent-pill" href="../agent-07-channeng/index.html" title="Agent 7｜穿透式产能瓶颈与高利润接单决策智能体">A7</a>
+          <a class="agent-pill" href="../agent-08-xiaoshou/index.html" title="Agent 8｜AI 销售漏斗诊断与增量跟进排班智能体">A8</a>
+        </nav>
+        <button type="button" class="btn btn--accent btn--sm" id="btn-open-brief-top">1 页决策简报</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= Main Editorial Shell ================= -->
+  <main class="page-shell">
+
+    <!-- ================= Hero Block ================= -->
+    <section class="hero" aria-label="智能体总览与行业切换">
+      <div class="hero__top">
+        <div class="hero__left">
+          <div>
+            <div class="hero__eyebrow">AGENT 01 · CUSTOMER REACTIVATION · CHAO AI AGENT MATRIX</div>
+            <h1 class="hero__title">哪些老客值得优先回访？</h1><div class="cg-box" id="cg-hit" aria-live="polite"></div><div class="cg-jumps"><button data-go="#act-1" type="button">改筛选条件 →</button><button data-go="#act-2" type="button">算回访成本 →</button><button data-go="#act-3" type="button">看跟进名单 →</button></div>
+          </div>
+          <p class="hero__desc" id="hero-desc"></p>
+          <div class="hero__trust">
+            <span class="trust-chip"><span class="trust-chip__dot"></span>低门槛平替传统 CRM 与会员营销系统</span>
+            <span class="trust-chip"><span class="trust-chip__dot"></span>标准化 → 数据化 → 智能化</span>
+            <span class="trust-chip"><span class="trust-chip__dot"></span>本地浏览器测算 · 零数据上传</span>
+          </div>
+        </div>
+
+        <aside class="kpi-plaque" aria-label="核心经营杠杆铭牌">
+          <div class="kpi-plaque__eyebrow">
+            <span class="kpi-plaque__label">CORE LEVERAGE · 核心经营杠杆</span>
+            <span class="kpi-plaque__badge" id="plaque-lift">提升 17.8 倍</span>
+          </div>
+          <div>
+            <div class="kpi-plaque__main">
+              <span class="kpi-plaque__from" id="plaque-blind">2.8%</span>
+              <span class="kpi-plaque__arrow">→</span>
+              <span class="kpi-plaque__to" id="plaque-smart">50.0%</span>
+            </div>
+            <div class="kpi-plaque__caption" id="plaque-caption">盲打历史消费 vs 叠加线下天然触点精准度</div>
+          </div>
+          <div class="kpi-plaque__subgrid">
+            <div class="kpi-sub">
+              <div class="kpi-sub__k">单店 3 周预计贡献</div>
+              <div class="kpi-sub__v kpi-sub__v--accent" id="plaque-netgain">¥28,963</div>
+            </div>
+            <div class="kpi-sub">
+              <div class="kpi-sub__k">一线操作步数</div>
+              <div class="kpi-sub__v" id="plaque-steps">≤ 3 步</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="hero__bar">
+        <div class="skin-switcher" role="tablist" aria-label="行业皮肤切换">
+          <button type="button" class="skin-btn is-active" id="skin-btn-appliance" data-skin="appliance" role="tab" aria-selected="true">
+            <span class="skin-btn__dot"></span>
+            <span>区域家电连锁 · 老客以旧换新</span>
+          </button>
+          <button type="button" class="skin-btn" id="skin-btn-clinic" data-skin="clinic" role="tab" aria-selected="false">
+            <span class="skin-btn__dot"></span>
+            <span>医美 / 口腔 / 头疗连锁 · 老客返店复购</span>
+          </button>
+        </div>
+
+        <div class="hero__actions">
+          <a class="btn btn--soft" href="#csv-sandbox">本地 CSV 脱敏试算</a>
+          <button type="button" class="btn btn--ink" id="btn-open-brief-hero">生成 1 页决策简报</button>
+        </div>
+      </div>
+
+      <div class="touchpoints-strip" id="touchpoints-strip" aria-label="4 大零成本线下天然触点"></div>
+    </section>
+
+    <!-- ================= Local CSV Sandbox Band ================= -->
+    <section class="csv-band" id="csv-sandbox" aria-label="本地脱敏 CSV 拖拽试算区">
+      <div class="csv-band__top">
+        <div>
+          <div class="card-eyebrow">LOCAL DESENSITIZED CSV SANDBOX · 浏览器本地解析零上传</div>
+          <h2 class="card-title">拖拽或一键载入脱敏老客表，1 秒筛出红标高意向与反向雷区</h2>
+          <p class="card-sub">支持中英文标准表头（客户编号、客户称呼、历史累计消费、距上次消费天数、触点信号类型、历史主力品类、近期触点摘要、风险拦截标记、预估单均毛利），所有解析严格在当前浏览器内存完成。</p>
+        </div>
+        <span class="tag tag--ok" id="csv-status-badge">当前数据源：门店标准预设（6 户）</span>
+      </div>
+
+      <div class="csv-band__grid">
+        <div class="dropzone" id="csv-dropzone">
+          <div class="dropzone__title">拖入本地 .csv 脱敏表，或直接用 15 户标准样例跑通全链路</div>
+          <div class="dropzone__hint">兼容 UTF-8（含/不含 BOM）与含逗号字段；重复客户编号自动去重，反向信号与风险标记自动锁死禁推。</div>
+          <div class="dropzone__actions">
+            <input type="file" id="csv-file-input" accept=".csv,text/csv" style="display:none;">
+            <button type="button" class="btn btn--ink btn--sm" id="btn-choose-csv">选择本地 CSV 文件</button>
+            <button type="button" class="btn btn--accent btn--sm" id="btn-load-sample-csv">一键导入 15 户标准样例试算</button>
+            <button type="button" class="btn btn--sm" id="btn-download-csv">下载脱敏 CSV 样例</button>
+          </div>
+        </div>
+
+        <div class="csv-stats">
+          <div class="csv-stat">
+            <span class="csv-stat__k">导入总户数（已主键去重）</span>
+            <span class="csv-stat__v" id="csv-stat-total">—</span>
+          </div>
+          <div class="csv-stat">
+            <span class="csv-stat__k">筛出红标高意向（正向触点）</span>
+            <span class="csv-stat__v csv-stat__v--ok" id="csv-stat-forward">—</span>
+          </div>
+          <div class="csv-stat">
+            <span class="csv-stat__k">自动避雷拦截（反向/客诉）</span>
+            <span class="csv-stat__v csv-stat__v--danger" id="csv-stat-blocked">—</span>
+          </div>
+          <div class="csv-stat">
+            <span class="csv-stat__k">沉默待触点补采（无近期信号）</span>
+            <span class="csv-stat__v csv-stat__v--warn" id="csv-stat-silent">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="csv-footer">
+        <span id="csv-parse-note">提示：点击「一键导入 15 户标准样例试算」即可零门槛验算真实本地解析器，再一键灌入第三幕导购工作台。</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn--ok btn--sm" id="btn-push-to-wb" disabled>将解析名单载入第三幕导购工作台 →</button>
+          <button type="button" class="btn btn--sm" id="btn-reset-wb-source" style="display:none;">恢复门店预设名单</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACT 1: Boss Blind-Shot Bet & Reveal ================= -->
+    <section class="sec" id="act-1">
+      <div class="sec-head">
+        <div class="sec-head__left">
+          <span class="sec-head__num">ACT 01</span>
+          <h2 class="sec-head__title">第一幕 · 老板对赌揭盲：为什么拉历史表盲打总是白忙活？</h2>
+          <span class="sec-head__en">Rearview Mirror vs. Radar</span>
+        </div>
+        <span class="sec-head__note">消费数据是后视镜（回答他是谁），线下天然触点才是雷达（回答他现在要什么）</span>
+      </div>
+
+      <div class="ed-mat">
+        <div class="act1-grid">
+          <!-- Left: Boss Rule Selection & Bet -->
+          <div class="ed-card">
+            <div class="card-eyebrow">STEP 1 · 模拟老板平时拉表的 4 条老经验</div>
+            <h3 class="card-title">勾选筛选条件，先押个注再现场揭盲</h3>
+            <p class="card-sub">底层实时遍历 <strong>5,000 名</strong>确定性脱敏老客微池（刷新可复现）。任意调整消费门槛或增删条件，右侧点阵与精准度实时重算。</p>
+
+            <div class="rule-list">
+              <div class="rule-item is-checked" id="rule-item-r1">
+                <label class="rule-check">
+                  <input type="checkbox" id="chk-r1" checked>
+                  <div>
+                    <div class="rule-check__title" id="lbl-r1-title">R1｜历史累计消费金额 ≥ <span class="mono" id="r1-val-inline">¥8,000</span></div>
+                    <div class="rule-check__meta" id="lbl-r1-meta">拖动滑杆调高或放宽消费门槛，看命中池如何变化</div>
+                  </div>
+                </label>
+                <div style="padding-left:27px;">
+                  <input type="range" id="slider-r1-spend" min="2000" max="20000" step="500" value="8000" aria-label="历史消费门槛">
+                  <div class="slider-group__range">
+                    <span id="r1-min-txt">¥2,000</span>
+                    <span id="r1-mid-txt">默认 ¥8,000</span>
+                    <span id="r1-max-txt">¥20,000</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rule-item is-checked" id="rule-item-r2">
+                <label class="rule-check">
+                  <input type="checkbox" id="chk-r2" checked>
+                  <div>
+                    <div class="rule-check__title" id="lbl-r2-title"></div>
+                    <div class="rule-check__meta" id="lbl-r2-meta"></div>
+                  </div>
+                </label>
+              </div>
+
+              <div class="rule-item is-checked" id="rule-item-r3">
+                <label class="rule-check">
+                  <input type="checkbox" id="chk-r3" checked>
+                  <div>
+                    <div class="rule-check__title" id="lbl-r3-title"></div>
+                    <div class="rule-check__meta" id="lbl-r3-meta"></div>
+                  </div>
+                </label>
+              </div>
+
+              <div class="rule-item is-checked" id="rule-item-r4">
+                <label class="rule-check">
+                  <input type="checkbox" id="chk-r4" checked>
+                  <div>
+                    <div class="rule-check__title" id="lbl-r4-title"></div>
+                    <div class="rule-check__meta" id="lbl-r4-meta"></div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="bet-box">
+              <div class="bet-box__label">老板先押个注：你猜这套经验圈出来的 <span class="mono" id="bet-pool-count">641</span> 人里，真实命中率有几成？</div>
+              <div class="bet-pills" role="group" aria-label="老板押注准确率">
+                <button type="button" class="bet-pill" data-bet="10">10%</button>
+                <button type="button" class="bet-pill is-active" data-bet="20">20%</button>
+                <button type="button" class="bet-pill" data-bet="30">30%</button>
+                <button type="button" class="bet-pill" data-bet="50">50%</button>
+              </div>
+              <button type="button" class="btn btn--accent" id="btn-reveal-bet" style="width:100%; padding:11px 16px; font-size:14px;">
+                现场揭盲 · 透视 5,000 人老客真实意图
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Live SVG Reveal & Comparison -->
+          <div class="act1-visuals">
+            <div class="verdict-banner" id="bet-verdict-banner">
+              <span class="verdict-banner__tag" id="verdict-tag">行业样例结果</span>
+              <div class="verdict-banner__text" id="verdict-text"></div>
+            </div>
+
+            <!-- SVG 1: Precision Lift Comparison + Reverse Intent Breakdown -->
+            <div class="viz-card">
+              <div class="viz-card__head">
+                <h3 class="viz-card__title">盲打历史消费 vs 叠加线下天然触点 · 精准度跃升对照</h3>
+                <span class="tag tag--accent" id="badge-noise-cut">少打扰 97.8% 老客</span>
+              </div>
+              <div class="svg-wrap" id="svg-compare-container"></div>
+              <div class="svg-wrap" id="svg-intent-container" style="padding-top:6px; border-top:1px solid var(--line-1);"></div>
+            </div>
+
+            <!-- SVG 2: 641 Dot Matrix -->
+            <div class="viz-card">
+              <div class="viz-card__head">
+                <h3 class="viz-card__title" id="matrix-title">盲打圈选池透视点阵（每格 = 1 位圈中老客）</h3>
+                <div class="view-toggle" role="group" aria-label="点阵透视视角切换">
+                  <button type="button" id="btn-view-radar" class="is-active">天然触点雷达视角</button>
+                  <button type="button" id="btn-view-blind">传统盲打后视镜</button>
+                </div>
+              </div>
+              <div class="svg-wrap" id="svg-matrix-container"></div>
+              <div class="legend-row" id="matrix-legend"></div>
+              <div class="honest-note" id="honest-gap-note"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mirror Twin Reveal -->
+      <div class="ed-card mirror-block">
+        <div class="mirror-head">
+          <div>
+            <div class="card-eyebrow">MIRROR CASE · 「同貌不同因」镜像盲猜</div>
+            <h3 class="card-title">消费额相差不到 2% 的两位金卡老客，你猜哪位该推、哪位推了必惹差评？</h3>
+          </div>
+          <button type="button" class="btn btn--soft" id="btn-flip-mirror">翻牌看线下天然触点真相</button>
+        </div>
+        <div class="mirror-grid" id="mirror-grid"></div>
+      </div>
+
+      <!-- 4-Gate MECE Decision Tree -->
+      <div class="ed-card">
+        <div class="card-eyebrow">MECE 4-GATE TRIAGE · 先踢雷区再留高价值（严禁一刀切群发）</div>
+        <h3 class="card-title" style="margin-bottom:14px;">4 闸门避雷分流决策树：把发券换成给理由，把盲打换成精跟</h3>
+        <div class="gates-grid" id="gates-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= ACT 2: 4-Slider Revenue Leverage Cockpit ================= -->
+    <section class="sec" id="act-2">
+      <div class="sec-head">
+        <div class="sec-head__left">
+          <span class="sec-head__num">ACT 02</span>
+          <h2 class="sec-head__title">第二幕 · 单店 3 周增收弹性滑杆驾驶舱</h2>
+          <span class="sec-head__en">Deterministic Profit Waterfall</span>
+        </div>
+        <span class="sec-head__note" id="act2-sec-note">全确定性公式算死账 · 已扣导购激励、触点物料与 1.5× 人工审核折算</span>
+      </div>
+
+      <div class="preset-bar">
+        <div class="preset-pills" role="group" aria-label="三档经营情景预设">
+          <button type="button" class="preset-pill" data-preset="blind">① 保守盲打对照组</button>
+          <button type="button" class="preset-pill is-active" data-preset="pilot">② 首战推荐（单店 3 周天然触点）</button>
+          <button type="button" class="preset-pill" data-preset="scale">③ 成熟放大（短棍 + 长棍双轮）</button>
+        </div>
+        <span class="tag tag--muted" id="preset-annual-badge">按年 10 轮保守复利：¥289,630 / 店</span>
+      </div>
+
+      <div class="ed-mat">
+        <div class="act2-grid">
+          <!-- Left: 4 Precision Sliders -->
+          <div class="ed-card">
+            <div class="card-eyebrow">4 LEVERAGE SLIDERS · 拖动任意滑杆瞬时重算</div>
+            <h3 class="card-title" style="margin-bottom:14px;">单店首战 4 大经营杠杆</h3>
+
+            <div class="slider-stack">
+              <div class="slider-group">
+                <div class="slider-group__top">
+                  <label class="slider-group__label" for="slider-n">滑杆 1｜单店 3 周精准触达老客数</label>
+                  <span class="slider-group__val" id="val-n">120 人</span>
+                </div>
+                <input type="range" id="slider-n" min="30" max="500" step="10" value="120">
+                <div class="slider-group__range">
+                  <span id="min-n">30 人</span>
+                  <span id="max-n">500 人</span>
+                </div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-group__top">
+                  <label class="slider-group__label" for="slider-r">滑杆 2｜叠加触点后成交转化率</label>
+                  <span class="slider-group__val" id="val-r">18.0%</span>
+                </div>
+                <input type="range" id="slider-r" min="3.0" max="45.0" step="0.5" value="18.0">
+                <div class="slider-group__range">
+                  <span>3.0%</span>
+                  <span>45.0%</span>
+                </div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-group__top">
+                  <label class="slider-group__label" for="slider-m">滑杆 3｜单均真实贡献毛利</label>
+                  <span class="slider-group__val" id="val-m">¥1,650</span>
+                </div>
+                <input type="range" id="slider-m" min="500" max="5000" step="50" value="1650">
+                <div class="slider-group__range">
+                  <span id="min-m">¥500</span>
+                  <span id="max-m">¥5,000</span>
+                </div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-group__top">
+                  <label class="slider-group__label" for="slider-a" id="lbl-alpha">滑杆 4｜导购成单激励占比</label>
+                  <span class="slider-group__val" id="val-a">12%</span>
+                </div>
+                <input type="range" id="slider-a" min="0" max="30" step="1" value="12">
+                <div class="slider-group__range">
+                  <span>0%</span>
+                  <span>30%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="formula-note" id="formula-footnote" style="margin-top:14px;"></div>
+          </div>
+
+          <!-- Right: 4 Hero KPIs + SVG Waterfall Bridge + Rhythm -->
+          <div class="act1-visuals">
+            <div class="roi-kpi-grid">
+              <div class="roi-kpi roi-kpi--hero">
+                <span class="roi-kpi__k">单店 3 周预计贡献</span>
+                <span class="roi-kpi__v" id="kpi-net-gain">¥28,963</span>
+                <span class="roi-kpi__sub" id="kpi-expected-orders">预计成单 21.6 单</span>
+              </div>
+              <div class="roi-kpi">
+                <span class="roi-kpi__k">较同人数盲打多赚</span>
+                <span class="roi-kpi__v roi-kpi__v--ok" id="kpi-lift-blind">+¥26,132</span>
+                <span class="roi-kpi__sub" id="kpi-blind-net">盲打净利 ¥2,831</span>
+              </div>
+              <div class="roi-kpi">
+                <span class="roi-kpi__k" id="kpi-staff-label">导购人均 3 周增收</span>
+                <span class="roi-kpi__v roi-kpi__v--accent" id="kpi-per-staff">¥713</span>
+                <span class="roi-kpi__sub" id="kpi-total-bonus">激励池总额 ¥4,277</span>
+              </div>
+              <div class="roi-kpi">
+                <span class="roi-kpi__k">轻量投入回本天数</span>
+                <span class="roi-kpi__v" id="kpi-payback">5 天</span>
+                <span class="roi-kpi__sub" id="kpi-init-cost">上线与物料基准 ¥6,000</span>
+              </div>
+            </div>
+
+            <div class="viz-card">
+              <div class="viz-card__head">
+                <h3 class="viz-card__title">单店 3 周毛利落袋瀑布桥 vs 同人数盲打对照组</h3>
+                <span class="tag tag--ok" id="waterfall-check-tag">勾稽校验：总毛利 − 3项成本 = 净增毛利（误差 ¥0）</span>
+              </div>
+              <div class="svg-wrap" id="svg-waterfall-container"></div>
+            </div>
+
+            <div class="rhythm-grid" id="rhythm-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACT 3: <=3-Step Human-Gated Clienteling Workbench ================= -->
+    <section class="sec" id="act-3">
+      <div class="sec-head">
+        <div class="sec-head__left">
+          <span class="sec-head__num">ACT 03</span>
+          <h2 class="sec-head__title" id="act3-sec-title">第三幕 · 轻量 CRM 导购 ≤3 步人工把关触达工作台</h2>
+          <span class="sec-head__en">Human-Gated Clienteling</span>
+        </div>
+        <span class="sec-head__note">顺人性减负 · 绝不自动群发 · 每单生成唯一可归因核销码</span>
+      </div>
+
+      <!-- Daily Store Counters -->
+      <div class="wb-counters">
+        <div class="wb-counter">
+          <div class="wb-counter__k">今日红标待审核</div>
+          <div class="wb-counter__v wb-counter__v--accent" id="cnt-pending">5 户</div>
+        </div>
+        <div class="wb-counter">
+          <div class="wb-counter__k">已人工审发券码</div>
+          <div class="wb-counter__v" id="cnt-sent">0 户</div>
+        </div>
+        <div class="wb-counter">
+          <div class="wb-counter__k">已到店核销成单</div>
+          <div class="wb-counter__v wb-counter__v--ok" id="cnt-converted">0 单</div>
+        </div>
+        <div class="wb-counter">
+          <div class="wb-counter__k">今日锁定实增毛利</div>
+          <div class="wb-counter__v wb-counter__v--ok" id="cnt-margin">¥0</div>
+        </div>
+        <div class="wb-counter">
+          <div class="wb-counter__k">风控已自动避雷</div>
+          <div class="wb-counter__v wb-counter__v--danger" id="cnt-blocked">1 户</div>
+        </div>
+      </div>
+
+      <!-- 3-Step Visual Discipline Bar -->
+      <div class="steps-strip">
+        <div class="step-badge"><span class="step-badge__n">1</span><span>左栏按可挖毛利挑人 · 3 秒看清天然触点证据</span></div>
+        <div class="step-badge"><span class="step-badge__n">2</span><span>一键切换语气 · 顺手微调称呼与专属理由（切人自动暂存）</span></div>
+        <div class="step-badge"><span class="step-badge__n">3</span><span>人工审核确认发唯一核销码 · 到店回写实增毛利</span></div>
+      </div>
+
+      <!-- Master-Detail Split -->
+      <div class="ed-mat">
+        <div class="wb-split">
+          <!-- Left Queue -->
+          <div class="wb-queue-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div>
+                <div class="card-eyebrow" style="margin-bottom:2px;">PRIORITY QUEUE · 按预估贡献毛利降序</div>
+                <div style="font-size:14px; font-weight:700; color:var(--ink-0);" id="wb-store-title">家电门店 A · 今日优先队列</div>
+              </div>
+            </div>
+
+            <div class="queue-filters" id="queue-filters" role="group" aria-label="队列状态筛选">
+              <button type="button" class="q-filter is-active" data-filter="all">全部</button>
+              <button type="button" class="q-filter" data-filter="pending">待审核</button>
+              <button type="button" class="q-filter" data-filter="sent">已发码</button>
+              <button type="button" class="q-filter" data-filter="converted">已成交</button>
+              <button type="button" class="q-filter" data-filter="blocked">避雷拦截</button>
+            </div>
+
+            <div class="queue-list" id="queue-list"></div>
+          </div>
+
+          <!-- Right Detail + Editor -->
+          <div class="wb-detail-card" id="wb-detail-panel">
+            <div class="pocket-head">
+              <div>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <h3 class="pocket-head__name" id="det-name">张*明先生</h3>
+                  <span class="tag tag--accent" id="det-tier">红标·短棍换新</span>
+                  <span class="tag tag--muted" id="det-status">待审核</span>
+                </div>
+                <div style="font-size:12.5px; color:var(--ink-3); margin-top:4px;" id="det-meta">客户编号 C-A01 · 归属：家电门店 A</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:11.5px; color:var(--ink-3);">预估单均贡献毛利</div>
+                <div class="mono" style="font-size:24px; font-weight:800; color:var(--accent);" id="det-margin">¥2,200</div>
+              </div>
+            </div>
+
+            <div class="pocket-metrics">
+              <div class="pm-box">
+                <div class="pm-box__k">历史累计消费</div>
+                <div class="pm-box__v" id="det-spend">¥16,800</div>
+              </div>
+              <div class="pm-box">
+                <div class="pm-box__k">距上次消费</div>
+                <div class="pm-box__v" id="det-dormant">412 天</div>
+              </div>
+              <div class="pm-box">
+                <div class="pm-box__k">历史主力品类/项目</div>
+                <div class="pm-box__v" id="det-cat" style="font-family:var(--ff-sans); font-size:13.5px;">3P 柜机空调</div>
+              </div>
+              <div class="pm-box">
+                <div class="pm-box__k">推荐承接节奏</div>
+                <div class="pm-box__v" id="det-rhythm" style="font-family:var(--ff-sans); font-size:13.5px;">短棍·90天收割</div>
+              </div>
+            </div>
+
+            <div class="evidence-box">
+              <div class="evidence-box__label">NATURAL TOUCHPOINT EVIDENCE · 今日触达理由与天然触点证据</div>
+              <div class="evidence-box__text" id="det-evidence"></div>
+            </div>
+
+            <div class="guardrail guardrail--ok" id="det-guardrail"></div>
+
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--ink-2); margin-bottom:7px;">3 秒肉眼核对带入字段（防张冠李戴）</div>
+              <div class="var-chips" id="det-var-chips"></div>
+            </div>
+
+            <div>
+              <div class="tone-bar" style="margin-bottom:9px;">
+                <div class="tone-pills" id="tone-pills" role="group" aria-label="专属话术语气切换">
+                  <button type="button" class="tone-pill is-active" data-tone="care">真诚关怀型（推荐）</button>
+                  <button type="button" class="tone-pill" data-tone="short">短棍补贴直给型</button>
+                  <button type="button" class="tone-pill" data-tone="long">长棍免费体检型</button>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="tag tag--warn" id="det-edited-badge" style="display:none;">已人工微调</span>
+                  <button type="button" class="btn btn--sm" id="btn-reset-draft" style="display:none;">恢复智能草稿</button>
+                </div>
+              </div>
+              <textarea class="script-textarea" id="script-textarea" aria-label="专属一对一触达话术编辑框"></textarea>
+            </div>
+
+            <!-- Voucher Receipt & Redemption Write-back -->
+            <div class="receipt-card" id="det-receipt" style="display:none;">
+              <div>
+                <div style="font-size:12px; color:var(--ok); font-weight:700;" id="receipt-meta">已人工审核确认 · 唯一可归因核销券码</div>
+                <div class="receipt-code" id="receipt-code">HX-1212-801</div>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <button type="button" class="btn btn--sm" id="btn-copy-voucher">复制核销码</button>
+                <button type="button" class="btn btn--ok btn--sm" id="btn-mark-converted">登记到店核销 · 回写成交毛利</button>
+              </div>
+            </div>
+
+            <!-- Sticky Action Footer -->
+            <div class="wb-sticky-bar">
+              <span style="font-size:12.5px; color:var(--ink-3);" id="wb-gate-hint">人工把关铁律：系统只出草稿与证据，最后一步永远由导购/顾问确认发出。</span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn" id="btn-copy-script">复制话术</button>
+                <button type="button" class="btn btn--accent" id="btn-approve-send">本机标记已跟进 · 生成唯一核销码</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Unified Safety, Calibration & Conversion Footer ================= -->
+    <section class="footer-stack" aria-label="防泄密声明、使用范围与复核入口">
+      <!-- 1. Local Privacy & Security Statement -->
+      <div class="safety-card">
+        <div class="safety-icon" aria-hidden="true">✓</div>
+        <div>
+          <h3 style="font-family:var(--ff-serif-cn); font-size:17px; font-weight:700; color:var(--ink-0); margin-bottom:4px;">防泄密本地测算声明</h3>
+          <p style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">
+            当前页面全部计算、筛选与脱敏 CSV 解析均在您的浏览器本地内存独立完成，<strong>不向任何外部服务器上传或留存客户信息</strong>。正式入企落地时，将采用离线数据脚本部署在贵司内网电脑或授权私域底座上运行，严格落实客户信息脱敏与权责隔离。
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. Golden Tipping Point: 4 Calibration Items -->
+      <div class="calib-card">
+        <div>
+          <div class="card-eyebrow">GOLDEN TIPPING POINT · 使用范围与现场施工断层</div>
+          <h3 class="card-title">从行业仿真盘走向贵司真实门店增收，必须跨过这 4 项 <span style="color:var(--accent);">[待真数校准项]</span></h3>
+          <p class="card-sub">
+            遵循 <strong>GAIN 企业 AI 落地法</strong>：绝不跳过经营账直接进一线瞎装软件。正式落地前必须完成「第一轮老板经营访谈核清 7 大经营要素 → 锁定首战门店与负责人 → 第二轮一线看屏查真实脏表与卡点 → 沿 标准化 → 数据化 → 智能化 轻落地」。以下 4 项核心参数需用贵司真实脱敏流水校准：
+          </p>
+        </div>
+
+        <div class="calib-grid">
+          <div class="calib-item">
+            <span class="calib-item__tag">[待真数校准 1]</span>
+            <div class="calib-item__title">跨渠道客户唯一主键打通率</div>
+            <div class="calib-item__desc">核实门店收银、历史送装/诊疗档案、企微与团购核销表之间的手机号断链与跨店重复归属问题（需二轮一线看屏拿近 30 天脱敏原表清洗）。</div>
+          </div>
+          <div class="calib-item">
+            <span class="calib-item__tag">[待真数校准 2]</span>
+            <div class="calib-item__title">真实换新 / 复购周期与反向黑名单口径</div>
+            <div class="calib-item__desc">按企业近 12–24 个月真实流水标定各品类/项目的复购拐点，并把退换修、客诉工单接入自动熔断拦截表。</div>
+          </div>
+          <div class="calib-item">
+            <span class="calib-item__tag">[待真数校准 3]</span>
+            <div class="calib-item__title">扣返利/耗材与 1.5× 审核后的单均净毛利</div>
+            <div class="calib-item__desc">核算含厂家返点/平台抽佣/免费体验物料及人工把关时间折算后的真实贡献毛利，严防“流水好看但毛利倒挂”。</div>
+          </div>
+          <div class="calib-item">
+            <span class="calib-item__tag">[待真数校准 4]</span>
+            <div class="calib-item__title">门店导购触达产能上限与撞单分润规则</div>
+            <div class="calib-item__desc">需管理层一轮访谈与试点店长现场对齐，定死跨店撞单判责与提成归属，确保撤掉督促后一线自然复用率 ≥65%。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 1-on-1 Review & QR Dock -->
+      <footer class="ritual-footer">
+        <div class="ritual-footer__left">
+          <div class="card-eyebrow" style="margin-bottom:0;">1-ON-1 EXECUTIVE REVIEW · 免费体检复核 / 获取企业定制版</div>
+          <h3 class="ritual-footer__title">想用贵司近 30 天脱敏老客流水，跑出一份专属单店 3 周增收账？</h3>
+          <p class="ritual-footer__boundary">
+            <strong>清晰边界声明：</strong>本页面使用行业标准仿真模型，用于呈现经营诊断思路与轻量 CRM 平替交互。如需预约超哥 1 对 1 免费体检复核（共同判断贵司首战增收切口与 4 大天然触点补采方向），可添加下方官方微信；免费复核不含多源脏表清洗源码、企业专属完整规则库与驻场实施。
+          </p>
+          <div class="wechat-dock">
+            <div class="wechat-id-pill">
+              <span>官方唯一微信号：</span>
+              <code>acg0401</code>
+              <span style="font-size:12px; color:var(--ink-3);">（备注：体检复核）</span>
+            </div>
+            <button type="button" class="btn btn--accent" id="btn-copy-wechat">一键复制微信号 acg0401</button>
+            <button type="button" class="btn" id="btn-open-brief-footer">生成 1 页决策简报</button>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <img src="../../assets/wechat_qr.png" alt="超哥官方微信二维码 acg0401">
+          <div class="qr-card__cap">微信扫码预约复核<br>备注「体检复核」</div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ================= 1-Page Executive Decision Brief Modal ================= -->
+  <div class="modal-backdrop" id="brief-modal" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="brand-seal" aria-hidden="true">
+            <span class="brand-seal__ink"></span>
+            <span class="brand-seal__terra"></span>
+          </div>
+          <div>
+            <div id="brief-modal-title" style="font-family:var(--ff-serif-cn); font-size:18px; font-weight:700; color:var(--ink-0);">1 页老客换新增收决策简报</div>
+            <div id="brief-modal-date" style="font-family:var(--ff-mono); font-size:11.5px; color:var(--ink-3);">本地离线实时生成</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn--sm" id="btn-close-brief">关闭 ×</button>
+      </div>
+
+      <div class="modal-body" id="brief-modal-body"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" id="btn-copy-brief-text">一键复制纯文本简报</button>
+        <button type="button" class="btn btn--ink" id="btn-print-brief">打印 / 导出 1 页 A4 PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Toast Notification ================= -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+         1. SAFE MATH & FORMATTING HELPERS (Zero NaN / Zero Division Guard)
+         ========================================================================= */
+      function safePct(num, den) {
+        if (!den || den <= 0 || !isFinite(num) || !isFinite(den)) return 0;
+        return (num / den) * 100;
+      }
+
+      function safeRatio(num, den) {
+        if (!den || den <= 0 || !isFinite(num) || !isFinite(den)) return 0;
+        return num / den;
+      }
+
+      function fmtRMB(val) {
+        const n = Math.round(Number(val) || 0);
+        const sign = n < 0 ? '-' : '';
+        return sign + '¥' + Math.abs(n).toLocaleString('zh-CN');
+      }
+
+      function fmtSignedRMB(val) {
+        const n = Math.round(Number(val) || 0);
+        if (n > 0) return '+¥' + n.toLocaleString('zh-CN');
+        if (n < 0) return '-¥' + Math.abs(n).toLocaleString('zh-CN');
+        return '¥0';
+      }
+
+      function fmtInt(val) {
+        return Math.round(Number(val) || 0).toLocaleString('zh-CN');
+      }
+
+      function escHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* =========================================================================
+         2. DETERMINISTIC 5,000-CUSTOMER MICRO-POOL GENERATOR
+         ========================================================================= */
+      function buildPool(skinKey) {
+        const rows = [];
+        let uid = 1;
+
+        function pushBucket(count, minSpend, maxSpend, freq, hasAssocCat, noNewRecord, trueNeed, signalFn) {
+          for (let i = 0; i < count; i++) {
+            const frac = count > 1 ? i / (count - 1) : 0.5;
+            const spend = Math.round(minSpend + (maxSpend - minSpend) * frac);
+            const signalType = typeof signalFn === 'function' ? signalFn(i, count) : signalFn;
+            rows.push({
+              id: uid++,
+              spend: spend,
+              freq: freq,
+              hasAssocCat: hasAssocCat,
+              noNewRecord: noNewRecord,
+              trueNeed: trueNeed,
+              signalType: signalType
+            });
+          }
+        }
+
+        function b12Signal(i) {
+          const m = i % 100;
+          if (m < 2) return 'forward';
+          if (m < 8) return 'reverse';
+          if (m < 20) return 'neutral';
+          return 'none';
+        }
+
+        if (skinKey === 'appliance') {
+          // Inside default pool (spend>=8000, assoc=1, noNew=1, freq>=2) => 641 total, 18 trueNeed (2.8%), 14 forward (7 hit => 50.0%, 17.8x)
+          pushBucket(7,   8500, 22000, 3, 1, 1, 1, 'forward');
+          pushBucket(7,   8500, 19000, 3, 1, 1, 0, 'forward');
+          pushBucket(39,  8200, 24000, 3, 1, 1, 0, 'reverse');
+          pushBucket(2,   8500, 16000, 2, 1, 1, 1, 'neutral');
+          pushBucket(66,  8100, 21000, 2, 1, 1, 0, 'neutral');
+          pushBucket(9,   8200, 18000, 2, 1, 1, 1, 'none');
+          pushBucket(511, 8000, 25000, 2, 1, 1, 0, 'none');
+
+          // Outside default pool: remaining 462 trueNeed (total 480)
+          pushBucket(242, 2200,  7800, 2, 1, 1, 1, (i) => (i < 97 ? 'forward' : 'none'));
+          pushBucket(110, 8500, 18000, 2, 0, 1, 1, (i) => (i < 33 ? 'forward' : 'none'));
+          pushBucket(50,  9000, 20000, 3, 1, 0, 1, (i) => (i < 15 ? 'forward' : 'none'));
+          pushBucket(60,  8200, 16000, 1, 1, 1, 1, (i) => (i < 15 ? 'forward' : 'none'));
+
+          // Outside default pool: remaining 3,897 non-need
+          pushBucket(1400, 1500,  7900, 2, 1, 1, 0, b12Signal);
+          pushBucket(900,  8000, 19000, 2, 0, 1, 0, b12Signal);
+          pushBucket(700,  8000, 19000, 2, 1, 0, 0, b12Signal);
+          pushBucket(897,  8000, 19000, 1, 1, 1, 0, b12Signal);
+        } else {
+          // Clinic skin (default spend>=3000, assoc=1, noNew=1, freq>=2) => 625 total, 18 trueNeed (2.9%), 16 forward (8 hit => 50.0%, 17.4x)
+          pushBucket(8,   3300, 14000, 3, 1, 1, 1, 'forward');
+          pushBucket(8,   3200, 12000, 3, 1, 1, 0, 'forward');
+          pushBucket(41,  3100, 14500, 3, 1, 1, 0, 'reverse');
+          pushBucket(2,   3200, 10000, 2, 1, 1, 1, 'neutral');
+          pushBucket(61,  3050, 13000, 2, 1, 1, 0, 'neutral');
+          pushBucket(8,   3100, 11000, 2, 1, 1, 1, 'none');
+          pushBucket(497, 3000, 15000, 2, 1, 1, 0, 'none');
+
+          // Outside default pool: remaining 502 trueNeed (total 520)
+          pushBucket(252,  800,  2900, 2, 1, 1, 1, (i) => (i < 101 ? 'forward' : 'none'));
+          pushBucket(120, 3200, 12000, 2, 0, 1, 1, (i) => (i < 36 ? 'forward' : 'none'));
+          pushBucket(60,  3400, 13000, 3, 1, 0, 1, (i) => (i < 18 ? 'forward' : 'none'));
+          pushBucket(70,  3100, 10000, 1, 1, 1, 1, (i) => (i < 18 ? 'forward' : 'none'));
+
+          // Outside default pool: remaining 3,873 non-need
+          pushBucket(1400,  600,  2950, 2, 1, 1, 0, b12Signal);
+          pushBucket(900,  3000, 13000, 2, 0, 1, 0, b12Signal);
+          pushBucket(700,  3000, 13000, 2, 1, 0, 0, b12Signal);
+          pushBucket(873,  3000, 13000, 1, 1, 1, 0, b12Signal);
+        }
+        return rows;
+      }
+
+      /* =========================================================================
+         3. INDUSTRY SKINS CONFIGURATION (Appliance Chain vs Clinic Chain)
+         ========================================================================= */
+      const SKINS = {
+        appliance: {
+          key: 'appliance',
+          label: '区域家电连锁 · 老客以旧换新',
+          briefTitle: '区域家电连锁 · 老客换新增收 1 页决策简报',
+          heroDesc: '扎根本地十余年积攒数万老客档案，却散落在收银单、送装单与导购微信里；新客投流越来越贵、补贴审核趋严，老板靠“历史买过大家电、累计满 8,000 元”拉表盲发短信，结果 81% 毫无反馈，反而给刚装完查保修的老客推换新广告惹来差评。用轻量数据台账叠加线下天然触点，低门槛平替传统重型 CRM。',
+          staffRole: '导购',
+          storeName: '家电门店 A',
+          voucherPrefix: 'HX',
+          advisorName: '王顾问（家电门店 A）',
+          touchpoints: [
+            { num: '触点 01', text: '门店体验区扫码查旧机折抵' },
+            { num: '触点 02', text: '历史送装与售后维修工单' },
+            { num: '触点 03', text: '企业微信 1v1 日常咨询' },
+            { num: '触点 04', text: '老小区免费上门空调清洗检测' }
+          ],
+          rules: {
+            r1Min: 2000, r1Max: 20000, r1Step: 500, r1Default: 8000,
+            r2Title: 'R2｜历史买过 彩电 / 厨卫 / 小家电 关联品类',
+            r2Meta: '老板常默认“买过其他大家电的老客更容易换空调/冰洗”',
+            r3Title: 'R3｜系统近 3 年无空调 / 冰洗换新购买记录',
+            r3Meta: '行业暗坑：约 65% 老客在外店/电商或未绑手机号购机，系统仍显示“未买过”',
+            r4Title: 'R4｜历史消费频次 ≥ 2 次（复购熟客）',
+            r4Meta: '过滤单次路过客，聚焦高粘性本地老客'
+          },
+          mirror: [
+            {
+              title: '老客甲 · 城区金卡会员',
+              spend: '¥14,820',
+              freq: '3 次',
+              cats: '彩电、烟灶、小家电',
+              rec: '近 3 年无空调记录',
+              type: 'ok',
+              verdict: '真换新窗口（30 天内高意向）',
+              secret: '天然触点揭晓：2018 年购入的 3P 柜机已超 7 年，近 14 天在小程序查过「空调以旧换新补贴额度」，上周致电预约免费清洗检测。应立即进入导购 3 步精跟！'
+            },
+            {
+              title: '老客乙 · 城区金卡会员',
+              spend: '¥15,110（反而更高）',
+              freq: '3 次',
+              cats: '彩电、烟灶、小家电',
+              rec: '近 3 年无空调记录',
+              type: 'danger',
+              verdict: '反向雷区（刚买完，禁推！）',
+              secret: '天然触点揭晓：上月刚在其他卖场/电商买了新款变频空调，近 14 天在企微问过「旧机拆机收费标准」「保修卡怎么登记」。推换新促销必惹反感拉黑！'
+            }
+          ],
+          gates: [
+            { cls: 'gate-card--danger', step: 'GATE 01 · 最高优先级', title: '雷区熔断拦截', desc: '刚在外店购机、近 90 天有售后/收费争议或非自用代买老客。', action: '动作：物理锁死发码按钮，严禁推促销' },
+            { cls: 'gate-card--ok', step: 'GATE 02 · 当日核心增量', title: '红标正向高意向', desc: '老机超 6–8 年且近 14 天有扫码查补贴、预约清洗或报修异响信号。', action: '动作：推送第三幕导购 3 步人工精跟' },
+            { cls: 'gate-card--accent', step: 'GATE 03 · 短棍 90 天收割', title: '优惠敏感型老客', desc: '明确比价、关注以旧换新折抵幅度与叠加立减门槛。', action: '动作：给旧机折抵 + 专属换新核销券' },
+            { cls: 'gate-card--ink', step: 'GATE 04 · 长棍 12 月资产', title: '非敏感高价值老客', desc: '看重省心与专业服务，反感硬折扣轰炸的改善型家庭。', action: '动作：邀约免费上门空调清洗/电路体检' }
+          ],
+          roi: {
+            nMin: 30, nMax: 500, nStep: 10, nDefault: 120,
+            rMin: 3.0, rMax: 45.0, rStep: 0.5, rDefault: 18.0,
+            mMin: 500, mMax: 5000, mStep: 50, mDefault: 1650,
+            aMin: 0, aMax: 30, aStep: 1, aDefault: 12,
+            blindRate: 2.8,
+            touchCostPerUser: 18,
+            reviewCostPerUser: 2,
+            staffCount: 6,
+            initSetupCost: 6000,
+            presets: {
+              blind: { n: 120, r: 3.0,  m: 1650, a: 12 },
+              pilot: { n: 120, r: 18.0, m: 1650, a: 12 },
+              scale: { n: 260, r: 24.0, m: 2100, a: 15 }
+            },
+            rhythm: [
+              { tag: 'SHORT STICK · 短棍 3 周–90 天快收割', title: '面向优惠敏感老客：旧机折抵 + 专属换新核销券', desc: '不搞全场无差别打折，只给有换新窗口的老客发唯一核销码，锁死门店到店归因与毛利底线。' },
+              { tag: 'LONG STICK · 长棍 12 个月复利资产', title: '面向高价值家庭：免费上门空调清洗与电路安全体检', desc: '把发券换成给理由，工程师上门清洗顺手记录老机使用年限，自然点亮下一波套系换新触点。' }
+            ]
+          },
+          customers: [
+            {
+              id: 'C-A01', name: '张*明先生', tier: '红标·短棍换新', rhythm: '短棍·90天收割',
+              spend: 16800, dormant: 412, category: '3P 立式柜机空调', estMargin: 2200,
+              signalType: 'forward', blocked: false,
+              evidence: '2018 年 6 月购入的 3P 柜机已使用满 8 年 · 3 天前在门店小程序扫码查询「空调以旧换新旧机折抵额度」。',
+              scripts: {
+                care: '张哥您好，我是家电门店 A老客户专员小王。系统提醒您家 2018 年装的那台 3P 柜机已经服役 8 年啦，前两天看您在小程序查过换新折抵政策。这周咱们给老客户留了 5 个免费上门检测和旧机估价名额，不换也可以顺手免费清洗滤网，您看周末上午方便师傅顺路过去看一眼吗？',
+                short: '张哥您好，家电门店 A小王给您留了个实惠消息：您家用了 8 年的 3P 柜机正好赶上本月老客以旧换新专属加补，旧机折抵+一级能效换新券直接省一笔。我已经帮您预留了专属核销码，这周六来门店核销还能优先排次日拆旧装新，您看我把机型清单发您先挑挑？',
+                long: '张哥您好，家电门店 A这边本周正好在您小区做老客户夏季前空调免费清洗与电路安全体检。查到您家那台 3P 柜机用了 8 年，免费帮您测一下制冷效率和耗电情况，出一份实测体检单，您放心绝不硬推销，看哪天家里有人我帮您登记？'
+              }
+            },
+            {
+              id: 'C-A02', name: '陈*芳女士', tier: '红标·长棍套系', rhythm: '长棍·服务关系',
+              spend: 28500, dormant: 268, category: '全屋厨电与洗护老客', estMargin: 3800,
+              signalType: 'forward', blocked: false,
+              evidence: '昨日在企业微信咨询「中央空调与洗烘套装预留尺寸」 · 已初步浏览门店免费上门量房预约卡片。',
+              scripts: {
+                care: '陈姐您好，我是家电门店 A小王。昨天看到您在企微问中央空调和洗烘套装的预留尺寸，怕文字说不清楚耽误您家装修进度，我已经把两套热销静音机型的真实安装尺寸图整理好了。咱门店安排资深工程师免费上门帮您量尺核水电，您看明天下午方便约个 20 分钟吗？',
+                short: '陈姐您好，家电门店 A小王。针对您昨天咨询的中央空调+洗烘套装，老客户连带套购本月有专属隐藏折抵和延保礼遇，比单买能省出好几千。我先帮您锁定老客套购核销资格，预约到店看真机对比时直接抵扣，您看这周哪天方便过来喝杯茶？',
+                long: '陈姐您好，咱们老客户改善换新最怕装完尺寸不对或者风口位置尴尬。我这边帮您申请了一位 10 年经验的安装工程师免费上门做一版《全屋家电水电与风口预留建议图》，不收取任何费用，先帮您把装修坑避开，您看约这周四还是周五合适？'
+              }
+            },
+            {
+              id: 'C-A03', name: '刘*国先生', tier: '次优·短棍换新', rhythm: '短棍·90天收割',
+              spend: 11200, dormant: 520, category: '双开门风冷冰箱', estMargin: 1650,
+              signalType: 'forward', blocked: false,
+              evidence: '2019 年购入的双开门冰箱上周致电售后报修压缩机异响 · 维修工单备注「过保修期，维修费超 600 元」。',
+              scripts: {
+                care: '刘哥您好，家电门店 A小王跟进一下您家冰箱的情况：看售后单上周师傅反馈压缩机异响、过保维修要花六百多。说句实在话，修一次不如算算老客以旧换新账，旧冰箱不管好坏都能顶折抵款。我帮您把维修和换新两笔账都列清楚了，发您对比参考下？',
+                short: '刘哥您好，您家那台 2019 年的双开门冰箱过保维修确实不太划算。针对咱店报修老客，这周可以走「故障旧机高价折抵」通道，换一级能效零嵌冰箱还送上门拉旧机免搬运费。核销名额到周日截止，我先把测算价发您看看合不合算？',
+                long: '刘哥您好，刚看到您家冰箱报修记录，特意来问候一声现在制冷还稳吗？如果您暂时不想换机，我让售后师傅给您整理一份日常降噪和防结霜注意事项；如果想看看新款省电型号，来店里凭老客核销码可以先领一份保鲜收纳盒，随时欢迎来逛。'
+              }
+            },
+            {
+              id: 'C-A04', name: '周*兰女士', tier: '长棍·清洗关怀', rhythm: '长棍·服务关系',
+              spend: 9600, dormant: 335, category: '2 台卧室挂机空调', estMargin: 1400,
+              signalType: 'forward', blocked: false,
+              evidence: '2020 年购入 2 台卧室挂机已满 6 年 · 所属小区本周开展门店「老客免费上门深度清洗专场」。',
+              scripts: {
+                care: '周姐您好，我是家电门店 A小王。咱们店这周正好在您住的小区做老客户回馈，查到您 2020 年装的两台卧室挂机刚好满 6 年啦，趁换季前免费帮您上门洗一次内机蒸发器、测测出风口洁净度，家里有老人小孩吹着也放心。您看周三还是周五上午方便？',
+                short: '周姐您好，您小区本周老客专场除了免费上门洗空调，还有老客专属的以旧换新直降券——如果卧室挂机觉得风感偏硬、声音偏大，换静音无风感新款凭老客核销码立减且旧机直接折现。我先帮您把清洗和换新券都留着，到时看需求自由选！',
+                long: '周姐您好，咱们老客户不靠发广告刷存在感，这周实打实给您送一次免费上门空调高温蒸汽清洗（平时单次收费一百多），顺便帮您免费检查一下外机支架老化情况，给您留个安全体检记录，您直接回个时间我帮您排师傅就行。'
+              }
+            },
+            {
+              id: 'C-A05', name: '吴*强先生', tier: '短棍·补贴激活', rhythm: '短棍·90天收割',
+              spend: 13400, dormant: 195, category: '滚筒洗衣机意向', estMargin: 1500,
+              signalType: 'forward', blocked: false,
+              evidence: '近 7 天在门店小程序收藏「一级能效超薄滚筒洗衣机」2 次 · 停留查看老客折抵详情页 140 秒。',
+              scripts: {
+                care: '吴哥您好，家电门店 A小王。看到您在小程序收藏了那款超薄滚筒洗衣机，这款脱水静音和除菌口碑特别稳，就是安装时对阳台台面深度有点讲究。我把真机实拍和尺寸注意事项整理好发您，您看家里阳台深度大概是多少，我帮您把把关？',
+                short: '吴哥您好，您收藏的那款一级能效超薄滚筒这周正好进了咱们老客直补名单，叠加旧洗衣机回收折抵比平时便宜一截，而且当天拆旧装新一次搞定。我帮您申请了一张专属核销券码，这周来门店核销有效，要不要先帮您锁一台现货？',
+                long: '吴哥您好，看到您最近在挑超薄滚筒，门店样机区刚好把您关注的那款和同价位竞品并排摆在一起通水通电了。有空顺路过来听听脱水噪音、摸摸内筒做工，再决定买不买，老客户到店我还送您一瓶专用机槽清洁剂。'
+              }
+            },
+            {
+              id: 'C-A06', name: '李*华先生', tier: '避雷·禁推拦截', rhythm: '风控暂停',
+              spend: 15110, dormant: 18, category: '刚装机争议客', estMargin: 0,
+              signalType: 'reverse', blocked: true,
+              evidence: '12 天前在企微询问过「安装支架收费标准争议」且查询保修登记 · 判定为刚在外部渠道购机并存在服务敏感点。',
+              scripts: {
+                care: '【风控已自动锁定】该客户处于反向售后/收费争议敏感期，严禁发送任何促销、换新或发券话术。请转交店长仅做纯服务安抚回访。',
+                short: '【风控已自动锁定】严禁发送促销优惠话术。',
+                long: '【风控已自动锁定】严禁发送营销邀约，仅限店长人工安抚。'
+              }
+            }
+          ]
+        },
+
+        clinic: {
+          key: 'clinic',
+          label: '医美 / 口腔 / 头疗连锁 · 老客返店复购',
+          briefTitle: '医美口腔头疗连锁 · 老客复购增收 1 页决策简报',
+          heroDesc: '平台团购与达人投流成本节节攀升，大量 59–199 元体验客核销完一次就沉睡失联；门店习惯把“消费满 3,000 元、60 天未到店”的老客一刀切群发“全场 5 折周年庆”，不仅打穿正价体系，还把刚做完项目或曾给过预约差评的客户直接推向拉黑。用轻量客户台账叠加到店检测与复诊周期触点，稳住正价拉动复购。',
+          staffRole: '顾问',
+          storeName: '服务门店 B',
+          voucherPrefix: 'TL',
+          advisorName: '陈顾问（服务门店 B）',
+          touchpoints: [
+            { num: '触点 01', text: '到店仪器检测建档与复检对比' },
+            { num: '触点 02', text: '疗程卡余次与周期到期提醒' },
+            { num: '触点 03', text: '顾问企微 1v1 专业回访' },
+            { num: '触点 04', text: '小程序预约与养护攻略浏览' }
+          ],
+          rules: {
+            r1Min: 1000, r1Max: 15000, r1Step: 500, r1Default: 3000,
+            r2Title: 'R2｜历史做过 基础护理 / 团购体验券 / 洁牙洗护 入门项目',
+            r2Meta: '老板常以为“买过基础体验的客户都适合直接推高客单年卡”',
+            r3Title: 'R3｜系统近 90 天无高客单疗程卡续费记录',
+            r3Meta: '行业暗坑：约 60% 客户已在竞品办卡或处于术后敏感恢复期，系统仅显示“近期未消费”',
+            r4Title: 'R4｜历史到店频次 ≥ 2 次（熟客档案）',
+            r4Meta: '过滤一次性羊毛客，筛选有基础信任的到店会员'
+          },
+          mirror: [
+            {
+              title: '老客甲 · 城区黑卡会员',
+              spend: '¥6,420',
+              freq: '4 次',
+              cats: '头皮养护 / 基础光电',
+              rec: '近 90 天无续卡记录',
+              type: 'ok',
+              verdict: '真复购窗口（21 天内高意向升卡）',
+              secret: '天然触点揭晓：距上次深层养护已满 34 天（正值黄金复诊周期），卡内仅剩 1 次，3 天前在企微点赞「换季防脱/提亮实拍对比」并询问周末空档。应立即 3 步邀约返店！'
+            },
+            {
+              title: '老客乙 · 城区黑卡会员',
+              spend: '¥6,580（反而更高）',
+              freq: '4 次',
+              cats: '头皮养护 / 基础光电',
+              rec: '近 90 天无续卡记录',
+              type: 'danger',
+              verdict: '反向雷区（客诉敏感期，禁推！）',
+              secret: '天然触点揭晓：上周在客服群查「余额能不能退」「上次等待时间太长」，且刚在院外同行做完项目处于敏感恢复期。推升卡促销必引发客诉退费！'
+            }
+          ],
+          gates: [
+            { cls: 'gate-card--danger', step: 'GATE 01 · 最高优先级', title: '雷区熔断拦截', desc: '近期预约排队差评、咨询过退卡退费或刚做完项目处于敏感恢复期。', action: '动作：物理锁死发码按钮，转店长纯安抚' },
+            { cls: 'gate-card--ok', step: 'GATE 02 · 当日核心增量', title: '红标黄金复诊窗', desc: '卡余仅剩 1–2 次、满 30–50 天养护周期或浏览过项目对比攻略。', action: '动作：推送第三幕顾问 3 步一对一邀约' },
+            { cls: 'gate-card--accent', step: 'GATE 03 · 短棍 90 天收割', title: '优惠敏感/团购转正', desc: '团购好评首单客或关注余次折抵升年卡的老会员。', action: '动作：发老客专属余次换升折抵核销码' },
+            { cls: 'gate-card--ink', step: 'GATE 04 · 长棍 12 月资产', title: '高客单品质型会员', desc: '反感打折推销，看重仪器前后对比报告与专属专业建档。', action: '动作：邀约 15 分钟免费仪器年度复检建档' }
+          ],
+          roi: {
+            nMin: 40, nMax: 600, nStep: 10, nDefault: 180,
+            rMin: 3.0, rMax: 45.0, rStep: 0.5, rDefault: 22.0,
+            mMin: 300, mMax: 4000, mStep: 20, mDefault: 980,
+            aMin: 0, aMax: 30, aStep: 1, aDefault: 15,
+            blindRate: 2.9,
+            touchCostPerUser: 24,
+            reviewCostPerUser: 2,
+            staffCount: 5,
+            initSetupCost: 5000,
+            presets: {
+              blind: { n: 180, r: 3.0,  m: 980,  a: 15 },
+              pilot: { n: 180, r: 22.0, m: 980,  a: 15 },
+              scale: { n: 320, r: 28.0, m: 1350, a: 15 }
+            },
+            rhythm: [
+              { tag: 'SHORT STICK · 短棍 3 周–90 天快收割', title: '面向优惠敏感老客：次卡余次换升年卡 + 复诊礼遇券', desc: '绝不群发 5 折打穿正价体系，仅对进入复诊窗口的老客发放专属核销码，锁死门店业绩归因。' },
+              { tag: 'LONG STICK · 长棍 12 个月复利资产', title: '面向高净值老客：15 分钟免费头皮 / 肤质 / 口腔年度复检建档', desc: '用专业检测前后对比数据替代生硬推销，让客户自己看见改善效果并自然续约年度维养方案。' }
+            ]
+          },
+          customers: [
+            {
+              id: 'C-B01', name: '林*欣女士', tier: '红标·短棍升卡', rhythm: '短棍·90天收割',
+              spend: 8600, dormant: 34, category: '头皮深层毛囊养护', estMargin: 1480,
+              signalType: 'forward', blocked: false,
+              evidence: '距上次头皮深层护理满 34 天黄金复诊窗 · 卡内仅剩最后 1 次 · 昨日在企微浏览「换季防脱实拍对比」。',
+              scripts: {
+                care: '林姐您好，我是服务门店 B的专属顾问小陈。系统提醒距离您上次深层毛囊养护刚好 34 天啦，换季头皮容易出油敏感，刚好卡里还剩 1 次。这周末上午帮您预留了老搭档技师和免费毛囊高清对比复测，顺便看看这段时间的改善变化，您看周六 10 点半方便吗？',
+                short: '林姐您好，您头皮养护卡刚好剩最后 1 次啦，这周老会员「余次直抵升级季度/年度维养卡」有专属礼遇，还额外赠送一次肩颈舒缓。我已经把专属核销码帮您留好了，周末来做最后一次护理时顺便核销最省心，帮您约周六还是周日？',
+                long: '林姐您好，换季这阵子特意给您留了一份 15 分钟的免费高清毛囊复检名额，把您 3 个月前建档图和现在的毛囊密度并排对比一下，出一版专属《换季居家洗护建议》，绝不硬推项目，您看这周哪天顺路过来坐坐？'
+              }
+            },
+            {
+              id: 'C-B02', name: '苏*琪女士', tier: '红标·长棍建档', rhythm: '长棍·服务关系',
+              spend: 14200, dormant: 52, category: '轻医美年度维养', estMargin: 2100,
+              signalType: 'forward', blocked: false,
+              evidence: '轻医美维养满 52 天周期 · 上次离店档案备注「对眼周细纹紧致与无创维养很感兴趣」。',
+              scripts: {
+                care: '苏姐您好，顾问小陈来跟进您的维养节奏啦：距上次光电维养刚好满 50 天，正是巩固胶原状态的好节点。记得上次您提过想看看眼周无创紧致的真实案例，我挑了两位和您肤质接近的 60 天对比图，约您这周来免费拍一次肤质检测顺便聊聊方案？',
+                short: '苏姐您好，针对您上次关注的眼周紧致联合维养，本月老客尊享礼遇可以叠加老带新或复诊专属核销券，单次折算比平时友好很多，而且全程安排院长面诊把关。名额留到本周末，我先把专属核销资格发您备着？',
+                long: '苏姐您好，咱们老会员每隔两个月拍一次标准光照肤质追踪图特别有参考价值。我帮您把周四下午的独立检测室留出来了，15 分钟免费复检建档，看看上次维养后的色沉与弹性指标变化，再决定下季度怎么安排最科学。'
+              }
+            },
+            {
+              id: 'C-B03', name: '赵*杰先生', tier: '次优·口腔复查', rhythm: '长棍·服务关系',
+              spend: 5900, dormant: 176, category: '舒适洁牙与牙周维护', estMargin: 960,
+              signalType: 'forward', blocked: false,
+              evidence: '距上次舒适洁牙与牙周检查刚好满半年（176 天） · 企微档案备注「右侧智齿需半年后复查拍片」。',
+              scripts: {
+                care: '赵先生您好，服务门店 B小陈提醒您：距您上次洁牙刚好满半年啦，档案里还记着医生叮嘱您右侧智齿满半年要拍个片复查一下防挤压邻牙。这周老客洁牙通道不排队，顺便把复查拍片一起安排了，您看周五下班后还是周六上午方便？',
+                short: '赵先生您好，半年口腔定期维护时间到啦！老客本月凭专属核销码返店做舒适喷砂洁牙，免基础口腔检查与全景片复查费，半小时搞定不耽误事。我先帮您把核销码锁上，您回复个时段我直接帮您约原主治医生？',
+                long: '赵先生您好，很多客户牙周维护一忙就拖过一年，结果小牙结石拖成敏感出血。本周老客专属免费口腔内窥镜快查开放了，10 分钟帮您复核一下上次关注的智齿和牙龈状态，先查清楚再定护理计划，您看哪天顺路？'
+              }
+            },
+            {
+              id: 'C-B04', name: '许*雯女士', tier: '短棍·团购转正', rhythm: '短棍·90天收割',
+              spend: 1280, dormant: 26, category: '团购体验首单好评客', estMargin: 780,
+              signalType: 'forward', blocked: false,
+              evidence: '上月团购首次体验给出 5 星图文好评 · 离店前领取的「老客免费复检与二次礼遇券」将在 5 天后到期。',
+              scripts: {
+                care: '许小姐您好，非常感谢您上个月给咱们门店写的 5 星好评！小陈特意提醒您，离店时领的那张二次返店礼遇和免费仪器复测券还有 5 天到期啦，千万别浪费。这周工作日晚上不挤，我帮您把上次您夸手法好的技师留出来？',
+                short: '许小姐您好，感谢上次 5 星认可！您手里的老客二次礼遇券 5 天后就过期了，凭专属核销码返店不仅能把礼遇用掉，首单转季卡还享受门店隐藏老客直抵，比单次团购划算且不用抢券。帮您约这周三还是周四晚？',
+                long: '许小姐您好，上次体验完您说肩颈和头皮轻松不少，一般 25–30 天正好是巩固节奏。趁着您手里的免费复检券还在有效期，欢迎这周抽空来免费测测状态、喝杯花茶放松一下，完全不推销，看您哪天方便？'
+              }
+            },
+            {
+              id: 'C-B05', name: '黄*梅女士', tier: '长棍·家庭连带', rhythm: '长棍·服务关系',
+              spend: 11500, dormant: 68, category: '高粘性年卡会员', estMargin: 1250,
+              signalType: 'forward', blocked: false,
+              evidence: '高粘性老客生日月临近（下周） · 上次闲聊曾询问「想带母亲来做一次温和肩颈头疗」。',
+              scripts: {
+                care: '黄姐您好，提前祝您生日月开心！小陈一直记着您上次提过想带阿姨来做一次温和舒缓的肩颈头疗，咱们给黑卡老客准备了「生日月亲友同行免费体验礼遇」，带阿姨一起来做双人私密套间，喝点温润养生茶，您看下周哪天我给您留套间？',
+                short: '黄姐您好，生日月快乐！您的老客生日专属核销礼遇已经生效啦，包含 1 份亲友免费体验（正好可以带阿姨体验肩颈头疗）和一份专属续卡满减礼，本月内到店核销有效，我先帮您把周末双人套间锁上？',
+                long: '黄姐您好，生日月给您和家人备了一点心意：咱店专门为长辈设计了低刺激温热草本头疗，免费邀您生日月带母亲来体验一次，顺便帮您自己做一次年度肤质/头皮复建档，母女俩轻松享受一下午，您看约哪天最合适？'
+              }
+            },
+            {
+              id: 'C-B06', name: '王*婷女士', tier: '避雷·禁推拦截', rhythm: '风控暂停',
+              spend: 6580, dormant: 9, category: '预约排队差评客', estMargin: 0,
+              signalType: 'reverse', blocked: true,
+              evidence: '上周因周末预约排队等待超 40 分钟给出中差评 · 昨日在客服群咨询过「卡内余次能不能退费」。',
+              scripts: {
+                care: '【风控已自动锁定】该客户处于排队差评与退费问询高危敏感期，严禁发送任何促销、升卡或发券话术。请立即转店长人工致歉并优先安排免排队补偿。',
+                short: '【风控已自动锁定】严禁发送促销优惠话术。',
+                long: '【风控已自动锁定】严禁发送营销邀约，仅限店长人工安抚。'
+              }
+            }
+          ]
+        }
+      };
+
+      /* =========================================================================
+         4. APPLICATION STATE
+         ========================================================================= */
+      const POOLS = {
+        appliance: buildPool('appliance'),
+        clinic: buildPool('clinic')
+      };
+
+      const state = {
+        skin: 'appliance',
+        // Act 1
+        rules: { r1: true, r1Spend: 8000, r2: true, r3: true, r4: true },
+        bossBet: 20,
+        revealClicks: 0,
+        matrixView: 'radar', // 'radar' | 'blind'
+        mirrorFlipped: false,
+        // Act 2
+        preset: 'pilot',
+        sliders: { n: 120, r: 18.0, m: 1650, a: 12 },
+        // Act 3
+        wbSource: 'preset', // 'preset' | 'csv'
+        csvParsedRows: null,
+        csvSummary: null,
+        customers: [],
+        selectedId: null,
+        queueFilter: 'all',
+        voucherSeq: 801
+      };
+
+      /* =========================================================================
+         5. DETERMINISTIC ENGINES (ACT 1 POOL & ACT 2 ROI)
+         ========================================================================= */
+      function evalAct1Pool() {
+        const pool = POOLS[state.skin];
+        const r = state.rules;
+        const matched = [];
+        for (let i = 0; i < pool.length; i++) {
+          const u = pool[i];
+          if (r.r1 && u.spend < r.r1Spend) continue;
+          if (r.r2 && u.hasAssocCat !== 1) continue;
+          if (r.r3 && u.noNewRecord !== 1) continue;
+          if (r.r4 && u.freq < 2) continue;
+          matched.push(u);
+        }
+
+        const poolN = matched.length;
+        let tpN = 0, fwdN = 0, hitFwd = 0, revN = 0, neuN = 0, noSignalN = 0, noSignalTrue = 0;
+        for (let i = 0; i < matched.length; i++) {
+          const u = matched[i];
+          if (u.trueNeed === 1) tpN++;
+          if (u.signalType === 'forward') {
+            fwdN++;
+            if (u.trueNeed === 1) hitFwd++;
+          } else if (u.signalType === 'reverse') {
+            revN++;
+          } else if (u.signalType === 'neutral') {
+            neuN++;
+          } else {
+            noSignalN++;
+            if (u.trueNeed === 1) noSignalTrue++;
+          }
+        }
+
+        const hasSignalN = fwdN + revN + neuN;
+        const blindPrecision = safePct(tpN, poolN);
+        const noSignalPct = safePct(noSignalN, poolN);
+        const revRatio = safePct(revN, fwdN + revN);
+        const smartPrecision = safePct(hitFwd, fwdN);
+        const liftRatio = blindPrecision > 0 ? safeRatio(smartPrecision, blindPrecision) : 0;
+        const noiseCut = safePct(poolN - fwdN, poolN);
+
+        return {
+          totalUniverse: pool.length,
+          poolN, tpN, fwdN, hitFwd, revN, neuN, noSignalN, noSignalTrue, hasSignalN,
+          blindPrecision, noSignalPct, revRatio, smartPrecision, liftRatio, noiseCut
+        };
+      }
+
+      function calcROI(N, rPct, m, alphaPct, cfg) {
+        const r = rPct / 100;
+        const alpha = alphaPct / 100;
+        const r0 = cfg.blindRate / 100;
+
+        const expectedOrders = N * r;
+        const grossProfit = Math.round(expectedOrders * m);
+        const staffBonus = Math.round(grossProfit * alpha);
+        const touchCost = Math.round(N * cfg.touchCostPerUser);
+        const reviewCost = Math.round(N * cfg.reviewCostPerUser);
+        const netGain = grossProfit - staffBonus - touchCost - reviewCost;
+
+        const blindOrders = N * r0;
+        const blindGross = Math.round(blindOrders * m);
+        const blindBonus = Math.round(blindGross * alpha);
+        const blindNet = blindGross - blindBonus - touchCost;
+
+        const perStaffBonus = Math.round(staffBonus / Math.max(1, cfg.staffCount));
+        const dailyNet = netGain / 21;
+        const paybackDays = dailyNet > 0 ? Math.max(1, Math.ceil(cfg.initSetupCost / dailyNet)) : null;
+
+        const liftOverBlind = netGain - blindNet;
+        const annualizedNet = netGain > 0 ? Math.round(netGain * 10) : 0;
+
+        return {
+          expectedOrders, grossProfit, staffBonus, touchCost, reviewCost, netGain,
+          blindOrders, blindGross, blindNet, perStaffBonus, paybackDays, liftOverBlind, annualizedNet
+        };
+      }
+
+      /* =========================================================================
+         6. CUSTOM WARM-EDITORIAL SVG RENDERERS
+         ========================================================================= */
+      function renderCompareSVG(stats) {
+        const blindW = Math.max(8, Math.min(340, (stats.blindPrecision / 60) * 340));
+        const smartW = Math.max(8, Math.min(340, (stats.smartPrecision / 60) * 340));
+        const liftTxt = stats.liftRatio > 0 ? stats.liftRatio.toFixed(1) + ' 倍' : '—';
+
+        const svg = `
+          <svg viewBox="0 0 640 164" width="640" height="164" role="img" aria-label="盲打精准度与叠加天然触点精准度对比图">
+            <rect x="0" y="0" width="640" height="164" rx="12" fill="#faf8f4" stroke="#e6dfd3"/>
+
+            <!-- Row 1: Blind -->
+            <text x="18" y="34" fill="#57534e" font-size="13" font-weight="600">只看历史消费盲打（圈中 ${fmtInt(stats.poolN)} 人 · 命中 ${fmtInt(stats.tpN)} 人）</text>
+            <rect x="18" y="45" width="340" height="24" rx="6" fill="#efeae1"/>
+            <rect x="18" y="45" width="${blindW.toFixed(1)}" height="24" rx="6" fill="#a8a29e"/>
+            <text x="372" y="62" fill="#57534e" font-family="JetBrains Mono, SF Mono, monospace" font-size="16" font-weight="700">${stats.blindPrecision.toFixed(1)}%</text>
+            <text x="436" y="62" fill="#78716c" font-size="12">大量无效打扰与误伤</text>
+
+            <!-- Row 2: Natural Touchpoint Radar -->
+            <text x="18" y="102" fill="#1c1917" font-size="13" font-weight="700">叠加线下天然触点精筛（锁死 ${fmtInt(stats.fwdN)} 人 · 命中 ${fmtInt(stats.hitFwd)} 人）</text>
+            <rect x="18" y="113" width="340" height="28" rx="6" fill="#f5e6df"/>
+            <rect x="18" y="113" width="${smartW.toFixed(1)}" height="28" rx="6" fill="#c25934"/>
+            <text x="372" y="133" fill="#c25934" font-family="JetBrains Mono, SF Mono, monospace" font-size="20" font-weight="800">${stats.smartPrecision.toFixed(1)}%</text>
+
+            <!-- Lift Badge -->
+            <rect x="462" y="110" width="160" height="34" rx="17" fill="#2d6a4f"/>
+            <text x="542" y="132" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">精准度提升 ${liftTxt}</text>
+          </svg>
+        `;
+        document.getElementById('svg-compare-container').innerHTML = svg;
+      }
+
+      function renderIntentSVG(stats) {
+        const relTotal = stats.fwdN + stats.revN;
+        const barW = 604;
+        const fwdW = relTotal > 0 ? Math.max(18, (stats.fwdN / relTotal) * barW) : 0;
+        const revW = relTotal > 0 ? Math.max(0, barW - fwdW) : 0;
+
+        const svg = `
+          <svg viewBox="0 0 640 88" width="640" height="88" role="img" aria-label="近期相关行为正向与反向拆解条">
+            <text x="18" y="22" fill="#1c1917" font-size="12.5" font-weight="700">
+              在有记录的 ${fmtInt(stats.hasSignalN)} 人里，与本品类相关的 ${fmtInt(relTotal)} 人中竟有 ${stats.revRatio.toFixed(1)}% 是「反向雷区」（刚买完查售后/客诉）
+            </text>
+            <rect x="18" y="34" width="${barW}" height="24" rx="6" fill="#efeae1"/>
+            ${relTotal > 0 ? `
+              <rect x="18" y="34" width="${fwdW.toFixed(1)}" height="24" rx="6" fill="#2d6a4f"/>
+              <rect x="${(18 + fwdW).toFixed(1)}" y="34" width="${revW.toFixed(1)}" height="24" rx="6" fill="#b91c1c"/>
+            ` : ''}
+            <text x="18" y="76" fill="#2d6a4f" font-size="12" font-weight="700">■ 正向真需求触点：${fmtInt(stats.fwdN)} 人（${safePct(stats.fwdN, relTotal).toFixed(1)}%）</text>
+            <text x="622" y="76" text-anchor="end" fill="#b91c1c" font-size="12" font-weight="700">■ 反向售后/已买误伤区：${fmtInt(stats.revN)} 人（${stats.revRatio.toFixed(1)}%）</text>
+          </svg>
+        `;
+        document.getElementById('svg-intent-container').innerHTML = svg;
+      }
+
+      function renderMatrixSVG(stats) {
+        const cols = 32;
+        const maxCells = 672; // 32 x 21 clean editorial grid
+        const poolN = stats.poolN;
+        const scale = poolN > maxCells ? maxCells / poolN : 1;
+        const totalCells = poolN === 0 ? 0 : Math.min(maxCells, poolN);
+
+        let cHitFwd = Math.round(stats.hitFwd * scale);
+        let cOtherFwd = Math.round((stats.fwdN - stats.hitFwd) * scale);
+        let cRev = Math.round(stats.revN * scale);
+        let cNeu = Math.round(stats.neuN * scale);
+        if (stats.hitFwd > 0 && cHitFwd === 0) cHitFwd = 1;
+        if (stats.revN > 0 && cRev === 0) cRev = 1;
+        let used = cHitFwd + cOtherFwd + cRev + cNeu;
+        if (used > totalCells) {
+          cNeu = Math.max(0, cNeu - (used - totalCells));
+          used = cHitFwd + cOtherFwd + cRev + cNeu;
+        }
+        const cNone = Math.max(0, totalCells - used);
+
+        const rows = Math.max(4, Math.ceil(totalCells / cols));
+        const cell = 14;
+        const gap = 4;
+        const padX = 16;
+        const padY = 14;
+        const svgW = padX * 2 + cols * (cell + gap) - gap;
+        const svgH = padY * 2 + rows * (cell + gap) - gap;
+
+        let rects = '';
+        for (let idx = 0; idx < totalCells; idx++) {
+          const r = Math.floor(idx / cols);
+          const c = idx % cols;
+          const x = padX + c * (cell + gap);
+          const y = padY + r * (cell + gap);
+          let fill = '#dfd7ca';
+          if (state.matrixView === 'radar') {
+            if (idx < cHitFwd) fill = '#2d6a4f';
+            else if (idx < cHitFwd + cOtherFwd) fill = '#74a88e';
+            else if (idx < cHitFwd + cOtherFwd + cRev) fill = '#b91c1c';
+            else if (idx < cHitFwd + cOtherFwd + cRev + cNeu) fill = '#c2a88c';
+            else fill = '#e5dfd5';
+          } else {
+            fill = '#cfc6b8';
+          }
+          rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}"/>`;
+        }
+
+        if (totalCells === 0) {
+          rects = `<text x="${svgW / 2}" y="${svgH / 2 + 5}" text-anchor="middle" fill="#78716c" font-size="14">当前条件严苛，圈中人数为 0，请适当放宽消费门槛或减少勾选规则。</text>`;
+        }
+
+        const svg = `
+          <svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" role="img" aria-label="盲打圈选老客意图透视点阵图">
+            <rect x="0" y="0" width="${svgW}" height="${svgH}" rx="12" fill="#faf8f4" stroke="#e6dfd3"/>
+            ${rects}
+          </svg>
+        `;
+        document.getElementById('svg-matrix-container').innerHTML = svg;
+
+        const scaleTxt = poolN > maxCells
+          ? `当前圈中 ${fmtInt(poolN)} 人（点阵按等比例浓缩为 ${totalCells} 格呈现）`
+          : `盲打圈选池透视点阵（共 ${fmtInt(poolN)} 格 · 每格 = 1 位圈中老客）`;
+        document.getElementById('matrix-title').textContent = scaleTxt;
+
+        document.getElementById('matrix-legend').innerHTML = state.matrixView === 'radar'
+          ? `
+            <span class="legend-item"><span class="legend-swatch" style="background:#2d6a4f;"></span>正向真需求命中：<strong>${fmtInt(stats.hitFwd)}</strong> 人</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#74a88e;"></span>正向筹备期：<strong>${fmtInt(stats.fwdN - stats.hitFwd)}</strong> 人</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#b91c1c;"></span>反向雷区（刚买/售后）：<strong>${fmtInt(stats.revN)}</strong> 人</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#c2a88c;"></span>无关小件：<strong>${fmtInt(stats.neuN)}</strong> 人</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#e5dfd5; border:1px solid #d8cfc0;"></span>无近期信号黑箱：<strong>${fmtInt(stats.noSignalN)}</strong> 人（${stats.noSignalPct.toFixed(1)}%）</span>
+          `
+          : `<span class="legend-item"><span class="legend-swatch" style="background:#cfc6b8;"></span>传统盲打视角：只看历史消费金额时，这 <strong>${fmtInt(poolN)}</strong> 位老客外表一模一样，根本分不清谁要买、谁刚买完！</span>`;
+      }
+
+      function renderWaterfallSVG(roi) {
+        const W = 680, H = 290;
+        const padT = 38, padB = 56, padL = 54, padR = 24;
+        const chartH = H - padT - padB;
+
+        const vals = [
+          0,
+          roi.grossProfit,
+          roi.grossProfit - roi.staffBonus,
+          roi.grossProfit - roi.staffBonus - roi.touchCost,
+          roi.netGain,
+          roi.blindNet
+        ];
+        const maxV = Math.max(1000, ...vals) * 1.16;
+        const minV = Math.min(0, ...vals) * 1.22;
+        const span = Math.max(1, maxV - minV);
+
+        const yOf = (v) => padT + ((maxV - v) / span) * chartH;
+        const zeroY = yOf(0);
+
+        const staffRole = SKINS[state.skin].staffRole;
+        const bars = [
+          { label: '3周总毛利',   start: 0, end: roi.grossProfit, display: fmtRMB(roi.grossProfit), fill: '#292524', textFill: '#1c1917' },
+          { label: staffRole + '激励池', start: roi.grossProfit, end: roi.grossProfit - roi.staffBonus, display: '-' + fmtRMB(roi.staffBonus), fill: '#d97706', textFill: '#b45309' },
+          { label: '触点物料费',   start: roi.grossProfit - roi.staffBonus, end: roi.grossProfit - roi.staffBonus - roi.touchCost, display: '-' + fmtRMB(roi.touchCost), fill: '#c25934', textFill: '#c25934' },
+          { label: '1.5×审核折算', start: roi.grossProfit - roi.staffBonus - roi.touchCost, end: roi.netGain, display: '-' + fmtRMB(roi.reviewCost), fill: '#9a3412', textFill: '#9a3412' },
+          { label: '单店净落袋',   start: 0, end: roi.netGain, display: fmtRMB(roi.netGain), fill: roi.netGain >= 0 ? '#2d6a4f' : '#b91c1c', textFill: roi.netGain >= 0 ? '#2d6a4f' : '#b91c1c', bold: true },
+          { label: '同人数盲打',   start: 0, end: roi.blindNet, display: fmtRMB(roi.blindNet), fill: roi.blindNet >= 0 ? '#a8a29e' : '#b91c1c', textFill: roi.blindNet >= 0 ? '#57534e' : '#b91c1c' }
+        ];
+
+        const xs = [68, 164, 260, 356, 456, 578];
+        const bw = 64;
+
+        let barsHtml = '';
+        let connectorsHtml = '';
+        bars.forEach((b, i) => {
+          const x = xs[i];
+          const y1 = yOf(b.start);
+          const y2 = yOf(b.end);
+          const topY = Math.min(y1, y2);
+          const barH = Math.max(4, Math.abs(y2 - y1));
+
+          // Waterfall horizontal connector lines for first 4 steps
+          if (i < 4) {
+            connectorsHtml += `<line x1="${x + bw}" y1="${y2.toFixed(1)}" x2="${xs[i + 1]}" y2="${y2.toFixed(1)}" stroke="#d8cfc0" stroke-dasharray="3 3" stroke-width="1.2"/>`;
+          }
+
+          const valY = (b.end < b.start && b.end < 0) || (b.start === 0 && b.end < 0)
+            ? Math.min(H - padB + 12, topY + barH + 14)
+            : Math.max(18, topY - 8);
+
+          barsHtml += `
+            <rect x="${x}" y="${topY.toFixed(1)}" width="${bw}" height="${barH.toFixed(1)}" rx="6" fill="${b.fill}"/>
+            <text x="${x + bw / 2}" y="${valY.toFixed(1)}" text-anchor="middle" fill="${b.textFill}" font-family="JetBrains Mono, SF Mono, monospace" font-size="${b.bold ? 12.5 : 11.5}" font-weight="${b.bold ? 800 : 700}">${b.display}</text>
+            <text x="${x + bw / 2}" y="${H - 22}" text-anchor="middle" fill="${b.bold ? '#1c1917' : '#57534e'}" font-size="12" font-weight="${b.bold ? 700 : 600}">${b.label}</text>
+          `;
+        });
+
+        const svg = `
+          <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="单店三周净增毛利瀑布桥与盲打对照图">
+            <rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="#faf8f4" stroke="#e6dfd3"/>
+            <!-- Subtle horizontal grid -->
+            <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#efeae1" stroke-width="1"/>
+            <line x1="${padL}" y1="${((padT + zeroY) / 2).toFixed(1)}" x2="${W - padR}" y2="${((padT + zeroY) / 2).toFixed(1)}" stroke="#efeae1" stroke-width="1"/>
+            <!-- Zero baseline -->
+            <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="#a8a29e" stroke-width="1.2"/>
+            <text x="${padL - 8}" y="${(zeroY + 4).toFixed(1)}" text-anchor="end" fill="#78716c" font-family="JetBrains Mono, monospace" font-size="10.5">¥0</text>
+            <!-- Divider between Waterfall and Blind Benchmark -->
+            <line x1="548" y1="${padT - 12}" x2="548" y2="${H - 14}" stroke="#d8cfc0" stroke-dasharray="4 4" stroke-width="1.2"/>
+            <text x="610" y="${padT - 16}" text-anchor="middle" fill="#78716c" font-size="11" font-weight="600">传统对照组</text>
+            ${connectorsHtml}
+            ${barsHtml}
+          </svg>
+        `;
+        document.getElementById('svg-waterfall-container').innerHTML = svg;
+      }
+
+      /* =========================================================================
+         7. CSV PARSER & SAMPLE GENERATOR (100% Browser Local)
+         ========================================================================= */
+      function parseCSVText(text) {
+        const clean = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+        if (!clean) return [];
+        const lines = [];
+        let cur = '';
+        let inQuotes = false;
+        let row = [];
+
+        for (let i = 0; i < clean.length; i++) {
+          const ch = clean[i];
+          if (ch === '"') {
+            if (inQuotes && clean[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === ',' && !inQuotes) {
+            row.push(cur.trim());
+            cur = '';
+          } else if (ch === '\n' && !inQuotes) {
+            row.push(cur.trim());
+            if (row.some((cell) => cell !== '')) lines.push(row);
+            row = [];
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        row.push(cur.trim());
+        if (row.some((cell) => cell !== '')) lines.push(row);
+        if (lines.length < 2) return [];
+
+        const headers = lines[0].map((h) => h.trim().toLowerCase());
+        const findCol = (aliases) => headers.findIndex((h) => aliases.includes(h));
+
+        const idxId = findCol(['客户编号', 'customer_id', 'id']);
+        const idxName = findCol(['客户称呼', 'customer_name', 'name']);
+        const idxSpend = findCol(['历史累计消费', 'history_spend', 'spend']);
+        const idxDays = findCol(['距上次消费天数', 'days_since_last', 'days']);
+        const idxSignal = findCol(['触点信号类型', 'touch_signal', 'signal']);
+        const idxCat = findCol(['历史主力品类', 'last_category', 'category']);
+        const idxDetail = findCol(['近期触点摘要', 'signal_detail', 'detail']);
+        const idxRisk = findCol(['风险拦截标记', 'risk_flag', 'risk']);
+        const idxMargin = findCol(['预估单均毛利', 'est_margin', 'margin']);
+
+        const skinCfg = SKINS[state.skin];
+        const seen = new Set();
+        const records = [];
+
+        for (let r = 1; r < lines.length; r++) {
+          const cols = lines[r];
+          const rawId = idxId >= 0 ? cols[idxId] : ('CSV-' + String(r).padStart(3, '0'));
+          const key = rawId || ('CSV-' + String(r).padStart(3, '0'));
+          if (seen.has(key)) continue;
+          seen.add(key);
+          const id='CSV-'+String(r).padStart(3,'0');
+
+          const name = '回访客户 '+String(r).padStart(3,'0');
+          const spend = Math.max(0, Number(String(idxSpend >= 0 ? cols[idxSpend] : '0').replace(/[^0-9.-]/g, '')) || 0);
+          const dormant = Math.max(0, Math.round(Number(String(idxDays >= 0 ? cols[idxDays] : '90').replace(/[^0-9.-]/g, '')) || 0));
+          const sigRaw = String(idxSignal >= 0 ? cols[idxSignal] : '无信号').trim().toLowerCase();
+          const riskRaw = String(idxRisk >= 0 ? cols[idxRisk] : '0').trim().toLowerCase();
+          const category = (idxCat >= 0 && cols[idxCat]) ? privateText(cols[idxCat]) : (state.skin === 'appliance' ? '家用大家电' : '常规养护项目');
+          const detail = (idxDetail >= 0 && cols[idxDetail]) ? privateText(cols[idxDetail]) : '本地表未填近期触点，建议线下建档补采';
+
+          let signalType = 'none';
+          if (sigRaw.includes('正') || sigRaw === 'forward') signalType = 'forward';
+          else if (sigRaw.includes('反') || sigRaw === 'reverse') signalType = 'reverse';
+
+          const riskFlag = (riskRaw === '1' || riskRaw === '是' || riskRaw === 'true' || riskRaw === 'yes');
+          const blocked = riskFlag || signalType === 'reverse';
+
+          const parsedMargin = idxMargin >= 0 ? Number(String(cols[idxMargin] || '').replace(/[^0-9.-]/g, '')) : NaN;
+          const estMargin = blocked ? 0 : (isFinite(parsedMargin) && parsedMargin > 0 ? Math.round(parsedMargin) : skinCfg.roi.mDefault);
+
+          const tier = blocked
+            ? '避雷·禁推拦截'
+            : (signalType === 'forward' ? '红标·正向高意向' : '沉默·待补触点');
+          const rhythm = blocked
+            ? '风控暂停'
+            : (spend >= skinCfg.rules.r1Default ? '长棍·服务关系' : '短棍·90天收割');
+
+          records.push({
+            id, name, tier, rhythm, spend, dormant, category, estMargin,
+            signalType, blocked,
+            evidence: detail,
+            status: blocked ? 'blocked' : 'pending',
+            tone: 'care',
+            voucherCode: null,
+            approvedAt: null,
+            customDrafts: {},
+            scripts: blocked
+              ? {
+                  care: '【风控已自动锁定】该客户在本地 CSV 中命中反向信号或风险拦截标记，严禁发送促销话术，请转店长人工处理。',
+                  short: '【风控已自动锁定】严禁发送促销优惠话术。',
+                  long: '【风控已自动锁定】严禁发送营销邀约。'
+                }
+              : {
+                  care: `${name}您好，我是${skinCfg.storeName}专属${skinCfg.staffRole}。查到您之前在咱们店体验过${category}，距上次已经 ${dormant} 天啦，最近留意到您有「${detail}」相关需求。这周给老客留了免费检测/复核名额，您看哪天方便我帮您安排？`,
+                  short: `${name}您好，针对咱们老客户（历史档案 ${category}），结合您近期「${detail}」需求，本月可以走老客专属折抵核销通道，不打穿正价又能实打实省一笔。我先帮您锁定专属核销码，这周到店即可使用，您看方便发您详情吗？`,
+                  long: `${name}您好，老朋友不靠发券打扰，这周给您预留了一次免费上门/到店专业体检复查，结合您之前的${category}档案做一次状态跟进，绝不硬推销，您回复个顺路的时间我帮您登记就行。`
+                }
+          });
+        }
+        return records;
+      }
+
+      function buildSampleCSV(skinKey) {
+        if (skinKey === 'appliance') {
+          return [
+            '客户编号,客户称呼,历史累计消费,距上次消费天数,触点信号类型,历史主力品类,近期触点摘要,风险拦截标记,预估单均毛利',
+            'HX1001,赵*峰先生,19200,430,正向,3P立式空调,小程序查以旧换新补贴额度并预约清洗,0,2450',
+            'HX1002,孙*丽女士,31500,290,正向,全屋烟灶与冰箱,昨日企微咨询洗烘套装与零嵌冰箱尺寸,0,3600',
+            'HX1003,钱*明先生,12800,510,正向,双开门冰箱,上周致电报修制冷变弱且过保修期,0,1750',
+            'HX1004,郑*芳女士,10400,360,正向,2台卧室挂机,小区本周免费空调清洗专场已报名,0,1480',
+            'HX1005,冯*强先生,14600,210,正向,滚筒洗衣机,小程序两次收藏一级能效超薄滚筒,0,1620',
+            'HX1006,马*军先生,15900,16,反向,变频挂机空调,刚在电商购机并在企微质疑拆机收费,1,0',
+            'HX1007,朱*红女士,18400,22,反向,对开门冰箱,10天前因送货延误在客服群给过差评,1,0',
+            'HX1008,胡*伟先生,9200,640,无信号,55寸彩电,近90天无任何线上线下互动记录,0,1300',
+            'HX1009,林*华女士,11500,480,无信号,油烟机灶具,近90天无互动，建议随小区清洗触点补采,0,1400',
+            'HX1010,何*波先生,8400,530,无信号,小家电套装,近90天无互动，归入沉默池暂不盲打,0,1100',
+            'HX1011,高*梅女士,22100,310,正向,中央空调老客,致电咨询次卧加装新风挂机与老机保养,0,2900',
+            'HX1012,罗*勇先生,7800,720,无信号,波轮洗衣机,无近期触点记录,0,1050',
+            'HX1013,梁*琴女士,13200,405,无信号,热水器,无近期触点记录,0,1350',
+            'HX1014,谢*涛先生,16100,19,反向,立式柜机,上周查询保修卡登记疑似外店已购新机,0,0',
+            'HX1015,韩*燕女士,14300,275,正向,洗碗机意向,门店体验区扫码领取过老客换新攻略,0,1880'
+          ].join('\n');
+        }
+        return [
+          '客户编号,客户称呼,历史累计消费,距上次消费天数,触点信号类型,历史主力品类,近期触点摘要,风险拦截标记,预估单均毛利',
+          'TL2001,林*欣女士,9200,35,正向,头皮深层毛囊养护,卡余最后1次且昨日浏览换季防脱对比,0,1520',
+          'TL2002,苏*琪女士,15600,50,正向,轻医美年度维养,满50天复诊周期并询问眼周抗衰项目,0,2250',
+          'TL2003,赵*杰先生,6100,182,正向,舒适洁牙与牙周检查,满半年复查窗且需拍片复核智齿,0,980',
+          'TL2004,许*雯女士,1380,25,正向,团购首单好评客,5星好评且免费复检券5天后到期,0,820',
+          'TL2005,黄*梅女士,12400,64,正向,黑卡年卡会员,下周生日月且曾询问带母亲体验头疗,0,1360',
+          'TL2006,王*婷女士,6800,8,反向,头皮养护会员,上周排队超40分钟差评并询问退费,1,0',
+          'TL2007,陈*敏女士,8900,14,反向,基础光电护理,刚在院外同行做完项目处于敏感恢复期,1,0',
+          'TL2008,吴*玲女士,4200,135,无信号,洁牙体验客,近90天无互动，建议生日月免费检测唤醒,0,760',
+          'TL2009,周*倩女士,5100,118,无信号,基础补水护理,近90天无互动，暂不盲发折扣短信,0,840',
+          'TL2010,徐*芳女士,3400,160,无信号,肩颈头疗次卡,无近期触点记录,0,720',
+          'TL2011,孙*瑶女士,10800,41,正向,防脱固发疗程,企微点赞换季护发攻略并问周六空档,0,1640',
+          'TL2012,马*燕女士,4600,210,无信号,口腔基础护理,无近期触点记录,0,780',
+          'TL2013,胡*静女士,7300,98,无信号,舒缓头疗,无近期触点记录,0,920',
+          'TL2014,郭*娜女士,5900,11,反向,美白护理,客服群抱怨预约改期不便存在退卡意向,0,0',
+          'TL2015,何*琳女士,8100,32,正向,头皮控油建档,小程序预约过免费毛囊复测对比,0,1280'
+        ].join('\n');
+      }
+
+      /* =========================================================================
+         8. WORKBENCH CUSTOMER STATE INIT & RENDERING
+         ========================================================================= */
+      function clonePresetCustomers(skinKey) {
+        return SKINS[skinKey].customers.map((c) => ({
+          ...c,
+          status: c.blocked ? 'blocked' : 'pending',
+          tone: 'care',
+          voucherCode: null,
+          approvedAt: null,
+          customDrafts: {},
+          scripts: { ...c.scripts }
+        })).sort((a, b) => {
+          if (a.blocked !== b.blocked) return a.blocked ? 1 : -1;
+          return b.estMargin - a.estMargin;
+        });
+      }
+
+      function getSelectedCustomer() {
+        return state.customers.find((c) => c.id === state.selectedId) || state.customers[0] || null;
+      }
+
+      function renderWorkbenchCounters() {
+        let pending = 0, sent = 0, converted = 0, blocked = 0, lockedMargin = 0;
+        state.customers.forEach((c) => {
+          if (c.blocked) blocked++;
+          else if (c.status === 'pending') pending++;
+          else if (c.status === 'sent') sent++;
+          else if (c.status === 'converted') {
+            converted++;
+            lockedMargin += c.estMargin;
+          }
+        });
+        document.getElementById('cnt-pending').textContent = pending + ' 户';
+        document.getElementById('cnt-sent').textContent = (sent + converted) + ' 户';
+        document.getElementById('cnt-converted').textContent = converted + ' 单';
+        document.getElementById('cnt-margin').textContent = fmtRMB(lockedMargin);
+        document.getElementById('cnt-blocked').textContent = blocked + ' 户';
+      }
+
+      function statusBadgeHtml(status) {
+        if (status === 'blocked') return '<span class="tag tag--danger">护栏锁死</span>';
+        if (status === 'converted') return '<span class="tag tag--ok">已核销成交</span>';
+        if (status === 'sent') return '<span class="tag tag--accent">已发核销码</span>';
+        return '<span class="tag tag--muted">待人工审核</span>';
+      }
+
+      function renderQueueList() {
+        const listEl = document.getElementById('queue-list');
+        const filtered = state.customers.filter((c) => {
+          if (state.queueFilter === 'all') return true;
+          return c.status === state.queueFilter;
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div style="padding:24px 12px; text-align:center; color:var(--ink-3); font-size:13px;">当前筛选分组暂无客户</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((c) => `
+          <button type="button" class="cust-item ${c.id === state.selectedId ? 'is-selected' : ''} ${c.blocked ? 'is-blocked' : ''}" data-cust-id="${escHtml(c.id)}">
+            <div class="cust-item__top">
+              <span class="cust-item__name">${escHtml(c.name)}</span>
+              <span class="cust-item__margin">${c.blocked ? '禁推' : fmtRMB(c.estMargin)}</span>
+            </div>
+            <div class="cust-item__tags">
+              <span class="tag ${c.blocked ? 'tag--danger' : 'tag--accent'}">${escHtml(c.tier)}</span>
+              ${statusBadgeHtml(c.status)}
+            </div>
+            <div class="cust-item__hint">${escHtml(c.evidence)}</div>
+          </button>
+        `).join('');
+
+        listEl.querySelectorAll('.cust-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            saveCurrentDraft();
+            state.selectedId = btn.getAttribute('data-cust-id');
+            renderQueueList();
+            renderCustomerDetail();
+          });
+        });
+      }
+
+      function saveCurrentDraft() {
+        const c = getSelectedCustomer();
+        if (!c || c.blocked) return;
+        const ta = document.getElementById('script-textarea');
+        if (!ta) return;
+        const val = ta.value;
+        const base = c.scripts[c.tone] || '';
+        if (val !== base) {
+          c.customDrafts[c.tone] = val;
+        } else {
+          delete c.customDrafts[c.tone];
+        }
+      }
+
+      function renderCustomerDetail() {
+        const c = getSelectedCustomer();
+        if (!c) return;
+        const skinCfg = SKINS[state.skin];
+
+        document.getElementById('det-name').textContent = c.name;
+        const tierEl = document.getElementById('det-tier');
+        tierEl.textContent = c.tier;
+        tierEl.className = 'tag ' + (c.blocked ? 'tag--danger' : 'tag--accent');
+
+        const statusEl = document.getElementById('det-status');
+        statusEl.textContent = c.status === 'blocked' ? '风控拦截' : (c.status === 'converted' ? '已核销成交' : (c.status === 'sent' ? '已发核销码' : '待人工审核'));
+        statusEl.className = 'tag ' + (c.status === 'blocked' ? 'tag--danger' : (c.status === 'converted' ? 'tag--ok' : (c.status === 'sent' ? 'tag--accent' : 'tag--muted')));
+
+        document.getElementById('det-meta').textContent = `客户编号 ${c.id} · 归属：${skinCfg.storeName}`;
+        document.getElementById('det-margin').textContent = c.blocked ? '¥0（禁推）' : fmtRMB(c.estMargin);
+        document.getElementById('det-spend').textContent = fmtRMB(c.spend);
+        document.getElementById('det-dormant').textContent = c.dormant + ' 天';
+        document.getElementById('det-cat').textContent = c.category;
+        document.getElementById('det-rhythm').textContent = c.rhythm;
+        document.getElementById('det-evidence').textContent = c.evidence;
+
+        const guardEl = document.getElementById('det-guardrail');
+        if (c.blocked) {
+          guardEl.className = 'guardrail guardrail--danger';
+          guardEl.textContent = '风控自动熔断拦截 · 检测到刚消费/售后争议或客诉敏感信号 · 严禁发送促销话术，已物理锁定发码按钮（建议转店长纯关怀回访）。';
+        } else {
+          guardEl.className = 'guardrail guardrail--ok';
+          guardEl.textContent = `安全核验通过 · 近 90 天无客诉 · 非刚买完反向人群 · 未跨店重复触达，可进入${skinCfg.staffRole}人工把关发码。`;
+        }
+
+        const shortReason = c.evidence.length > 20 ? c.evidence.slice(0, 20) + '…' : c.evidence;
+        document.getElementById('det-var-chips').innerHTML = `
+          <span class="var-chip">称呼：<b>${escHtml(c.name)}</b></span>
+          <span class="var-chip">老品/档案：<b>${escHtml(c.category)}</b></span>
+          <span class="var-chip">触点理由：<b>${escHtml(shortReason)}</b></span>
+          <span class="var-chip">署名：<b>${escHtml(skinCfg.advisorName)}</b></span>
+        `;
+
+        // Tone buttons
+        document.querySelectorAll('#tone-pills .tone-pill').forEach((btn) => {
+          const t = btn.getAttribute('data-tone');
+          btn.classList.toggle('is-active', t === c.tone);
+          btn.disabled = c.blocked;
+        });
+
+        // Textarea draft
+        const ta = document.getElementById('script-textarea');
+        const hasCustom = !c.blocked && Object.prototype.hasOwnProperty.call(c.customDrafts, c.tone);
+        ta.value = hasCustom ? c.customDrafts[c.tone] : (c.scripts[c.tone] || '');
+        ta.disabled = c.blocked;
+
+        document.getElementById('det-edited-badge').style.display = hasCustom ? 'inline-flex' : 'none';
+        document.getElementById('btn-reset-draft').style.display = hasCustom ? 'inline-flex' : 'none';
+
+        // Receipt & write-back
+        const receiptEl = document.getElementById('det-receipt');
+        if (c.voucherCode && !c.blocked) {
+          receiptEl.style.display = 'flex';
+          document.getElementById('receipt-code').textContent = c.voucherCode;
+          document.getElementById('receipt-meta').textContent = c.status === 'converted'
+            ? `已到店核销成单 · 实增毛利 ${fmtRMB(c.estMargin)} 已回写今日看板`
+            : `已于 ${c.approvedAt} 人工审核确认 · 唯一可归因核销券码`;
+          const convBtn = document.getElementById('btn-mark-converted');
+          if (c.status === 'converted') {
+            convBtn.textContent = '已完成到店核销回写 ✓';
+            convBtn.disabled = true;
+          } else {
+            convBtn.textContent = '登记到店核销 · 回写成交毛利';
+            convBtn.disabled = false;
+          }
+        } else {
+          receiptEl.style.display = 'none';
+        }
+
+        // Bottom buttons
+        const approveBtn = document.getElementById('btn-approve-send');
+        const copyBtn = document.getElementById('btn-copy-script');
+        if (c.blocked) {
+          approveBtn.disabled = true;
+          approveBtn.textContent = '风控已锁定 · 禁止发出促销码';
+          copyBtn.disabled = true;
+        } else if (c.status === 'pending') {
+          approveBtn.disabled = false;
+          approveBtn.textContent = '本机标记已跟进 · 生成唯一核销码';
+          copyBtn.disabled = false;
+        } else {
+          approveBtn.disabled = false;
+          approveBtn.textContent = '已审核发码 · 重新复制话术与券码';
+          copyBtn.disabled = false;
+        }
+      }
+
+      /* =========================================================================
+         9. MASTER UI RENDER PIPELINE
+         ========================================================================= */
+      function renderAct1(pulse) {
+        const stats = evalAct1Pool();
+        const skinCfg = SKINS[state.skin];
+
+        // Update Hero Plaque Precision
+        document.getElementById('plaque-blind').textContent = stats.blindPrecision.toFixed(1) + '%';
+        document.getElementById('plaque-smart').textContent = stats.smartPrecision.toFixed(1) + '%';
+        document.getElementById('cg-hit').innerHTML='<b>筛选前</b>　'+stats.poolN+' 人中有 '+stats.tpN+' 人符合需求。<br><b>筛选后</b>　'+stats.fwdN+' 人中有 '+stats.hitFwd+' 人符合需求。<br>少联系 '+(stats.poolN-stats.fwdN)+' 人，也可能漏掉 '+(stats.tpN-stats.hitFwd)+' 人。精准率不等于成交率。';
+        document.getElementById('plaque-lift').textContent = stats.liftRatio > 0 ? ('提升 ' + stats.liftRatio.toFixed(1) + ' 倍') : '条件过严';
+
+        // Update Rule inline numbers & bet box
+        document.getElementById('r1-val-inline').textContent = fmtRMB(state.rules.r1Spend);
+        document.getElementById('bet-pool-count').textContent = fmtInt(stats.poolN);
+        document.getElementById('badge-noise-cut').textContent = `少打扰 ${stats.noiseCut.toFixed(1)}% 老客`;
+
+        // Verdict Banner
+        const gap = state.bossBet - stats.blindPrecision;
+        const overFactor = stats.blindPrecision > 0 ? (state.bossBet / stats.blindPrecision).toFixed(1) : '—';
+        const verdictTag = document.getElementById('verdict-tag');
+        verdictTag.textContent = state.revealClicks > 0
+          ? `第 ${state.revealClicks} 次现场揭盲`
+          : '行业样例结果';
+
+        let verdictHtml = '';
+        if (stats.poolN === 0) {
+          verdictHtml = '当前筛选条件过严，命中人数为 <strong>0 人</strong>，请调低消费门槛或减少勾选条件后再揭盲。';
+        } else {
+          const gapDesc = gap > 0
+            ? `老板押注 <strong>${state.bossBet}%</strong>，样例中盲打仅 <strong>${stats.blindPrecision.toFixed(1)}%</strong>（高估约 <strong>${overFactor} 倍</strong>）`
+            : `老板押注 <strong>${state.bossBet}%</strong>，样例中盲打仅 <strong>${stats.blindPrecision.toFixed(1)}%</strong>`;
+          verdictHtml = `${gapDesc}；叠加线下天然触点后精准度跃升至 <strong>${stats.smartPrecision.toFixed(1)}%</strong>（提升 <strong>${stats.liftRatio.toFixed(1)}×</strong>），减少 <strong>${stats.noiseCut.toFixed(1)}%</strong> 无效打扰！`;
+        }
+        document.getElementById('verdict-text').innerHTML = verdictHtml+
+  '<p style="margin-top:10px;font-size:14px">行业样例 · 原名单 '+stats.poolN+' 人，命中 '+stats.tpN+' 人。筛选后 '+stats.fwdN+' 人，命中 '+stats.hitFwd+' 人，另有 '+(stats.tpN-stats.hitFwd)+' 人可能漏掉。精准率只代表名单命中比例，实际成交仍需核销验证。</p>';
+
+        if (pulse) {
+          const banner = document.getElementById('bet-verdict-banner');
+          banner.classList.remove('is-pulsing');
+          void banner.offsetWidth;
+          banner.classList.add('is-pulsing');
+        }
+
+        // SVGs
+        renderCompareSVG(stats);
+        renderIntentSVG(stats);
+        renderMatrixSVG(stats);
+
+        // Honest Gap Note
+        document.getElementById('honest-gap-note').innerHTML =
+          `<strong>诚实边界提示：</strong>当前盲打池里有 <strong>${fmtInt(stats.noSignalN)} 人（${stats.noSignalPct.toFixed(1)}%）</strong>完全没有近期信号，其中仍藏着 <strong>${fmtInt(stats.noSignalTrue)} 位</strong>真实需求老客。我们绝不吹“100% 精准”，正因如此，才必须靠上方 <strong>${skinCfg.touchpoints.map((t) => t.text).join(' / ')}</strong> 这 4 个零成本线下天然触点，把沉默老客陆续点亮！`;
+      }
+
+      function renderMirror() {
+        const skinCfg = SKINS[state.skin];
+        document.getElementById('btn-flip-mirror').textContent = state.mirrorFlipped
+          ? '收起触点真相（重新盲猜）'
+          : '翻牌看线下天然触点真相';
+
+        document.getElementById('mirror-grid').innerHTML = skinCfg.mirror.map((m) => `
+          <div class="mirror-card" data-mirror-card="1">
+            <div class="mirror-card__top">
+              <span class="mirror-card__name">${escHtml(m.title)}</span>
+              <span class="tag ${state.mirrorFlipped ? (m.type === 'ok' ? 'tag--ok' : 'tag--danger') : 'tag--muted'}">
+                ${state.mirrorFlipped ? escHtml(m.verdict) : '仅看历史账单 · 待翻牌'}
+              </span>
+            </div>
+            <div class="mirror-card__facts">
+              <div class="mirror-fact"><span>历史累计消费</span><strong>${escHtml(m.spend)}</strong></div>
+              <div class="mirror-fact"><span>历史消费频次</span><strong>${escHtml(m.freq)}</strong></div>
+              <div class="mirror-fact"><span>历史已购品类/项目</span><strong style="font-family:var(--ff-sans);">${escHtml(m.cats)}</strong></div>
+              <div class="mirror-fact"><span>系统目标品类记录</span><strong style="font-family:var(--ff-sans);">${escHtml(m.rec)}</strong></div>
+            </div>
+            <div class="mirror-secret ${state.mirrorFlipped ? (m.type === 'ok' ? 'mirror-secret--ok' : 'mirror-secret--danger') : 'mirror-secret--hidden'}">
+              ${state.mirrorFlipped ? escHtml(m.secret) : '点击卡片或右上角按钮，翻开线下天然触点真相 →'}
+            </div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('[data-mirror-card]').forEach((el) => {
+          el.addEventListener('click', () => {
+            state.mirrorFlipped = !state.mirrorFlipped;
+            renderMirror();
+          });
+        });
+      }
+
+      function renderAct2() {
+        const cfg = SKINS[state.skin].roi;
+        const staffRole = SKINS[state.skin].staffRole;
+        const s = state.sliders;
+        const roi = calcROI(s.n, s.r, s.m, s.a, cfg);
+
+        // Slider value readouts
+        document.getElementById('val-n').textContent = fmtInt(s.n) + ' 人';
+        document.getElementById('val-r').textContent = Number(s.r).toFixed(1) + '%';
+        document.getElementById('val-m').textContent = fmtRMB(s.m);
+        document.getElementById('val-a').textContent = fmtInt(s.a) + '%';
+
+        // Sync Hero Plaque Net Gain
+        const plaqueNet = document.getElementById('plaque-netgain');
+        plaqueNet.textContent = fmtRMB(roi.netGain);
+
+        // 4 KPI Cards
+        const netEl = document.getElementById('kpi-net-gain');
+        netEl.textContent = fmtRMB(roi.netGain);
+        netEl.classList.toggle('roi-kpi__v--neg', roi.netGain < 0);
+
+        document.getElementById('kpi-expected-orders').textContent = `预计成单 ${roi.expectedOrders.toFixed(1)} 单 · 总毛利 ${fmtRMB(roi.grossProfit)}`;
+        document.getElementById('kpi-lift-blind').textContent = fmtSignedRMB(roi.liftOverBlind);
+        document.getElementById('kpi-blind-net').textContent = `同人数盲打净利 ${fmtRMB(roi.blindNet)}`;
+        document.getElementById('kpi-staff-label').textContent = `${staffRole}人均 3 周增收`;
+        document.getElementById('kpi-per-staff').textContent = fmtRMB(roi.perStaffBonus);
+        document.getElementById('kpi-total-bonus').textContent = `激励池 ${fmtRMB(roi.staffBonus)}（按 ${cfg.staffCount} 名${staffRole}）`;
+
+        const pbEl = document.getElementById('kpi-payback');
+        pbEl.textContent = roi.paybackDays !== null ? (roi.paybackDays + ' 天') : '暂未回本';
+        document.getElementById('kpi-init-cost').textContent = `轻量上线与物料基准 ${fmtRMB(cfg.initSetupCost)}`;
+
+        document.getElementById('preset-annual-badge').textContent =
+          `按年 10 轮保守复利：${fmtRMB(roi.annualizedNet)} / 单店年净增`;
+
+        // Zero-error audit check badge
+        const diff = (roi.grossProfit - roi.staffBonus - roi.touchCost - roi.reviewCost) - roi.netGain;
+        document.getElementById('waterfall-check-tag').textContent =
+          `勾稽校验：${fmtRMB(roi.grossProfit)} − ${fmtRMB(roi.staffBonus)} − ${fmtRMB(roi.touchCost)} − ${fmtRMB(roi.reviewCost)} = ${fmtRMB(roi.netGain)}（误差 ¥${diff}）`;
+
+        // Transparent formula footnote
+        document.getElementById('formula-footnote').innerHTML =
+          `<strong>透明口径公示：</strong>盲打对照基准 <strong>${cfg.blindRate}%</strong>；单客触点与体验轻物料 <strong>¥${cfg.touchCostPerUser}/人</strong>；人工把关 <code>1.5×</code> 审核兜底折算 <strong>¥${cfg.reviewCostPerUser}/人</strong>；单店${staffRole}基数 <strong>${cfg.staffCount} 人</strong>；单店轻量上线基准成本 <strong>${fmtRMB(cfg.initSetupCost)}</strong>。`;
+
+        renderWaterfallSVG(roi);
+      }
+
+      function applySkin(skinKey) {
+        state.skin = skinKey;
+        const cfg = SKINS[skinKey];
+
+        // Update skin switcher pills
+        document.querySelectorAll('.skin-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-skin') === skinKey;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        // Hero text & touchpoints
+        document.getElementById('hero-desc').textContent = cfg.heroDesc;
+        document.getElementById('plaque-steps').textContent = `≤ 3 步`;
+        document.getElementById('touchpoints-strip').innerHTML = cfg.touchpoints.map((tp) => `
+          <div class="tp-card">
+            <span class="tp-card__num">${escHtml(tp.num)}</span>
+            <span class="tp-card__txt">${escHtml(tp.text)}</span>
+          </div>
+        `).join('');
+
+        // Act 1 Rules setup
+        state.rules = { r1: true, r1Spend: cfg.rules.r1Default, r2: true, r3: true, r4: true };
+        state.mirrorFlipped = false;
+        state.revealClicks = 0;
+
+        document.getElementById('chk-r1').checked = true;
+        document.getElementById('chk-r2').checked = true;
+        document.getElementById('chk-r3').checked = true;
+        document.getElementById('chk-r4').checked = true;
+
+        const r1Slider = document.getElementById('slider-r1-spend');
+        r1Slider.min = cfg.rules.r1Min;
+        r1Slider.max = cfg.rules.r1Max;
+        r1Slider.step = cfg.rules.r1Step;
+        r1Slider.value = cfg.rules.r1Default;
+        document.getElementById('r1-min-txt').textContent = fmtRMB(cfg.rules.r1Min);
+        document.getElementById('r1-mid-txt').textContent = '默认 ' + fmtRMB(cfg.rules.r1Default);
+        document.getElementById('r1-max-txt').textContent = fmtRMB(cfg.rules.r1Max);
+
+        document.getElementById('lbl-r2-title').textContent = cfg.rules.r2Title;
+        document.getElementById('lbl-r2-meta').textContent = cfg.rules.r2Meta;
+        document.getElementById('lbl-r3-title').textContent = cfg.rules.r3Title;
+        document.getElementById('lbl-r3-meta').textContent = cfg.rules.r3Meta;
+        document.getElementById('lbl-r4-title').textContent = cfg.rules.r4Title;
+        document.getElementById('lbl-r4-meta').textContent = cfg.rules.r4Meta;
+
+        // 4 Gates
+        document.getElementById('gates-grid').innerHTML = cfg.gates.map((g) => `
+          <div class="gate-card ${g.cls}">
+            <span class="gate-card__step">${escHtml(g.step)}</span>
+            <h4 class="gate-card__title">${escHtml(g.title)}</h4>
+            <p class="gate-card__desc">${escHtml(g.desc)}</p>
+            <div class="gate-card__action">${escHtml(g.action)}</div>
+          </div>
+        `).join('');
+
+        // Act 2 Sliders config
+        const rc = cfg.roi;
+        const sn = document.getElementById('slider-n');
+        const sr = document.getElementById('slider-r');
+        const sm = document.getElementById('slider-m');
+        const sa = document.getElementById('slider-a');
+
+        sn.min = rc.nMin; sn.max = rc.nMax; sn.step = rc.nStep; sn.value = rc.nDefault;
+        sr.min = rc.rMin; sr.max = rc.rMax; sr.step = rc.rStep; sr.value = rc.rDefault;
+        sm.min = rc.mMin; sm.max = rc.mMax; sm.step = rc.mStep; sm.value = rc.mDefault;
+        sa.min = rc.aMin; sa.max = rc.aMax; sa.step = rc.aStep; sa.value = rc.aDefault;
+
+        document.getElementById('min-n').textContent = rc.nMin + ' 人';
+        document.getElementById('max-n').textContent = rc.nMax + ' 人';
+        document.getElementById('min-m').textContent = fmtRMB(rc.mMin);
+        document.getElementById('max-m').textContent = fmtRMB(rc.mMax);
+        document.getElementById('lbl-alpha').textContent = `滑杆 4｜${cfg.staffRole}成单激励占比`;
+        document.getElementById('act2-sec-note').textContent = `全确定性公式算死账 · 已扣${cfg.staffRole}激励、触点物料与 1.5× 人工审核折算`;
+        document.getElementById('act3-sec-title').textContent = `第三幕 · 轻量 CRM ${cfg.staffRole} ≤3 步人工把关触达工作台`;
+
+        state.preset = 'pilot';
+        state.sliders = { n: rc.nDefault, r: rc.rDefault, m: rc.mDefault, a: rc.aDefault };
+        document.querySelectorAll('.preset-pill').forEach((p) => {
+          p.classList.toggle('is-active', p.getAttribute('data-preset') === 'pilot');
+        });
+
+        document.getElementById('rhythm-grid').innerHTML = rc.rhythm.map((rb) => `
+          <div class="rhythm-box">
+            <span class="rhythm-box__tag">${escHtml(rb.tag)}</span>
+            <div class="rhythm-box__title">${escHtml(rb.title)}</div>
+            <div class="rhythm-box__desc">${escHtml(rb.desc)}</div>
+          </div>
+        `).join('');
+
+        // Reset CSV preview & Workbench to current skin preset
+        state.wbSource = 'preset';document.body.classList.remove('cg-a1-own');cgSource('行业样例 · 假设推算');
+        state.csvParsedRows = null;
+        state.csvSummary = null;
+        document.getElementById('csv-status-badge').textContent = '当前数据源：门店标准预设（6 户）';
+        document.getElementById('csv-stat-total').textContent = '—';
+        document.getElementById('csv-stat-forward').textContent = '—';
+        document.getElementById('csv-stat-blocked').textContent = '—';
+        document.getElementById('csv-stat-silent').textContent = '—';
+        document.getElementById('csv-parse-note').textContent = '提示：点击「一键导入 15 户标准样例试算」即可零门槛验算真实本地解析器，再一键灌入第三幕导购工作台。';
+        document.getElementById('btn-push-to-wb').disabled = true;
+        document.getElementById('btn-reset-wb-source').style.display = 'none';
+
+        state.customers = clonePresetCustomers(skinKey);
+        state.selectedId = state.customers[0].id;
+        state.queueFilter = 'all';
+        document.querySelectorAll('#queue-filters .q-filter').forEach((f) => {
+          f.classList.toggle('is-active', f.getAttribute('data-filter') === 'all');
+        });
+        document.getElementById('wb-store-title').textContent = `${cfg.storeName} · 今日优先队列`;
+
+        renderAct1(false);
+        renderMirror();
+        renderAct2();
+        renderWorkbenchCounters();
+        renderQueueList();
+        renderCustomerDetail();
+      }
+
+      /* =========================================================================
+         10. EXECUTIVE BRIEF MODAL BUILDER & PLAIN-TEXT COPY
+         ========================================================================= */
+      function buildBriefData() {
+        const cfg = SKINS[state.skin];
+        const a1 = evalAct1Pool();
+        const a2 = calcROI(state.sliders.n, state.sliders.r, state.sliders.m, state.sliders.a, cfg.roi);
+        let sentCnt = 0, convCnt = 0, convMargin = 0, blockedCnt = 0;
+        state.customers.forEach((c) => {
+          if (c.blocked) blockedCnt++;
+          if (c.status === 'sent' || c.status === 'converted') sentCnt++;
+          if (c.status === 'converted') { convCnt++; convMargin += c.estMargin; }
+        });
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        return { cfg, a1, a2, sentCnt, convCnt, convMargin, blockedCnt, dateStr };
+      }
+
+      function openBriefModal() {
+ if(state.wbSource==='csv'){
+   const {blockedCnt,sentCnt,convCnt}=buildBriefData();
+   const metrics=cgMetrics([['导入客户',state.customers.length+' 人'],['已拦截',blockedCnt+' 人'],['已标记跟进',sentCnt+' 人'],['已登记核销',convCnt+' 单']]);
+   document.getElementById('brief-modal-title').textContent='本次导入 · 老客回访简报';
+   document.getElementById('brief-modal-date').textContent='仅汇总本地操作，未向客户发送消息';
+   document.getElementById('brief-modal-body').innerHTML=metrics+'<p>请用实际收款和退款明细核对新增贡献。未计入样例的命中率或利润。</p>';
+   document.getElementById('brief-modal').classList.add('is-open');return;
+ }
+ 
+        const { cfg, a1, a2, sentCnt, convCnt, convMargin, blockedCnt, dateStr } = buildBriefData();
+        document.getElementById('brief-modal-title').textContent = cfg.briefTitle;
+        document.getElementById('brief-modal-date').textContent = `生成日期：${dateStr} · 浏览器本地离线测算 · 绝不上传客户原始数据`;
+
+        document.getElementById('brief-modal-body').innerHTML = `
+          <div class="brief-section">
+            <div class="brief-section__title">一、认知纠偏｜老板对赌揭盲结论（5,000 人行业样例）</div>
+            <div class="brief-kv-grid">
+              <div class="brief-kv"><span>盲打圈中人数</span><strong>${fmtInt(a1.poolN)} 人</strong></div>
+              <div class="brief-kv"><span>盲打历史精准率</span><strong>${a1.blindPrecision.toFixed(1)}%</strong></div>
+              <div class="brief-kv"><span>叠加天然触点精准率</span><strong style="color:var(--accent);">${a1.smartPrecision.toFixed(1)}%</strong></div>
+              <div class="brief-kv"><span>精准度跃升倍数</span><strong style="color:var(--ok);">${a1.liftRatio > 0 ? a1.liftRatio.toFixed(1) + ' 倍' : '—'}</strong></div>
+            </div>
+            <p style="font-size:13px; color:var(--ink-2); line-height:1.6;">
+              当前规则圈出池内 <strong>${a1.noSignalPct.toFixed(1)}%</strong>（${fmtInt(a1.noSignalN)} 人）无近期信号；有相关记录人群中高达 <strong>${a1.revRatio.toFixed(1)}%</strong> 属于刚买完或售后敏感的反向人群。叠加 4 大线下天然触点精筛可减少 <strong>${a1.noiseCut.toFixed(1)}%</strong> 无效打扰。
+            </p>
+          </div>
+
+          <div class="brief-section">
+            <div class="brief-section__title">二、单店 3 周增收账｜确定性瀑布测算（已扣激励、物料与 1.5× 人工审核折算）</div>
+            <div class="brief-kv-grid">
+              <div class="brief-kv"><span>精准触达 / 转化率</span><strong>${fmtInt(state.sliders.n)}人 / ${Number(state.sliders.r).toFixed(1)}%</strong></div>
+              <div class="brief-kv"><span>3 周预计毛利</span><strong>${fmtRMB(a2.grossProfit)}</strong></div>
+              <div class="brief-kv"><span>单店 3 周预计贡献</span><strong style="color:var(--ok);">${fmtRMB(a2.netGain)}</strong></div>
+              <div class="brief-kv"><span>轻量投入回本天数</span><strong>${a2.paybackDays !== null ? a2.paybackDays + ' 天' : '暂未回本'}</strong></div>
+            </div>
+            <p style="font-size:13px; color:var(--ink-2); line-height:1.6;">
+              完整勾稽：总毛利 <strong>${fmtRMB(a2.grossProfit)}</strong> − ${cfg.staffRole}激励池 <strong>${fmtRMB(a2.staffBonus)}</strong>（人均增收 <strong>${fmtRMB(a2.perStaffBonus)}</strong>） − 触点物料 <strong>${fmtRMB(a2.touchCost)}</strong> − 1.5× 人工审核折算 <strong>${fmtRMB(a2.reviewCost)}</strong> = 单店 3 周净增 <strong>${fmtRMB(a2.netGain)}</strong>（较同人数盲打多赚 <strong>${fmtSignedRMB(a2.liftOverBlind)}</strong>）。
+            </p>
+          </div>
+
+          <div class="brief-section">
+            <div class="brief-section__title">三、一线落地节奏｜绝不自动群发，死守${cfg.staffRole} ≤3 步人工把关</div>
+            <p style="font-size:13px; color:var(--ink-2); line-height:1.6;">
+              当前工作台进度：已人工审发唯一核销码 <strong>${sentCnt} 户</strong> · 已登记到店核销 <strong>${convCnt} 单</strong>（实增毛利 <strong>${fmtRMB(convMargin)}</strong>） · 风控自动避雷拦截 <strong>${blockedCnt} 户</strong>。<br>
+              线下 4 大零成本触点补采清单：<strong>${cfg.touchpoints.map((t) => t.text).join('；')}</strong>。
+            </p>
+          </div>
+
+          <div class="brief-section">
+            <div class="brief-section__title">四、使用范围（4 项待真数校准项）与 GAIN 下一步行动</div>
+            <p style="font-size:12.5px; color:var(--ink-2); line-height:1.65;">
+              1. <strong>[待真数校准 1]</strong> 跨渠道客户唯一主键打通率（解决手机号断链与跨店重复）；<br>
+              2. <strong>[待真数校准 2]</strong> 真实换新/复购周期与退换修、客诉反向黑名单口径；<br>
+              3. <strong>[待真数校准 3]</strong> 扣厂家返利/耗材与 1.5× 审核后的真实单均净毛利；<br>
+              4. <strong>[待真数校准 4]</strong> 门店触达产能上限与跨店撞单分润规则（保障自然复用率 ≥65%）。<br>
+              <strong>下一步建议：</strong>携近 30 天脱敏流水预约超哥 1 对 1 免费体检复核（官方唯一微信号：<strong>acg0401</strong>，备注「体检复核」）。
+            </p>
+          </div>
+        `;
+
+        document.getElementById('brief-modal').classList.add('is-open');
+      }
+
+      function buildPlainTextBrief() {
+ if(state.wbSource==='csv')return '本次导入 · 老客回访简报 · 仅本地记录\n'+document.getElementById('brief-modal-body').innerText;
+ 
+        const { cfg, a1, a2, sentCnt, convCnt, convMargin, blockedCnt, dateStr } = buildBriefData();
+        return [
+          `【${cfg.briefTitle}】`,
+          `生成日期：${dateStr}（浏览器本地离线测算，零数据上传）`,
+          ``,
+          `一、老板对赌揭盲结论（5,000 人老客微池）`,
+          `- 仅看历史消费盲打：圈中 ${a1.poolN} 人，命中 ${a1.tpN} 人，精确率 ${a1.blindPrecision.toFixed(1)}%`,
+          `- 叠加线下天然触点：精筛 ${a1.fwdN} 人，命中 ${a1.hitFwd} 人，精确率 ${a1.smartPrecision.toFixed(1)}%（提升 ${a1.liftRatio > 0 ? a1.liftRatio.toFixed(1) + ' 倍' : '—'}，少打扰 ${a1.noiseCut.toFixed(1)}% 老客）`,
+          `- 盲区与误伤：${a1.noSignalPct.toFixed(1)}% 无近期信号；相关记录中 ${a1.revRatio.toFixed(1)}% 为反向售后/已购客`,
+          ``,
+          `二、单店 3 周增收账（含 1.5× 人工审核折算）`,
+          `- 经营参数：触达 ${state.sliders.n} 人 | 转化率 ${Number(state.sliders.r).toFixed(1)}% | 单均毛利 ${fmtRMB(state.sliders.m)} | ${cfg.staffRole}激励 ${state.sliders.a}%`,
+          `- 瀑布勾稽：总毛利 ${fmtRMB(a2.grossProfit)} - 激励 ${fmtRMB(a2.staffBonus)} - 物料 ${fmtRMB(a2.touchCost)} - 审核折算 ${fmtRMB(a2.reviewCost)} = 净落袋 ${fmtRMB(a2.netGain)}`,
+          `- 较同人数盲打多赚：${fmtSignedRMB(a2.liftOverBlind)} | ${cfg.staffRole}人均增收：${fmtRMB(a2.perStaffBonus)} | 回本天数：${a2.paybackDays !== null ? a2.paybackDays + ' 天' : '暂未回本'}`,
+          ``,
+          `三、一线 3 步人工把关进度`,
+          `- 已审发核销码：${sentCnt} 户 | 已到店核销：${convCnt} 单（锁增毛利 ${fmtRMB(convMargin)}） | 风控拦截：${blockedCnt} 户`,
+          `- 4 大天然触点：${cfg.touchpoints.map((t) => t.text).join(' / ')}`,
+          ``,
+          `四、4 项 [待真数校准项] 与 1 对 1 复核`,
+          `1) 跨渠道客户唯一主键打通率；2) 真实换新/复购周期与反向黑名单；3) 扣返利与审核后真实单均净毛利；4) ${cfg.staffRole}产能上限与撞单分润规则。`,
+          `如需用贵司近 30 天脱敏流水做 1 对 1 免费体检复核，可添加超哥官方唯一微信：acg0401（备注：体检复核）。`
+        ].join('\n');
+      }
+
+      /* =========================================================================
+         11. TOAST & CLIPBOARD UTILITY
+         ========================================================================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2600);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(successMsg);
+          }).catch(() => {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('已准备内容，请手动复制');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* =========================================================================
+         12. EVENT BINDINGS
+         ========================================================================= */
+      function handleCSVParsed(records, sourceLabel) {
+        if (!records || records.length === 0) {
+          showToast('未识别到有效客户行，请检查 CSV 表头或先下载标准样例');
+          return;
+        }
+        let fwd = 0, blocked = 0, silent = 0;
+        records.forEach((r) => {
+          if (r.blocked) blocked++;
+          else if (r.signalType === 'forward') fwd++;
+          else silent++;
+        });
+        state.csvParsedRows = records.sort((a, b) => {
+          if (a.blocked !== b.blocked) return a.blocked ? 1 : -1;
+          if ((a.signalType === 'forward') !== (b.signalType === 'forward')) return a.signalType === 'forward' ? -1 : 1;
+          return b.estMargin - a.estMargin;
+        });
+        state.csvSummary = { total: records.length, fwd, blocked, silent, sourceLabel };
+
+        document.getElementById('csv-stat-total').textContent = fmtInt(records.length) + ' 户';
+        document.getElementById('csv-stat-forward').textContent = fmtInt(fwd) + ' 户';
+        document.getElementById('csv-stat-blocked').textContent = fmtInt(blocked) + ' 户';
+        document.getElementById('csv-stat-silent').textContent = fmtInt(silent) + ' 户';
+        document.getElementById('csv-parse-note').textContent =
+          `已完成「${sourceLabel}」本地解析：共 ${records.length} 户（已去重），其中 ${fwd} 户红标高意向、${blocked} 户自动避雷拦截、${silent} 户沉默待补触点。`;
+        document.getElementById('btn-push-to-wb').disabled = false;
+        showToast(`本地解析完成：共 ${records.length} 户，筛出 ${fwd} 户红标高意向`);
+      }
+
+      function bindEvents() {
+        // Skin switcher
+        document.querySelectorAll('.skin-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-skin');
+            if (key !== state.skin) {
+              applySkin(key);
+              showToast('已切换行业皮肤：' + SKINS[key].label);
+            }
+          });
+        });
+
+        // CSV file upload & drag-drop
+        const fileInput = document.getElementById('csv-file-input');
+        const dropzone = document.getElementById('csv-dropzone');
+
+        document.getElementById('btn-choose-csv').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const rows = parseCSVText(String(reader.result || ''));
+            handleCSVParsed(rows, "本地脱敏表.csv");
+          };
+          reader.readAsText(file, 'UTF-8');
+          fileInput.value = '';
+        });
+
+        ['dragenter', 'dragover'].forEach((evt) => {
+          dropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            dropzone.classList.add('is-dragover');
+          });
+        });
+        ['dragleave', 'drop'].forEach((evt) => {
+          dropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('is-dragover');
+          });
+        });
+        dropzone.addEventListener('drop', (e) => {
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const rows = parseCSVText(String(reader.result || ''));
+            handleCSVParsed(rows, "本地脱敏表.csv");
+          };
+          reader.readAsText(file, 'UTF-8');
+        });
+
+        // 1-click load 15-row standard CSV sample
+        document.getElementById('btn-load-sample-csv').addEventListener('click', () => {
+          const csvStr = buildSampleCSV(state.skin);
+          const rows = parseCSVText(csvStr);
+          handleCSVParsed(rows, SKINS[state.skin].label + '·15户标准样例');
+        });
+
+        // Download sample CSV
+        document.getElementById('btn-download-csv').addEventListener('click', () => {
+          const csvStr = '\uFEFF' + buildSampleCSV(state.skin);
+          const blob = new Blob([csvStr], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = state.skin === 'appliance' ? '老客换新脱敏样例_15户.csv' : '老客复购脱敏样例_15户.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('已下载对应行业的 15 户脱敏 CSV 样例');
+        });
+
+        // Push CSV rows into Act 3 Workbench
+        document.getElementById('btn-push-to-wb').addEventListener('click', () => {
+          if (!state.csvParsedRows || state.csvParsedRows.length === 0) return;
+          state.wbSource = 'csv'; document.body.classList.add('cg-a1-own');cgSource('本次导入 · 仅使用所选客户记录');
+          state.customers = state.csvParsedRows.map((c) => ({ ...c, customDrafts: {}, scripts: { ...c.scripts } }));
+          state.selectedId = state.customers[0].id;
+          state.queueFilter = 'all';
+          document.querySelectorAll('#queue-filters .q-filter').forEach((f) => {
+            f.classList.toggle('is-active', f.getAttribute('data-filter') === 'all');
+          });
+          document.getElementById('csv-status-badge').textContent = `当前数据源：本地 CSV 导入（${state.customers.length} 户）`;
+          document.getElementById('wb-store-title').textContent = `本地 CSV 导入队列 · 共 ${state.customers.length} 户`;
+          document.getElementById('btn-reset-wb-source').style.display = 'inline-flex';
+          renderWorkbenchCounters();
+          renderQueueList();
+          renderCustomerDetail();
+          document.getElementById('act-3').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast(`已将 ${state.customers.length} 户本地 CSV 名单载入导购工作台`);
+        });
+
+        document.getElementById('btn-reset-wb-source').addEventListener('click', () => {
+          state.wbSource = 'preset';document.body.classList.remove('cg-a1-own');cgSource('行业样例 · 假设推算');
+          state.customers = clonePresetCustomers(state.skin);
+          state.selectedId = state.customers[0].id;
+          state.queueFilter = 'all';
+          document.querySelectorAll('#queue-filters .q-filter').forEach((f) => {
+            f.classList.toggle('is-active', f.getAttribute('data-filter') === 'all');
+          });
+          document.getElementById('csv-status-badge').textContent = '当前数据源：门店标准预设（6 户）';
+          document.getElementById('wb-store-title').textContent = `${SKINS[state.skin].storeName} · 今日优先队列`;
+          document.getElementById('btn-reset-wb-source').style.display = 'none';
+          renderWorkbenchCounters();
+          renderQueueList();
+          renderCustomerDetail();
+          showToast('已恢复门店标准预设队列');
+        });
+
+        // Act 1 Rules & Bet
+        const syncRuleCardClass = () => {
+          document.getElementById('rule-item-r1').classList.toggle('is-checked', state.rules.r1);
+          document.getElementById('rule-item-r2').classList.toggle('is-checked', state.rules.r2);
+          document.getElementById('rule-item-r3').classList.toggle('is-checked', state.rules.r3);
+          document.getElementById('rule-item-r4').classList.toggle('is-checked', state.rules.r4);
+        };
+
+        ['r1', 'r2', 'r3', 'r4'].forEach((rk) => {
+          document.getElementById('chk-' + rk).addEventListener('change', (e) => {
+            state.rules[rk] = Boolean(e.target.checked);
+            syncRuleCardClass();
+            renderAct1(false);
+          });
+        });
+
+        document.getElementById('slider-r1-spend').addEventListener('input', (e) => {
+          state.rules.r1Spend = Number(e.target.value);
+          if (!state.rules.r1) {
+            state.rules.r1 = true;
+            document.getElementById('chk-r1').checked = true;
+            syncRuleCardClass();
+          }
+          renderAct1(false);
+        });
+
+        document.querySelectorAll('.bet-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            state.bossBet = Number(pill.getAttribute('data-bet'));
+            document.querySelectorAll('.bet-pill').forEach((p) => p.classList.toggle('is-active', p === pill));
+            renderAct1(false);
+          });
+        });
+
+        document.getElementById('btn-reveal-bet').addEventListener('click', () => {
+          state.revealClicks++;
+          state.matrixView = 'radar';
+          document.getElementById('btn-view-radar').classList.add('is-active');
+          document.getElementById('btn-view-blind').classList.remove('is-active');
+          renderAct1(true);
+          showToast('已完成 5,000 人老客微池现场揭盲');
+        });
+
+        document.getElementById('btn-view-radar').addEventListener('click', () => {
+          state.matrixView = 'radar';
+          document.getElementById('btn-view-radar').classList.add('is-active');
+          document.getElementById('btn-view-blind').classList.remove('is-active');
+          renderMatrixSVG(evalAct1Pool());
+        });
+
+        document.getElementById('btn-view-blind').addEventListener('click', () => {
+          state.matrixView = 'blind';
+          document.getElementById('btn-view-blind').classList.add('is-active');
+          document.getElementById('btn-view-radar').classList.remove('is-active');
+          renderMatrixSVG(evalAct1Pool());
+        });
+
+        document.getElementById('btn-flip-mirror').addEventListener('click', () => {
+          state.mirrorFlipped = !state.mirrorFlipped;
+          renderMirror();
+        });
+
+        // Act 2 Presets & 4 Sliders
+        document.querySelectorAll('.preset-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            const pk = pill.getAttribute('data-preset');
+            const p = SKINS[state.skin].roi.presets[pk];
+            if (!p) return;
+            state.preset = pk;
+            state.sliders = { ...p };
+            document.getElementById('slider-n').value = p.n;
+            document.getElementById('slider-r').value = p.r;
+            document.getElementById('slider-m').value = p.m;
+            document.getElementById('slider-a').value = p.a;
+            document.querySelectorAll('.preset-pill').forEach((x) => x.classList.toggle('is-active', x === pill));
+            renderAct2();
+          });
+        });
+
+        function onSliderChange() {
+          state.sliders.n = Number(document.getElementById('slider-n').value);
+          state.sliders.r = Number(document.getElementById('slider-r').value);
+          state.sliders.m = Number(document.getElementById('slider-m').value);
+          state.sliders.a = Number(document.getElementById('slider-a').value);
+          state.preset = 'custom';
+          document.querySelectorAll('.preset-pill').forEach((x) => x.classList.remove('is-active'));
+          renderAct2();
+        }
+
+        ['slider-n', 'slider-r', 'slider-m', 'slider-a'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', onSliderChange);
+          document.getElementById(id).addEventListener('change', onSliderChange);
+        });
+
+        // Act 3 Queue Filters
+        document.querySelectorAll('#queue-filters .q-filter').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            saveCurrentDraft();
+            state.queueFilter = btn.getAttribute('data-filter');
+            document.querySelectorAll('#queue-filters .q-filter').forEach((b) => b.classList.toggle('is-active', b === btn));
+            renderQueueList();
+          });
+        });
+
+        // Act 3 Tone Switcher
+        document.querySelectorAll('#tone-pills .tone-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const c = getSelectedCustomer();
+            if (!c || c.blocked) return;
+            saveCurrentDraft();
+            c.tone = btn.getAttribute('data-tone');
+            renderCustomerDetail();
+          });
+        });
+
+        // Act 3 Script Editing & Reset
+        document.getElementById('script-textarea').addEventListener('input', () => {
+          const c = getSelectedCustomer();
+          if (!c || c.blocked) return;
+          saveCurrentDraft();
+          const hasCustom = Object.prototype.hasOwnProperty.call(c.customDrafts, c.tone);
+          document.getElementById('det-edited-badge').style.display = hasCustom ? 'inline-flex' : 'none';
+          document.getElementById('btn-reset-draft').style.display = hasCustom ? 'inline-flex' : 'none';
+        });
+
+        document.getElementById('btn-reset-draft').addEventListener('click', () => {
+          const c = getSelectedCustomer();
+          if (!c || c.blocked) return;
+          delete c.customDrafts[c.tone];
+          renderCustomerDetail();
+          showToast('已恢复智能建议草稿');
+        });
+
+        // Act 3 Copy Script
+        document.getElementById('btn-copy-script').addEventListener('click', () => {
+          const c = getSelectedCustomer();
+          if (!c || c.blocked) return;
+          const text = document.getElementById('script-textarea').value;
+          const suffix = c.voucherCode ? `\n【门店专属核销券码：${c.voucherCode}】` : '';
+          copyText(text + suffix, '专属话术已复制到剪贴板');
+        });
+
+        // Act 3 Human Approve & Generate Unique Voucher Code
+        document.getElementById('btn-approve-send').addEventListener('click', () => {
+          const c = getSelectedCustomer();
+          if (!c || c.blocked) return;
+          saveCurrentDraft();
+          if (c.status === 'pending') {
+            const now = new Date();
+            const mmdd = String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
+            const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+            const prefix = SKINS[state.skin].voucherPrefix;
+            c.voucherCode = `${prefix}-${mmdd}-${state.voucherSeq++}`;
+            c.approvedAt = hhmm;
+            c.status = 'sent';
+            renderWorkbenchCounters();
+            renderQueueList();
+            renderCustomerDetail();
+            showToast(`人工审核确认成功！已生成唯一核销码 ${c.voucherCode}`);
+          } else {
+            const text = document.getElementById('script-textarea').value + `\n【门店专属核销券码：${c.voucherCode}】`;
+            copyText(text, `已复制话术与核销码 ${c.voucherCode}`);
+          }
+        });
+
+        // Copy Voucher
+        document.getElementById('btn-copy-voucher').addEventListener('click', () => {
+          const c = getSelectedCustomer();
+          if (!c || !c.voucherCode) return;
+          copyText(c.voucherCode, `核销码 ${c.voucherCode} 已复制`);
+        });
+
+        // Mark Converted & Write Back Margin
+        document.getElementById('btn-mark-converted').addEventListener('click', () => {
+          const c = getSelectedCustomer();
+          if (!c || c.blocked || c.status === 'converted') return;
+          c.status = 'converted';
+          renderWorkbenchCounters();
+          renderQueueList();
+          renderCustomerDetail();
+          showToast(`已回写到店核销成交：锁定实增毛利 ${fmtRMB(c.estMargin)}`);
+        });
+
+        // Brief Modal triggers
+        ['btn-open-brief-top', 'btn-open-brief-hero', 'btn-open-brief-footer'].forEach((id) => {
+          document.getElementById(id).addEventListener('click', openBriefModal);
+        });
+
+        const closeBrief = () => document.getElementById('brief-modal').classList.remove('is-open');
+        document.getElementById('btn-close-brief').addEventListener('click', closeBrief);
+        document.getElementById('brief-modal').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) closeBrief();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeBrief();
+        });
+
+        document.getElementById('btn-copy-brief-text').addEventListener('click', () => {
+          copyText(buildPlainTextBrief(), '1 页老客增收决策简报（纯文本）已复制');
+        });
+        document.getElementById('btn-print-brief').addEventListener('click', () => {
+          window.print();
+        });
+
+        // Copy WeChat ID
+        document.getElementById('btn-copy-wechat').addEventListener('click', () => {
+          copyText('acg0401', '微信号 acg0401 已复制，添加请备注「体检复核」');
+        });
+      }
+
+      /* =========================================================================
+         13. BOOTSTRAP
+         ========================================================================= */
+      bindEvents();
+      applySkin('appliance');
+    })();
+  </script>
+<nav class="cg-related"><strong>接下来可以看看</strong><a href="../agent-08-xiaoshou/index.html">02 销售跟进与话术复盘 ↗</a><a href="../agent-03-mendian/index.html">05 多门店健康体检 ↗</a><a href="../../index.html?focus=3#consult">生成微信沟通卡 →</a></nav>
+<script>
+(()=>{
+ const id=x=>document.getElementById(x);
+ for(const el of document.querySelectorAll('[data-go]'))el.onclick=e=>{
+   e.preventDefault();const t=el.dataset.go;
+   if(t.startsWith('#'))id(t.slice(1)).scrollIntoView({block:'start'});
+   else id(t).click()
+ };
+ const modes={'clinic': 'skin-btn-clinic'};
+ const mode=new URLSearchParams(location.search).get('mode')||'';
+ const focus=key=>document.querySelectorAll('.cg-review,.cg-return,.cg-related a[href*="focus="]').forEach(el=>{el.href=el.href.replace(/focus=[^#]+/,'focus='+key)});
+ for(const [k,v] of Object.entries(modes))id(v)?.addEventListener('click',()=>focus(k||'3'));
+ for(const v of ['skin-btn-appliance'])id(v)?.addEventListener('click',()=>focus('3'));
+ const target=modes[mode]||modes[''];
+ if(target){id(target).click();setTimeout(()=>window.scrollTo({top:0,behavior:'instant'}),260)}
+})();
+</script><script src="../../assets/enterprise-drawer.js"></script></body>
+</html>

@@ -1,0 +1,1535 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T3｜5 样数据原料与关键岗位依赖 90 秒自检卡 · 超哥 AI 企业服务</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f6f1'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%231c1917'/%3E%3Ccircle cx='21' cy='16' r='5' fill='%23c25934'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      /* 暖白纸感底色体系（严格对齐统一视觉规范） */
+      --paper-0: #f8f6f1;
+      --paper-1: #efeae1;
+      --paper-card: #ffffff;
+      --paper-tint: #faf8f4;
+      --paper-canvas-edge: #e5dfd5;
+
+      /* 暖炭黑墨水文字体系 */
+      --ink-0: #1c1917;
+      --ink-1: #292524;
+      --ink-2: #57534e;
+      --ink-3: #78716c;
+
+      /* 超哥品牌专属陶土朱砂强调色 */
+      --accent: #c25934;
+      --accent-hover: #a84927;
+      --accent-soft: #f5e6df;
+      --accent-line: rgba(194, 89, 52, 0.28);
+
+      /* 语义状态色（严禁刺眼霓虹与旧蓝白主色） */
+      --ok: #2d6a4f;
+      --ok-soft: #e7f3ec;
+      --ok-line: rgba(45, 106, 79, 0.28);
+      --warn: #b45309;
+      --warn-soft: #fef3e2;
+      --warn-line: rgba(180, 83, 9, 0.28);
+      --danger: #b91c1c;
+      --danger-soft: #fdecec;
+      --danger-line: rgba(185, 28, 28, 0.26);
+
+      /* 暖灰细线与阴影 */
+      --line-1: #e6dfd3;
+      --line-2: #d8cfc0;
+      --line-strong: rgba(28, 25, 23, 0.16);
+      --shadow-card: 0 8px 28px rgba(28, 25, 23, 0.055), 0 1px 2px rgba(28, 25, 23, 0.04);
+      --shadow-elevated: 0 18px 48px rgba(28, 25, 23, 0.09), 0 1px 3px rgba(28, 25, 23, 0.05);
+
+      /* 离线字体栈 */
+      --ff-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ff-serif-cn: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      --ff-serif-en: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+      --ff-mono: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+
+      /* 圆角规范 */
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 18px;
+      --r-xl: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      color: var(--ink-0);
+      font-family: var(--ff-sans);
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background:
+        radial-gradient(ellipse at 14% 4%, rgba(194, 89, 52, 0.045), transparent 44%),
+        radial-gradient(ellipse at 86% 6%, rgba(216, 207, 192, 0.28), transparent 40%),
+        linear-gradient(180deg, #faf8f4 0%, #f8f6f1 48%, #f5f1e9 100%);
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(180deg, transparent 0 79px, rgba(28, 25, 23, 0.022) 79px 80px),
+        repeating-linear-gradient(90deg, transparent 0 179px, rgba(28, 25, 23, 0.016) 179px 180px);
+    }
+
+    .mono {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* ---------------- Unified Sticky Masthead ---------------- */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(248, 246, 241, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line-2);
+    }
+
+    .masthead__inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 11px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .masthead__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink-0);
+    }
+
+    .brand-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .brand-seal__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink-0);
+    }
+
+    .brand-seal__orb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .brand-name {
+      font-family: var(--ff-serif-cn);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-0);
+      white-space: nowrap;
+    }
+
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-2);
+      background: var(--paper-card);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .back-pill:hover {
+      border-color: var(--accent-line);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .tool-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tool-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: transparent;
+      border: 1px solid transparent;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tool-pill:hover {
+      color: var(--ink-0);
+      background: var(--paper-1);
+      border-color: var(--line-2);
+    }
+
+    .tool-pill.is-active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 2px 10px rgba(194, 89, 52, 0.24);
+    }
+
+    /* ---------------- Main Shell ---------------- */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ---------------- Editorial Hero ---------------- */
+    .hero {
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-xl);
+      padding: 26px 28px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero__top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero__eyebrow {
+      font-family: var(--ff-serif-en);
+      font-style: italic;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .hero__title {
+      font-family: var(--ff-serif-cn);
+      font-size: 33px;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      color: var(--ink-0);
+      margin-bottom: 10px;
+    }
+
+    .hero__sub {
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--ink-2);
+      max-width: 660px;
+      margin-bottom: 14px;
+    }
+
+    .hero__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line-2);
+      color: var(--ink-1);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .tag-chip__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Elevated White Readiness Plaque */
+    .kpi-plaque {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kpi-plaque__eyebrow {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .kpi-plaque__main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dashed var(--line-2);
+      padding-bottom: 10px;
+    }
+
+    .kpi-plaque__num {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--ink-0);
+    }
+
+    .kpi-plaque__num.is-red { color: var(--danger); }
+    .kpi-plaque__num.is-amber { color: var(--warn); }
+    .kpi-plaque__num.is-green { color: var(--ok); }
+
+    .kpi-plaque__sub {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .kpi-plaque__cell-label {
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    .kpi-plaque__cell-val {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-0);
+      margin-top: 2px;
+    }
+
+    .hero__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 15px;
+      border-top: 1px solid var(--line-2);
+    }
+
+    .preset-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ---------------- Buttons & Badges ---------------- */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line-2);
+      background: var(--paper-card);
+      color: var(--ink-1);
+      font-family: var(--ff-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--line-strong);
+      background: var(--paper-tint);
+      transform: translateY(-1px);
+    }
+
+    .btn--sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn--primary {
+      background: var(--ink-0);
+      color: #ffffff;
+      border-color: var(--ink-0);
+    }
+
+    .btn--primary:hover {
+      background: #2f2a27;
+      border-color: #2f2a27;
+      color: #ffffff;
+    }
+
+    .btn--accent {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn--accent:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn--soft-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-line);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge--ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-line); }
+    .badge--warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-line); }
+    .badge--danger { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-line); }
+    .badge--accent { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line); }
+    .badge--neutral { background: var(--paper-1); color: var(--ink-2); border: 1px solid var(--line-2); }
+
+    /* ---------------- Cards ---------------- */
+    .card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-1);
+    }
+
+    .card__eyebrow {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .card__title {
+      font-family: var(--ff-serif-cn);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-0);
+      line-height: 1.3;
+    }
+
+    .card__sub {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    /* ---------------- 5 Data Materials Matrix ---------------- */
+    .mat-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.65fr);
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line-1);
+      align-items: center;
+    }
+
+    .mat-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .mat-name {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .mat-num {
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      border-radius: 7px;
+      padding: 2px 7px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .mat-name b {
+      display: block;
+      font-size: 14.5px;
+      color: var(--ink-0);
+      margin-bottom: 2px;
+    }
+
+    .mat-name span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      line-height: 1.5;
+    }
+
+    .mat-opts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .mopt {
+      appearance: none;
+      padding: 9px 7px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line-2);
+      background: var(--paper-tint);
+      font-family: var(--ff-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .mopt:hover {
+      border-color: var(--line-strong);
+      color: var(--ink-0);
+      background: var(--paper-1);
+    }
+
+    .mopt.on-3 {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+      box-shadow: 0 2px 8px rgba(45, 106, 79, 0.14);
+    }
+
+    .mopt.on-2 {
+      background: var(--paper-1);
+      border-color: var(--ink-0);
+      color: var(--ink-0);
+      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.10);
+    }
+
+    .mopt.on-1 {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: var(--warn);
+      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.14);
+    }
+
+    .mopt.on-0 {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+      box-shadow: 0 2px 8px rgba(185, 28, 28, 0.14);
+    }
+
+    /* ---------------- 3 Single-Point Bombs ---------------- */
+    .bomb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bomb-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 13px 15px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--warn-line);
+      border-left: 4px solid var(--warn);
+      background: var(--warn-soft);
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--ink-1);
+      line-height: 1.6;
+      transition: all 0.16s ease;
+    }
+
+    .bomb-item:hover {
+      border-color: var(--accent);
+    }
+
+    .bomb-item.is-checked {
+      background: var(--danger-soft);
+      border-color: var(--danger-line);
+      border-left-color: var(--danger);
+      color: var(--ink-0);
+    }
+
+    .bomb-item input {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--danger);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .bomb-item b {
+      color: var(--warn);
+    }
+
+    .bomb-item.is-checked b {
+      color: var(--danger);
+    }
+
+    /* ---------------- Verdict Banner + Inline SVG Chart ---------------- */
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .res-box {
+      border-radius: var(--r-lg);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .res-box.red {
+      background: linear-gradient(180deg, #fffafa 0%, var(--danger-soft) 100%);
+      border: 1.5px solid var(--danger-line);
+      border-left: 5px solid var(--danger);
+      color: var(--ink-0);
+    }
+
+    .res-box.amber {
+      background: linear-gradient(180deg, #fffdf9 0%, var(--warn-soft) 100%);
+      border: 1.5px solid var(--warn-line);
+      border-left: 5px solid var(--warn);
+      color: var(--ink-0);
+    }
+
+    .res-box.green {
+      background: linear-gradient(180deg, #fafdfb 0%, var(--ok-soft) 100%);
+      border: 1.5px solid var(--ok-line);
+      border-left: 5px solid var(--ok);
+      color: var(--ink-0);
+    }
+
+    .res-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .res-title {
+      font-family: var(--ff-serif-cn);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .res-box.red .res-title { color: var(--danger); }
+    .res-box.amber .res-title { color: var(--warn); }
+    .res-box.green .res-title { color: var(--ok); }
+
+    .res-desc {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink-1);
+    }
+
+    .res-score-wrap {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .res-score {
+      font-family: var(--ff-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .res-box.red .res-score { color: var(--danger); }
+    .res-box.amber .res-score { color: var(--warn); }
+    .res-box.green .res-score { color: var(--ok); }
+
+    .res-score-cap {
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 4px;
+    }
+
+    .svg-panel {
+      background: var(--paper-card);
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* ---------------- Priority Table & Warning Callout ---------------- */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line-1);
+      border-radius: var(--r-md);
+      background: var(--paper-card);
+    }
+
+    .rec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 620px;
+    }
+
+    .rec-table th,
+    .rec-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line-1);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .rec-table th {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+      background: var(--paper-1);
+      border-bottom: 1px solid var(--line-2);
+    }
+
+    .rec-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .inline-hook {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: var(--r-md);
+      background: linear-gradient(180deg, #fffdf9 0%, #fcf6ee 100%);
+      border: 1px solid var(--accent-line);
+      border-left: 4px solid var(--accent);
+      font-size: 12.5px;
+      line-height: 1.68;
+      color: var(--ink-1);
+    }
+
+    .inline-hook b {
+      color: var(--accent);
+    }
+
+    /* ---------------- Privacy & Editorial Conversion Card ---------------- */
+    .privacy-strip {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--r-md);
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      box-shadow: var(--shadow-card);
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .privacy-strip__icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hook-card {
+      background: var(--paper-1);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-xl);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) 196px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hook-card__title {
+      font-family: var(--ff-serif-cn);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-0);
+      margin-bottom: 8px;
+    }
+
+    .hook-card p {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.7;
+    }
+
+    .hook-card ul {
+      margin: 8px 0 12px 18px;
+      font-size: 13px;
+      color: var(--ink-1);
+      line-height: 1.7;
+    }
+
+    .hook-boundary {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-bottom: 14px;
+    }
+
+    .hook-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .qr-box {
+      background: var(--paper-card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-md);
+      padding: 12px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .qr-box img {
+      width: 152px;
+      height: 152px;
+      display: block;
+      margin: 0 auto 8px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .qr-cap {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    .site-foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-3);
+      padding-top: 4px;
+    }
+
+    /* ---------------- Floating Toast ---------------- */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--ink-0);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(28, 25, 23, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 300;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ---------------- Responsive Rules (390px Zero Overflow) ---------------- */
+    @media (max-width: 920px) {
+      .hero__top,
+      .verdict-grid,
+      .mat-row,
+      .hook-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .qr-box {
+        max-width: 204px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .masthead__inner {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      .masthead__left {
+        gap: 8px;
+      }
+      .brand-name {
+        font-size: 12.5px;
+      }
+      .back-pill {
+        padding: 4px 9px;
+        font-size: 11.5px;
+      }
+      .tool-nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .page-shell {
+        padding: 14px 12px 44px;
+        gap: 16px;
+      }
+      .hero {
+        padding: 18px 16px;
+        border-radius: var(--r-lg);
+      }
+      .hero__title {
+        font-size: 24px;
+      }
+      .hero__sub {
+        font-size: 13.5px;
+      }
+      .card {
+        padding: 16px 14px;
+        border-radius: var(--r-md);
+      }
+      .card__title {
+        font-size: 17px;
+      }
+      .mat-opts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .res-box {
+        padding: 18px 16px;
+      }
+      .res-title {
+        font-size: 17.5px;
+      }
+      .res-score {
+        font-size: 26px;
+      }
+      .hook-card {
+        padding: 18px 16px;
+      }
+      .hook-btns .btn {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      body { background: #ffffff !important; }
+      body::before,
+      .masthead,
+      .hero__bar,
+      .hook-btns,
+      .toast { display: none !important; }
+      .page-shell { padding: 0 !important; max-width: 100% !important; }
+      .card, .hero, .res-box, .svg-panel, .hook-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .hook-card {
+        grid-template-columns: 1fr 164px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Unified Sticky Masthead -->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__left">
+        <a class="brand-link" href="../index.html" aria-label="返回超哥 AI 企业服务总入口">
+          <span class="brand-seal" aria-hidden="true">
+            <span class="brand-seal__dot"></span>
+            <span class="brand-seal__orb"></span>
+          </span>
+          <span class="brand-name">超哥 AI 企业服务 · 老板自测体检箱</span>
+        </a>
+        <a class="back-pill" href="../index.html" title="返回超哥 AI 企业服务总入口">← 返回总入口</a>
+      </div>
+      <nav class="tool-nav" aria-label="老板自测工具切换">
+        <a class="tool-pill" href="./01_3分钟现场诊断仪.html" title="T1｜3 分钟现场诊断仪（漏钱雷达）">T1 经营体检</a>
+        <a class="tool-pill" href="./05_盈利红线与现金谷底双模滑杆器.html" title="T2｜盈利红线与现金谷底双模滑杆器">T2 盈利现金流</a>
+        <a class="tool-pill is-active" href="./06_5样数据原料与人肉炸弹自检卡.html" aria-current="page" title="T3｜5 样数据原料与关键岗位依赖 90 秒自检卡">T3 原料自检</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Magazine Hero -->
+    <section class="hero" aria-label="工具总览">
+      <div class="hero__top">
+        <div>
+          <div class="hero__eyebrow">TOOL 03 · DATA READINESS &amp; SINGLE-POINT RISK</div>
+          <h1 class="hero__title">5 样数据原料与关键岗位依赖 90 秒自检卡</h1>
+          <p class="hero__sub">
+            遵循「标准化 → 数据化 → 智能化」顺序：90 秒测清公司表格底子能不能直接接 AI、有没有一请假就瘫痪的人肉单点炸弹，避免在脏底表上盲目重金买外包。
+          </p>
+          <div class="hero__tags">
+            <span class="tag-chip"><span class="tag-chip__dot"></span>GAIN 企业 AI 落地法前置体检</span>
+            <span class="tag-chip"><span class="tag-chip__dot"></span>轻量数据中台平替门槛核验</span>
+            <span class="tag-chip"><span class="tag-chip__dot"></span>纯本机运行零上传</span>
+          </div>
+        </div>
+        <div class="kpi-plaque" aria-live="polite">
+          <div class="kpi-plaque__eyebrow">DATA BASELINE SCORE · 底座就绪度</div>
+          <div class="kpi-plaque__main">
+            <span class="kpi-plaque__num is-amber" id="heroScore">6 / 15</span>
+            <span class="badge badge--danger" id="heroStatusBadge">红灯警示</span>
+          </div>
+          <div class="kpi-plaque__sub">
+            <div>
+              <div class="kpi-plaque__cell-label">5 样原料原始得分</div>
+              <div class="kpi-plaque__cell-val" id="heroRawScore">6 / 15 分</div>
+            </div>
+            <div>
+              <div class="kpi-plaque__cell-label">关键岗位依赖命中扣分</div>
+              <div class="kpi-plaque__cell-val" id="heroBombText" style="color: var(--ok);">0 项（-0 分）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__bar">
+        <div class="preset-group" role="group" aria-label="快捷对照情景">
+          <button type="button" class="btn btn--sm" id="btnPresetDefault">默认自测状态</button>
+          <button type="button" class="btn btn--sm" id="btnPresetRisk">对照：高危脏表+单点炸弹</button>
+          <button type="button" class="btn btn--sm" id="btnPresetReady">对照：轻量中台达标绿灯</button>
+        </div>
+        <div class="hero__actions">
+          <button type="button" class="btn btn--soft-accent" id="btnJumpHook">理不清底表？免费看表头</button>
+          <button type="button" class="btn btn--primary" id="btnPrint">打印 / 存为 PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: 5 Core Data Materials -->
+    <section class="card" aria-label="5样核心数据原料勾表">
+      <div class="card__head">
+        <div>
+          <div class="card__eyebrow">STEP 01 · FIVE CORE DATA RAW MATERIALS</div>
+          <h2 class="card__title">一、老板听得懂的 5 样核心数据原料勾表</h2>
+          <p class="card__sub">请按真实情况逐项点选（严禁含糊，拿不准就选「有但不准/散」或「全靠脑记/无」）</p>
+        </div>
+        <span class="badge badge--neutral" id="matSummaryBadge">已达标 0 / 5 项</span>
+      </div>
+      <div id="matBox"></div>
+    </section>
+
+    <!-- Section 2: 3 Single-Point Human Bombs -->
+    <section class="card" aria-label="关键岗位依赖探针">
+      <div class="card__head">
+        <div>
+          <div class="card__eyebrow">STEP 02 · THREE SINGLE-POINT RISK PROBES</div>
+          <h2 class="card__title">二、3 个「关键岗位依赖」一票测谎探针</h2>
+          <p class="card__sub">命中任意 1 条即触发底座红灯预警，并直接扣减 3 分就绪度（先拆弹再上系统）</p>
+        </div>
+        <span class="badge badge--warn" id="bombCountBadge">当前命中 0 / 3 项</span>
+      </div>
+      <div class="bomb-list">
+        <label class="bomb-item" id="bombLabel1">
+          <input type="checkbox" id="b1">
+          <span><b>炸弹 1（单点人工交接）：</b>全公司最核心的那张客户 / 返点 / 对账表挂在某 1 名老员工电脑里，他下周请假 7 天没人敢动或接不上。</span>
+        </label>
+        <label class="bomb-item" id="bombLabel2">
+          <input type="checkbox" id="b2">
+          <span><b>炸弹 2（口径分裂打架）：</b>「上个月真实卖了多少钱、赚了多少毛利」，老板、财务和业务手里至少有 2 个对不上的版本。</span>
+        </label>
+        <label class="bomb-item" id="bombLabel3">
+          <input type="checkbox" id="b3">
+          <span><b>炸弹 3（凭记忆拍脑袋）：</b>抽查上月 1 个流失客户或 1 笔退单，没法在电脑 10 秒拉出全过程，只能靠脑子估或去问人。</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Section 3: Real-Time Verdict + Custom Editorial SVG -->
+    <section class="verdict-grid" aria-label="实时诊断裁决与五维原料图">
+      <div class="res-box red" id="resBox" aria-live="polite">
+        <div class="res-top">
+          <div>
+            <div class="card__eyebrow" id="resEyebrow">REAL-TIME BASELINE VERDICT</div>
+            <div class="res-title" id="resTitle">—</div>
+          </div>
+          <div class="res-score-wrap">
+            <div class="res-score" id="resScore">6 / 15</div>
+            <div class="res-score-cap">有效就绪度</div>
+          </div>
+        </div>
+        <div class="res-desc" id="resDesc">—</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px dashed var(--line-2);">
+          <button type="button" class="btn btn--accent btn--sm" id="btnCopySummaryTop">一键复制 5 样原料体检摘要</button>
+          <span class="badge badge--neutral" id="verdictPathTag">建议路径：先立标准补 2 张底表</span>
+        </div>
+      </div>
+
+      <div class="svg-panel">
+        <div>
+          <div class="card__eyebrow">FIVE-PILLAR READINESS PROFILE</div>
+          <h3 class="card__title" style="font-size:16.5px;">5 样数据原料就绪水位图</h3>
+          <p class="card__sub">绿 = 已有且唯一(3分) · 炭 = 有但散(2分) · 琥珀 = 仅一半(1分) · 红 = 缺失(0分)</p>
+        </div>
+        <svg id="readinessSvg" class="chart-svg" viewBox="0 0 460 198" role="img" aria-label="5样数据原料就绪水位柱图"></svg>
+      </div>
+    </section>
+
+    <!-- Section 4: Priority 2 Tables & 3 Fields -->
+    <section class="card" aria-label="优先补齐的核心表清单">
+      <div class="card__head">
+        <div>
+          <div class="card__eyebrow">STEP 03 · LIGHTWEIGHT DATA HUB ROADMAP</div>
+          <h2 class="card__title">三、轻量数据中台平替：最急需先补齐的核心表与 3 个字段</h2>
+          <p class="card__sub">不用买昂贵重型数仓，先把最赚钱链条上的 2 张目录立稳，先治死账再接智能体</p>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="rec-table">
+          <thead>
+            <tr>
+              <th style="width: 30%;">建议优先补齐的核心表（概念级）</th>
+              <th style="width: 34%;">必须锁死的 3 个核心字段</th>
+              <th style="width: 36%;">补齐后立刻解锁的增收 / 止血能力</th>
+            </tr>
+          </thead>
+          <tbody id="recBody"></tbody>
+        </table>
+      </div>
+      <div class="inline-hook">
+        <b>重要提醒（3 大脏表陷阱）：</b>知道缺什么字段，不等于直接自己合并表格——<b>微信昵称撞名</b>、<b>一单多商品行重复加总</b>、<b>成交与全额退款混在同一张表</b>，是最容易把真实毛利算翻倍的 3 个隐形坑。不确定自家导出的 Excel 有没有这些坑，可以复制体检摘要发我免费看一眼脱敏表头。
+      </div>
+    </section>
+
+    <!-- Privacy Notice -->
+    <div class="privacy-strip">
+      <div class="privacy-strip__icon" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <strong style="color:var(--ink-0);display:block;margin-bottom:2px;">防泄密本地测算声明（零云端上传）</strong>
+        本自检卡全部打分、炸弹核验与补表建议均在浏览器本地实时完成，绝不上传云端；正式入企梳理表头与轻量中台可全程脱敏并在企业内网独立运行。
+      </div>
+    </div>
+
+    <!-- Editorial Conversion Card -->
+    <section class="hook-card" id="hookCard" aria-label="1对1表头复核预约">
+      <div>
+        <div class="card__eyebrow">1-ON-1 DATA BASELINE REVIEW · 免费看表头</div>
+        <h2 class="hook-card__title">测完发现底座亮红灯？先别重金买全自动系统</h2>
+        <p>发 1 份脱敏表头（只留前 10 行、遮掉敏感手机号）给超哥，帮你做一次 15 分钟底座复核：</p>
+        <ul>
+          <li>帮你判断这 2 张核心底表怎么低成本洗通、避开重复加总与口径打架坑；</li>
+          <li>指出公司当前最先该切哪 1 个 2–6 周见真增收的轻量 BI / CRM 方案。</li>
+        </ul>
+        <div class="hook-boundary">
+          <strong>边界声明：</strong>初步表头复核用于判断数据底座卡点与首期切入优先级，不包含完整进企调研、多源脏表清洗代码与定制开发。
+        </div>
+        <div class="hook-btns">
+          <button type="button" class="btn btn--accent" id="btnCopyWechat">一键复制微信号 acg0401</button>
+          <button type="button" class="btn" id="btnCopySummary">一键复制 5 样原料体检摘要</button>
+          <span class="badge badge--neutral">添加请备注：体检复核</span>
+        </div>
+      </div>
+      <div class="qr-box">
+        <img src="./wechat_qr.png" alt="超哥微信二维码 acg0401" width="152" height="152">
+        <div class="qr-cap">微信扫码 · 备注「体检复核」</div>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      超哥 AI 企业服务 · 老板自测体检箱（T3）｜ 纯本机零上传运行 · 严格遵循「标准化 → 数据化 → 智能化」
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const AUTHOR_HOOK = {
+      wechatId: 'acg0401',
+      wechatRemark: '体检复核'
+    };
+
+    const MATERIALS = [
+      { id: 'm1', code: '01', short: '客户归属', name: '客户归属与联系人', hint: '谁跟进、从哪来的、现在到哪一步（而不是只躺在员工个人微信里）', val: 1 },
+      { id: 'm2', code: '02', short: '成交实收', name: '真实成交价与优惠', hint: '每笔实收多少钱，而不是只记牌面标价或含券虚高额', val: 2 },
+      { id: 'm3', code: '03', short: '退换坏账', name: '退换 / 退款 / 坏账记录', hint: '独立按原单精准扣减，而不是月底和总账糊成一锅', val: 1 },
+      { id: 'm4', code: '04', short: '成本底价', name: '成本底价 / 投流花费', hint: '每单到底赚没赚钱的采购底价、履约与投流红线底数', val: 2 },
+      { id: 'm5', code: '05', short: '沟通原文', name: '跟进与客诉过程原文', hint: '通话录音或微信沟通原文，而非事后拍脑袋一句话总结', val: 0 }
+    ];
+
+    const LABELS = [
+      { v: 3, txt: '已有且唯一' },
+      { v: 2, txt: '有但不准/散' },
+      { v: 1, txt: '只有一半' },
+      { v: 0, txt: '全靠脑记/无' }
+    ];
+
+    const DEFAULT_VALS = [1, 2, 1, 2, 0];
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2800);
+    }
+
+    function copyText(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallbackCopy(txt, msg));
+      } else {
+        fallbackCopy(txt, msg);
+      }
+    }
+
+    function fallbackCopy(txt, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('复制受浏览器限制，请手动选中微信号 acg0401');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderMats() {
+      const box = document.getElementById('matBox');
+      box.innerHTML = MATERIALS.map((m, idx) => `
+        <div class="mat-row">
+          <div class="mat-name">
+            <span class="mat-num">${m.code}</span>
+            <div>
+              <b>${m.name}</b>
+              <span>${m.hint}</span>
+            </div>
+          </div>
+          <div class="mat-opts" role="group" aria-label="${m.name}">
+            ${LABELS.map((l) => `
+              <button type="button" class="mopt ${m.val === l.v ? 'on-' + l.v : ''}" data-mat="${idx}" data-val="${l.v}" aria-pressed="${m.val === l.v ? 'true' : 'false'}">${l.txt}</button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('.mopt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.mat, 10);
+          const v = parseInt(btn.dataset.val, 10);
+          MATERIALS[idx].val = v;
+          renderMats();
+          calc();
+        });
+      });
+    }
+
+    function renderReadinessSvg(bombs) {
+      const svg = document.getElementById('readinessSvg');
+      const W = 460, H = 198;
+      const padL = 78, padR = 76, topY = 14, rowH = 30, barH = 16;
+      const maxBarW = W - padL - padR;
+
+      const colorByVal = { 3: '#2d6a4f', 2: '#57534e', 1: '#b45309', 0: '#b91c1c' };
+      const tagByVal = { 3: '3分·达标', 2: '2分·分散', 1: '1分·残缺', 0: '0分·缺失' };
+
+      let html = '';
+      // Reference vertical ticks 0,1,2,3
+      [0, 1, 2, 3].forEach((v) => {
+        const x = padL + (v / 3) * maxBarW;
+        html += `<line x1="${x}" y1="${topY - 4}" x2="${x}" y2="${topY + 5 * rowH - 6}" stroke="#e6dfd3" stroke-width="1" stroke-dasharray="${v === 0 ? '' : '3 3'}"/>`;
+      });
+
+      MATERIALS.forEach((m, i) => {
+        const y = topY + i * rowH;
+        const col = colorByVal[m.val];
+        const w = Math.max(6, (m.val / 3) * maxBarW);
+        html += `<text x="${padL - 10}" y="${y + 12}" text-anchor="end" font-size="11.5" font-weight="600" fill="#292524">${m.code} ${m.short}</text>`;
+        html += `<rect x="${padL}" y="${y}" width="${maxBarW}" height="${barH}" rx="5" fill="#f3eee6"/>`;
+        html += `<rect x="${padL}" y="${y}" width="${w}" height="${barH}" rx="5" fill="${col}" fill-opacity="${m.val === 0 ? '0.28' : '0.88'}"/>`;
+        html += `<text x="${padL + maxBarW + 8}" y="${y + 12}" font-size="11" font-weight="700" fill="${col}" font-family="var(--ff-mono)">${tagByVal[m.val]}</text>`;
+      });
+
+      // Bottom bomb penalty bar
+      const by = topY + 5 * rowH + 6;
+      const bombFill = bombs > 0 ? '#fdecec' : '#e7f3ec';
+      const bombStroke = bombs > 0 ? 'rgba(185,28,28,0.28)' : 'rgba(45,106,79,0.28)';
+      const bombTextCol = bombs > 0 ? '#b91c1c' : '#2d6a4f';
+      const bombMsg = bombs > 0
+        ? `关键岗位依赖扣分：命中 ${bombs} 项，强制扣减 -${bombs * 3} 分并触发红灯阻断`
+        : '关键岗位依赖探针：0 项命中，未触发单点瘫痪阻断';
+      html += `<rect x="4" y="${by}" width="${W - 8}" height="26" rx="7" fill="${bombFill}" stroke="${bombStroke}"/>`;
+      html += `<text x="${W / 2}" y="${by + 16.5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${bombTextCol}">${bombMsg}</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    function calc() {
+      const rawSum = MATERIALS.reduce((s, m) => s + m.val, 0);
+      const readyCnt = MATERIALS.filter((m) => m.val === 3).length;
+      const bombIds = ['b1', 'b2', 'b3'];
+      const bombs = bombIds.filter((id) => document.getElementById(id).checked).length;
+
+      bombIds.forEach((id, idx) => {
+        const lbl = document.getElementById(`bombLabel${idx + 1}`);
+        if (lbl) lbl.classList.toggle('is-checked', document.getElementById(id).checked);
+      });
+
+      const eff = Math.max(0, rawSum - bombs * 3);
+
+      // Sync badges & Hero Plaque
+      document.getElementById('matSummaryBadge').textContent = `已达标 ${readyCnt} / 5 项`;
+      const bombBadge = document.getElementById('bombCountBadge');
+      bombBadge.textContent = `当前命中 ${bombs} / 3 项`;
+      bombBadge.className = bombs > 0 ? 'badge badge--danger' : 'badge badge--ok';
+
+      document.getElementById('heroScore').textContent = `${eff} / 15`;
+      document.getElementById('heroRawScore').textContent = `${rawSum} / 15 分`;
+      const heroBomb = document.getElementById('heroBombText');
+      heroBomb.textContent = `${bombs} 项（-${bombs * 3} 分）`;
+      heroBomb.style.color = bombs > 0 ? 'var(--danger)' : 'var(--ok)';
+
+      document.getElementById('resScore').textContent = `${eff} / 15`;
+
+      const rb = document.getElementById('resBox');
+      const heroScoreEl = document.getElementById('heroScore');
+      const heroBadge = document.getElementById('heroStatusBadge');
+      const pathTag = document.getElementById('verdictPathTag');
+
+      if (bombs >= 1 || eff < 7) {
+        rb.className = 'res-box red';
+        heroScoreEl.className = 'kpi-plaque__num is-red';
+        heroBadge.className = 'badge badge--danger';
+        heroBadge.textContent = bombs >= 1 ? `命中 ${bombs} 颗炸弹 · 红灯` : '底座不足 · 红灯';
+        pathTag.textContent = '建议路径：先拆弹补齐前 2 张核心底表';
+        document.getElementById('resTitle').textContent = `底座亮红灯（命中 ${bombs} 个炸弹）：严禁盲目上系统`;
+        document.getElementById('resDesc').textContent = '当前底表主键缺失且高度依赖人肉记忆，此时无论重金外包还是硬上复杂智能体，90% 都会算错假账或一线弃用烂尾。必须先花 1 周按下方目录把前 2 张核心底表立起来！';
+      } else if (eff < 12) {
+        rb.className = 'res-box amber';
+        heroScoreEl.className = 'kpi-plaque__num is-amber';
+        heroBadge.className = 'badge badge--warn';
+        heroBadge.textContent = '局部留痕 · 黄灯破冰';
+        pathTag.textContent = '建议路径：80 分轻量方案边跑边补';
+        document.getElementById('resTitle').textContent = '局部留痕可单点破冰：适合用「80 分轻工具」边跑边补';
+        document.getElementById('resDesc').textContent = '不用花大钱重建重型数仓，优先围绕「已有或半准」的赚钱环节先跑通第 1 个增收小样板，再用标准化字段规则把缺失的 1–2 项原料顺手补齐。';
+      } else {
+        rb.className = 'res-box green';
+        heroScoreEl.className = 'kpi-plaque__num is-green';
+        heroBadge.className = 'badge badge--ok';
+        heroBadge.textContent = '底座达标 · 绿灯可跑';
+        pathTag.textContent = '建议路径：直接上线轻量 BI / CRM 驾驶舱';
+        document.getElementById('resTitle').textContent = '轻量数据中台底座达标：可直接起跑增收与利润看板';
+        document.getElementById('resDesc').textContent = '你们的数据底子比 90% 同行干净，完全不需要采购重型传统软件，直接用 AI 叠加轻量宽表脚本几天就能搭出老板驾驶舱与一线跟进工作台。';
+      }
+
+      // Dynamic priority table
+      const recs = [];
+      if (MATERIALS[0].val <= 1 || MATERIALS[4].val <= 1) {
+        recs.push({
+          tbl: '① 客户资产与跟进主表（轻量 CRM 底座）',
+          cols: '客户唯一编号（脱敏手机号） · 归属负责人编号 · 当前意向阶段与沟通原文索引',
+          gain: '防止核心销售离职带走老客，直接解锁老客复购唤醒与销冠话术复盘'
+        });
+      }
+      if (MATERIALS[1].val <= 2 || MATERIALS[2].val <= 2 || MATERIALS[3].val <= 2) {
+        recs.push({
+          tbl: '② 真实订单与净毛利流水表（轻量 BI 底座）',
+          cols: '订单唯一编号 · 实付净额（精准扣券与退单） · 变动采购与投流分摊成本',
+          gain: '告别牌面假毛利，立刻揪出越卖越亏的黑洞商品与促销折让漏洞'
+        });
+      }
+      if (!recs.length) {
+        recs.push({
+          tbl: '① 跨表统一主键与独立业务规则参数表',
+          cols: '客户与订单唯一主键 · 退货关联原单号 · 独立业务判断红线阈值表',
+          gain: '把现有干净表格串成自动运转链路，跑出每日经营预警与主管把关清单'
+        });
+      }
+      document.getElementById('recBody').innerHTML = recs
+        .map((r) => `<tr><td><strong style="color:var(--ink-0);">${r.tbl}</strong></td><td>${r.cols}</td><td style="color:var(--ink-2);">${r.gain}</td></tr>`)
+        .join('');
+
+      renderReadinessSvg(bombs);
+    }
+
+    function buildSummaryText() {
+      const bombs = ['b1', 'b2', 'b3'].filter((id) => document.getElementById(id).checked).length;
+      return [
+        '【5 样数据原料与关键岗位依赖 90 秒体检摘要】',
+        `有效就绪度：${document.getElementById('resScore').textContent}（命中关键岗位依赖：${bombs} 个）`,
+        `诊断结论：${document.getElementById('resTitle').textContent}`,
+        ...MATERIALS.map((m) => `- ${m.code} ${m.name}：${LABELS.find((l) => l.v === m.val).txt}`),
+        '诉求：想发 1 份前 10 行脱敏表头给超哥看看怎么低成本理顺底座'
+      ].join('\n');
+    }
+
+    // Event bindings
+    ['b1', 'b2', 'b3'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', calc);
+    });
+
+    document.getElementById('btnPresetDefault').addEventListener('click', () => {
+      MATERIALS.forEach((m, i) => { m.val = DEFAULT_VALS[i]; });
+      ['b1', 'b2', 'b3'].forEach((id) => { document.getElementById(id).checked = false; });
+      renderMats();
+      calc();
+      showToast('已恢复默认自测初始状态');
+    });
+
+    document.getElementById('btnPresetRisk').addEventListener('click', () => {
+      [1, 1, 0, 1, 0].forEach((v, i) => { MATERIALS[i].val = v; });
+      document.getElementById('b1').checked = true;
+      document.getElementById('b2').checked = true;
+      document.getElementById('b3').checked = false;
+      renderMats();
+      calc();
+      showToast('已加载对照情景：高危脏表 + 2 项关键岗位依赖');
+    });
+
+    document.getElementById('btnPresetReady').addEventListener('click', () => {
+      [3, 3, 3, 3, 2].forEach((v, i) => { MATERIALS[i].val = v; });
+      ['b1', 'b2', 'b3'].forEach((id) => { document.getElementById(id).checked = false; });
+      renderMats();
+      calc();
+      showToast('已加载对照情景：轻量数据中台达标绿灯');
+    });
+
+    document.getElementById('btnJumpHook').addEventListener('click', () => {
+      document.getElementById('hookCard').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+    document.getElementById('btnCopyWechat').addEventListener('click', () => {
+      copyText(AUTHOR_HOOK.wechatId, `已复制微信号 ${AUTHOR_HOOK.wechatId}（添加请备注：${AUTHOR_HOOK.wechatRemark}）`);
+    });
+    document.getElementById('btnCopySummary').addEventListener('click', () => {
+      copyText(buildSummaryText(), '已复制 5 样原料体检摘要！打开微信粘贴发给超哥即可');
+    });
+    document.getElementById('btnCopySummaryTop').addEventListener('click', () => {
+      copyText(buildSummaryText(), '已复制 5 样原料体检摘要！打开微信粘贴发给超哥即可');
+    });
+
+    renderMats();
+    calc();
+  })();
+  </script>
+</body>
+</html>
